@@ -37,3 +37,6 @@ coverage
 salt
 .vercel
 .worktrees/
+
+# Local visual brainstorming
+.superpowers/
