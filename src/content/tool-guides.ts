@@ -8,6 +8,7 @@ import { mathMeasurementToolGuides } from './tool-guides/math-measurement';
 import { textToolGuides } from './tool-guides/text';
 import { dataToolGuides } from './tool-guides/data';
 import { koreanToolGuides } from './tool-guides/korean';
+import { textUtilityGuides } from './tool-guides/text-utilities';
 
 export interface ToolGuide {
   purpose: string
@@ -30,4 +31,5 @@ export const toolGuides: Record<string, ToolGuide> = {
   ...textToolGuides,
   ...dataToolGuides,
   ...koreanToolGuides,
+  ...textUtilityGuides,
 };
