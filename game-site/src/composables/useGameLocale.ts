@@ -1,7 +1,8 @@
 import { computed, ref } from 'vue';
+import { readStored, writeStored } from './storage';
 
 export type GameLocale = 'ko' | 'en';
-export const locale = ref<GameLocale>((typeof localStorage !== 'undefined' && localStorage.getItem('game-site:locale') as GameLocale) || 'ko');
+export const locale = ref<GameLocale>(readStored('game-site:locale') === 'en' ? 'en' : 'ko');
 
 const copy = {
   ko: {
@@ -34,6 +35,6 @@ export function getSiteMetadata(value: GameLocale, slug?: string) {
 
 export function useGameLocale() {
   const c = computed(() => copy[locale.value]);
-  function setLocale(value: GameLocale) { locale.value = value; localStorage.setItem('game-site:locale', value); }
+  function setLocale(value: GameLocale) { locale.value = value; writeStored('game-site:locale', value); }
   return { locale, copy: c, setLocale, gameTitle: (slug: string) => c.value.titles[slug as keyof typeof copy.ko.titles], gameDescription: (slug: string) => c.value.descriptions[slug as keyof typeof copy.ko.descriptions] };
 }

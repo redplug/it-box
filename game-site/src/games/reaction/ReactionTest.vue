@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { readStored, writeStored } from '../../composables/storage';
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { activateReactionGame, createReactionGame, markReady, startReactionGame } from './engine';
 import { useGameLocale } from '../../composables/useGameLocale';
@@ -18,15 +19,14 @@ const label = computed(() => ({
 }[state.value.status]));
 
 function readBest(): number | null {
-  if (typeof localStorage === 'undefined') return null;
-  const value = Number(localStorage.getItem(storageKey));
+  const value = Number(readStored(storageKey));
   return Number.isFinite(value) && value >= 0 ? value : null;
 }
 
 function saveBest(result: number) {
   if (best.value === null || result < best.value) {
     best.value = result;
-    localStorage.setItem(storageKey, String(result));
+    writeStored(storageKey, String(result));
   }
 }
 

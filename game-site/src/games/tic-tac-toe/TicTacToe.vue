@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { readStored, writeStored } from '../../composables/storage';
 import { computed, onMounted, ref, watch } from 'vue';
 
 import { createGame, playMove, resetGame } from './engine';
@@ -35,7 +36,7 @@ function restart() {
 
 onMounted(() => {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = readStored(STORAGE_KEY);
     if (stored) {
       const parsed = JSON.parse(stored) as Partial<Results>;
       results.value = {
@@ -46,7 +47,7 @@ onMounted(() => {
     }
   }
   catch {
-    localStorage.removeItem(STORAGE_KEY);
+    writeStored(STORAGE_KEY, null);
   }
 });
 
@@ -60,7 +61,7 @@ watch(() => game.value.status, (status, previousStatus) => {
   else if (status === 'draw') {
     results.value.draws += 1;
   }
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(results.value));
+  writeStored(STORAGE_KEY, JSON.stringify(results.value));
 });
 </script>
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { readStored, writeStored } from '../composables/storage';
 import { computed, ref, watch } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
 import { games } from '../games/registry';
@@ -10,9 +11,9 @@ import { useGameLocale } from '../composables/useGameLocale';
 import { getThemeClass, isDarkTheme as getIsDarkTheme } from '../composables/useGameTheme';
 
 const menuOpen = ref(false);
-const sidebarCollapsed = ref(typeof window !== 'undefined' && window.localStorage.getItem('isMenuCollapsed') === 'true');
+const sidebarCollapsed = ref(typeof window !== 'undefined' && readStored('isMenuCollapsed') === 'true');
 const menuCollapsed = ref(false);
-const isDarkTheme = ref(typeof window === 'undefined' ? true : getIsDarkTheme(window.localStorage.getItem('theme')));
+const isDarkTheme = ref(typeof window === 'undefined' ? true : getIsDarkTheme(readStored('theme')));
 const favorites = useGameFavorites();
 const route = useRoute();
 const currentGame = computed(() => games.find(game => `/games/${game.slug}` === route.path));
@@ -24,11 +25,11 @@ function toggleSidebar() {
     sidebarCollapsed.value = !sidebarCollapsed.value;
   }
 }
-watch(sidebarCollapsed, value => window.localStorage.setItem('isMenuCollapsed', String(value)));
+watch(sidebarCollapsed, value => writeStored('isMenuCollapsed', String(value)));
 watch(isDarkTheme, value => document.documentElement.classList.toggle('light-theme', getThemeClass(value) === 'light-theme'), { immediate: true });
 function toggleTheme() {
   isDarkTheme.value = !isDarkTheme.value;
-  window.localStorage.setItem('theme', isDarkTheme.value ? 'dark' : 'light');
+  writeStored('theme', isDarkTheme.value ? 'dark' : 'light');
 }
 </script>
 

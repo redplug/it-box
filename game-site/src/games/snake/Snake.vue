@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { readStored, writeStored } from '../../composables/storage';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useGameLocale } from '../../composables/useGameLocale';
 import { createSnakeGame, queueDirection, startSnakeGame, tick, togglePause, type Direction } from './engine';
@@ -17,8 +18,8 @@ const copy = computed(() => locale.value === 'en' ? {
   title: '뱀 게임', intro: '먹이를 먹고 몸을 키워 최고 점수에 도전하세요.', score: '점수', best: '최고 점수', start: '게임 시작', pause: '일시정지', resume: '계속하기', restart: '다시 하기', over: '게임 오버', won: '보드를 모두 채웠어요!', controls: '방향키 / WASD 또는 스와이프로 이동하세요.', paused: '일시정지',
 });
 
-function readBest() { const value = Number(localStorage.getItem(STORAGE_KEY)); return Number.isFinite(value) && value > 0 ? value : 0; }
-function saveBest() { if (state.value.score > best.value) { best.value = state.value.score; localStorage.setItem(STORAGE_KEY, String(best.value)); } }
+function readBest() { const value = Number(readStored(STORAGE_KEY)); return Number.isFinite(value) && value > 0 ? value : 0; }
+function saveBest() { if (state.value.score > best.value) { best.value = state.value.score; writeStored(STORAGE_KEY, String(best.value)); } }
 function clearTimer() { if (timer) { clearInterval(timer); timer = undefined; } }
 function startTimer() { clearTimer(); timer = setInterval(() => { state.value = tick(state.value); if (state.value.status === 'game-over' || state.value.status === 'won') { saveBest(); clearTimer(); } }, 150); }
 function begin() { state.value = startSnakeGame(createSnakeGame()); startTimer(); }

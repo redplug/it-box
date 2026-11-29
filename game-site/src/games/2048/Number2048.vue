@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { readStored, writeStored } from '../../composables/storage';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { createGame, continueGame, move, type Direction, type GameState } from './engine';
 import { useGameLocale } from '../../composables/useGameLocale';
@@ -16,15 +17,14 @@ const copy = computed(() => locale.value === 'en' ? {
 });
 
 function readBest(): number {
-  if (typeof localStorage === 'undefined') return 0;
-  const value = Number(localStorage.getItem(STORAGE_KEY));
+  const value = Number(readStored(STORAGE_KEY));
   return Number.isFinite(value) && value > 0 ? value : 0;
 }
 
 function saveBest(score: number) {
   if (score > best.value) {
     best.value = score;
-    localStorage.setItem(STORAGE_KEY, String(score));
+    writeStored(STORAGE_KEY, String(score));
   }
 }
 

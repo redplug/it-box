@@ -1,13 +1,18 @@
 import { computed, ref } from 'vue';
+import { readStored, writeStored } from './storage';
 
 const favoriteSlugs = ref<string[]>(readFavorites());
 
 function readFavorites(): string[] {
-  if (typeof localStorage === 'undefined') return [];
-  try { return JSON.parse(localStorage.getItem('game-site:favorites') || '[]'); } catch { return []; }
+  try {
+    const items: unknown = JSON.parse(readStored('game-site:favorites') || '[]');
+    return Array.isArray(items) && items.every(item => typeof item === 'string') ? items : [];
+  } catch {
+    return [];
+  }
 }
 
-function persist() { localStorage.setItem('game-site:favorites', JSON.stringify(favoriteSlugs.value)); }
+function persist() { writeStored('game-site:favorites', JSON.stringify(favoriteSlugs.value)); }
 
 export function useGameFavorites() {
   return {

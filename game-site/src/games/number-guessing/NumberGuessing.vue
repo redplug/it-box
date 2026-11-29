@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { readStored, writeStored } from '../../composables/storage';
 import { computed, ref } from 'vue';
 import { createNumberGuessingGame, submitGuess } from './engine';
 import { useGameLocale } from '../../composables/useGameLocale';
@@ -19,15 +20,14 @@ const message = computed(() => {
 });
 
 function readBest(): number | null {
-  if (typeof localStorage === 'undefined') return null;
-  const value = Number(localStorage.getItem(storageKey));
+  const value = Number(readStored(storageKey));
   return Number.isFinite(value) && value > 0 ? value : null;
 }
 
 function saveBest(attempts: number) {
   if (best.value === null || attempts < best.value) {
     best.value = attempts;
-    localStorage.setItem(storageKey, String(attempts));
+    writeStored(storageKey, String(attempts));
   }
 }
 
