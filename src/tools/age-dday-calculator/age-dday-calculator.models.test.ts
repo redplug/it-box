@@ -105,3 +105,13 @@ describe('date arithmetic', () => {
     expect(localDateString(new Date(2026, 10, 12, 0, 0, 0))).toBe('2026-11-12');
   });
 });
+
+it('round trips early years and rejects date overflow', () => {
+  expect(addDays('0100-01-01', -1)).toBe('0099-12-31');
+  expect(addDays('0099-12-31', 1)).toBe('0100-01-01');
+  for (const count of [-1e9, 1e9]) {
+    expect(() => addDays('2026-01-01', count)).toThrow('outOfRange');
+  }
+  expect(() => addDays('0001-01-01', -1)).toThrow('outOfRange');
+  expect(() => addDays('9999-12-31', 1)).toThrow('outOfRange');
+});

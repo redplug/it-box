@@ -1,7 +1,16 @@
+import { readFileSync } from 'node:fs';
+import _ from 'lodash';
 import { defineConfig, devices } from '@playwright/test';
 
 const isCI = !!process.env.CI;
 const baseUrl = process.env.BASE_URL || 'http://localhost:5050';
+const verifyEnglish = process.env.TOOL_TEST_LOCALE === 'en';
+// Each English run repeats the same representative workflow assigned to the route.
+const coverageRows = verifyEnglish ? readFileSync('docs/tool-coverage.tsv', 'utf8').trim().split('\n').slice(1) : [];
+const englishCases = coverageRows.map((row) => {
+  const [, file, title] = row.split('\t');
+  return new RegExp(`${_.escapeRegExp(file.split('/').pop()!)} .*${_.escapeRegExp(title)}$`);
+});
 const useWebServer = process.env.NO_WEB_SERVER !== 'true';
 
 /**
@@ -9,6 +18,7 @@ const useWebServer = process.env.NO_WEB_SERVER !== 'true';
  */
 export default defineConfig({
   testDir: './src',
+  ...(verifyEnglish && { grep: englishCases }),
   testMatch: /\.e2e\.(spec\.)?ts$/,
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -24,6 +34,9 @@ export default defineConfig({
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
     baseURL: baseUrl,
+    ...(verifyEnglish && {
+      storageState: { cookies: [], origins: [{ origin: new URL(baseUrl).origin, localStorage: [{ name: 'locale', value: 'en' }] }] },
+    }),
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',

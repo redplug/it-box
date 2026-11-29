@@ -58,6 +58,55 @@ toolCard:
 search:
   label: Buscar
 tools:
+  local:
+    input: Entrada
+    output: Resultado
+    sample: Cargar ejemplo
+    reset: Restablecer
+    localNotice: Las entradas se procesan solo en este navegador, sin guardarse ni transmitirse.
+    convert: Convertir
+    download: Descargar
+    file: Elegir archivo
+    loading: Procesando…
+    copy: Copiar resultado
+    previous: Anterior
+    next: Siguiente
+    errors:
+      invalidInput: Comprueba la entrada y las opciones.
+      invalidJson: JSON no válido. Comprueba las comillas y las comas.
+      textTooLarge: El texto UTF-8 no debe superar 2 MiB.
+      fileTooLarge: El archivo supera el tamaño permitido.
+      unsupported: El formato o la función del navegador no es compatible.
+  line-numberer:
+    title: "Numerar líneas"
+    description: "Añade un número consecutivo a cada línea."
+  trailing-whitespace-remover:
+    title: "Quitar espacios finales"
+    description: "Elimina espacios y tabulaciones del final de cada línea."
+  grapheme-reverser:
+    title: "Invertir texto"
+    description: "Invierte el orden del texto conservando caracteres combinados y emojis."
+  json-key-sorter:
+    title: "Ordenar claves JSON"
+    description: "Ordena las claves de los objetos de todo el documento JSON."
+  json-array-reverser:
+    title: "Invertir un array JSON"
+    description: "Invierte el orden de los elementos de un array JSON."
+  morse-encoder:
+    title: "Codificar en morse"
+    description: "Convierte letras latinas y dígitos a código morse."
+  hex-to-text:
+    title: "Hexadecimal a texto"
+    description: "Decodifica bytes hexadecimales como texto UTF-8."
+  text-to-hex:
+    title: "Texto a hexadecimal"
+    description: "Codifica texto como bytes UTF-8 en hexadecimal."
+  rot13-converter:
+    title: "Convertir con ROT13"
+    description: "Desplaza las letras latinas 13 posiciones. Repite para recuperar el original."
+  blank-line-remover:
+    title: "Eliminar líneas vacías"
+    description: "Quita líneas vacías y las que solo contienen espacios en blanco."
   categories:
     favorite-tools: 'Tus herramientas favoritas'
     crypto: Crypto

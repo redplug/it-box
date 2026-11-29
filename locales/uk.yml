@@ -58,6 +58,55 @@ toolCard:
 search:
   label: Пошук
 tools:
+  local:
+    input: Вхідні дані
+    output: Результат
+    sample: Завантажити приклад
+    reset: Скинути
+    localNotice: Вхідні дані обробляються лише в цьому браузері без збереження чи передавання.
+    convert: Перетворити
+    download: Завантажити
+    file: Вибрати файл
+    loading: Обробка…
+    copy: Копіювати результат
+    previous: Назад
+    next: Далі
+    errors:
+      invalidInput: Перевірте вхідні дані й параметри.
+      invalidJson: Некоректний JSON. Перевірте лапки й коми.
+      textTooLarge: Текст UTF-8 не може перевищувати 2 МіБ.
+      fileTooLarge: Файл перевищує допустимий розмір.
+      unsupported: Формат або функція браузера не підтримуються.
+  line-numberer:
+    title: "Нумерація рядків"
+    description: "Додає порядковий номер до кожного рядка."
+  trailing-whitespace-remover:
+    title: "Видалення пробілів у кінці рядків"
+    description: "Видаляє пробіли й табуляції в кінці кожного рядка."
+  grapheme-reverser:
+    title: "Текст у зворотному порядку"
+    description: "Змінює порядок символів, зберігаючи комбіновані символи й емодзі."
+  json-key-sorter:
+    title: "Сортування ключів JSON"
+    description: "Сортує ключі об’єктів у всьому документі JSON."
+  json-array-reverser:
+    title: "Обернення масиву JSON"
+    description: "Змінює порядок елементів масиву JSON на зворотний."
+  morse-encoder:
+    title: "Кодування азбукою Морзе"
+    description: "Перетворює латинські літери та цифри на код Морзе."
+  hex-to-text:
+    title: "Шістнадцяткові дані в текст"
+    description: "Декодує шістнадцяткові байти як текст UTF-8."
+  text-to-hex:
+    title: "Текст у шістнадцяткові дані"
+    description: "Кодує текст як шістнадцяткові байти UTF-8."
+  rot13-converter:
+    title: "Перетворення ROT13"
+    description: "Зсуває латинські літери на 13 позицій. Повторне застосування відновлює оригінал."
+  blank-line-remover:
+    title: "Видалення порожніх рядків"
+    description: "Видаляє порожні рядки та рядки лише з пробільними символами."
   categories:
     favorite-tools: 'Ваші улюблені інструменти'
     crypto: Крипта

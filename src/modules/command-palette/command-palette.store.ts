@@ -14,63 +14,64 @@ import InfoIcon from '~icons/mdi/information-outline';
 export const useCommandPaletteStore = defineStore('command-palette', () => {
   const toolStore = useToolStore();
   const styleStore = useStyleStore();
+  const { t } = useI18n();
   const router = useRouter();
   const searchPrompt = ref('');
 
-  const toolsOptions = toolStore.tools.map(tool => ({
+  const toolsOptions = computed(() => toolStore.tools.map(tool => ({
     ...tool,
     to: tool.path,
     toolCategory: tool.category,
-    category: 'Tools',
-  }));
+    category: t('palette.tools'),
+  })));
 
-  const searchOptions: PaletteOption[] = [
-    ...toolsOptions,
+  const searchOptions = computed<PaletteOption[]>(() => [
+    ...toolsOptions.value,
     {
-      name: 'Random tool',
-      description: 'Get a random tool from the list.',
+      name: t('palette.random'),
+      description: t('palette.randomDescription'),
       action: () => {
         const { path } = _.sample(toolStore.tools)!;
         router.push(path);
       },
       icon: DiceIcon,
-      category: 'Tools',
+      category: t('palette.tools'),
       keywords: ['random', 'tool', 'pick', 'choose', 'select'],
       closeOnSelect: true,
     },
     {
-      name: 'Toggle dark mode',
-      description: 'Toggle dark mode on or off.',
+      name: t('palette.theme'),
+      description: t('palette.themeDescription'),
       action: () => styleStore.toggleDark(),
       icon: SunIcon,
-      category: 'Actions',
+      category: t('palette.actions'),
       keywords: ['dark', 'theme', 'toggle', 'mode', 'light', 'system'],
     },
     {
-      name: 'GitHub 저장소',
+      name: t('palette.repo'),
       href: 'https://github.com/redplug/it-box',
-      category: 'External',
-      description: 'it-box의 소스 코드를 GitHub에서 엽니다.',
+      category: t('palette.external'),
+      description: t('palette.repoDescription'),
       keywords: ['github', 'repo', 'repository', 'source', 'code'],
       icon: GithubIcon,
     },
     {
-      name: '문제 신고',
-      description: '오류나 개선 사항을 GitHub 이슈로 등록합니다.',
+      name: t('palette.issue'),
+      description: t('palette.issueDescription'),
       href: 'https://github.com/redplug/it-box/issues/new/choose',
-      category: 'Actions',
+      category: t('palette.actions'),
       keywords: ['report', 'issue', 'bug', 'problem', 'error'],
       icon: BugIcon,
     },
     {
-      name: '사이트 정보',
-      description: 'it-box와 오픈소스 고지를 확인합니다.',
+      name: t('palette.about'),
+      description: t('palette.aboutDescription'),
       to: '/about',
-      category: 'Pages',
+      category: t('palette.pages'),
       keywords: ['about', 'learn', 'more', 'info', 'information'],
       icon: InfoIcon,
     },
-  ];
+  ]);
 
   const { searchResult } = useFuzzySearch({
     search: searchPrompt,

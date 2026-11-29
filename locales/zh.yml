@@ -58,6 +58,55 @@ toolCard:
 search:
   label: '搜索'
 tools:
+  line-numberer:
+    title: "添加行号"
+    description: "为每一行添加连续编号。"
+  trailing-whitespace-remover:
+    title: "删除行尾空白"
+    description: "删除每行末尾的空格和制表符。"
+  grapheme-reverser:
+    title: "反转文本"
+    description: "反转字符顺序并保留组合字符和表情符号。"
+  json-key-sorter:
+    title: "JSON 键排序"
+    description: "对整个 JSON 文档中的对象键进行排序。"
+  json-array-reverser:
+    title: "反转 JSON 数组"
+    description: "颠倒 JSON 数组中元素的顺序。"
+  morse-encoder:
+    title: "摩尔斯电码编码"
+    description: "将拉丁字母和数字转换为摩尔斯电码。"
+  hex-to-text:
+    title: "十六进制转文本"
+    description: "将十六进制字节解码为 UTF-8 文本。"
+  text-to-hex:
+    title: "文本转十六进制"
+    description: "将文本编码为 UTF-8 十六进制字节。"
+  rot13-converter:
+    title: "ROT13 转换"
+    description: "将拉丁字母移动 13 位。再次转换可恢复原文。"
+  blank-line-remover:
+    title: "删除空行"
+    description: "删除空行以及仅含空白字符的行。"
+  local:
+    input: 输入
+    output: 输出
+    sample: 加载示例
+    reset: 重置
+    localNotice: 输入仅在当前浏览器中处理，不会保存或传输。
+    convert: 转换
+    download: 下载
+    file: 选择文件
+    loading: 正在处理…
+    copy: 复制结果
+    previous: 上一页
+    next: 下一页
+    errors:
+      invalidInput: 请检查输入和选项。
+      invalidJson: JSON 无效。请检查引号和逗号。
+      textTooLarge: UTF-8 文本不得超过 2 MiB。
+      fileTooLarge: 文件超过支持的大小限制。
+      unsupported: 格式或浏览器功能不受支持。
   categories:
     favorite-tools: '我的收藏'
     crypto: '加密'
@@ -388,3 +437,127 @@ tools:
   text-to-binary:
     title: 文本到 ASCII 二进制
     description: 将文本转换为其 ASCII 二进制表示形式，反之亦然。
+  age-dday-calculator:
+    title: 年龄与日期计算
+  ascii-text-drawer:
+    title: ASCII 艺术字生成
+  business-number-validator:
+    title: 韩国营业与法人编号校验
+  color-contrast-checker:
+    title: 色彩对比度检查
+  cookie-parser:
+    title: Cookie 解析
+  css-border-radius-generator:
+    title: CSS 圆角生成
+  css-box-shadow-generator:
+    title: CSS 盒阴影生成
+  css-clamp-calculator:
+    title: CSS clamp() 计算
+  css-gradient-generator:
+    title: CSS 渐变生成
+  csv-to-json:
+    title: CSV 转 JSON
+  data-size-converter:
+    title: 数据容量转换
+  duration-converter:
+    title: 时长单位转换
+  email-normalizer:
+    title: 电子邮件地址规范化
+  env-to-json:
+    title: 环境变量与 JSON 互转
+  file-hash-calculator:
+    title: 文件哈希计算
+  google-timeline-visualizer:
+    title: Google 时间轴可视化
+  hangul-jamo-tool:
+    title: 韩文字母拆分与首辅音提取
+  hangul-keyboard-converter:
+    title: 韩文键盘输入转换
+  html-link-extractor:
+    title: HTML 链接提取
+  html-to-text:
+    title: HTML 转文本
+  http-headers-parser:
+    title: HTTP 请求头解析
+  http-request-generator:
+    title: HTTP 请求生成
+  image-converter:
+    title: 图像格式转换
+  image-resizer:
+    title: 图像尺寸调整
+  invisible-character-detector:
+    title: 不可见字符检测
+  json-lines-converter:
+    title: JSON Lines 转换
+  json-merge:
+    title: JSON 合并
+  json-pointer:
+    title: JSON Pointer 取值
+  json-table:
+    title: JSON 表格查看
+  json-to-json-schema:
+    title: JSON 转 JSON Schema
+  json-to-typescript:
+    title: JSON 转 TypeScript
+  json-to-xml:
+    title: JSON 转 XML
+  korean-byte-counter:
+    title: 韩文字符与字节计数
+  korean-number-converter:
+    title: 韩语数字转换
+  line-ending-converter:
+    title: 换行符转换
+  markdown-to-html:
+    title: Markdown 转 HTML
+  pii-masker:
+    title: 个人信息脱敏
+  query-string-converter:
+    title: URL 查询字符串转换
+  regex-memo:
+    title: 正则表达式速查
+  regex-tester:
+    title: 正则表达式测试
+  safelink-decoder:
+    title: Outlook Safe Links 解码
+  string-escape-converter:
+    title: 字符串转义转换
+  text-set-operations:
+    title: 文本集合运算
+  unicode-normalizer:
+    title: Unicode 规范化
+  word-frequency-counter:
+    title: 词频统计
+  xml-to-json:
+    title: XML 转 JSON
+homeIntro:
+  eyebrow: 开发者工具
+  title: 日常开发在线工具
+  intro: 在浏览器中处理 JSON、JWT、Base64、正则表达式、URL 和 SQL。各工具附有用法和注意事项。
+  local: 优先在浏览器中处理
+  localDetail: 支持的工具会在浏览器中处理输入。
+  verify: 检查结果
+  verifyDetail: 转换结果本身无法验证安全性或准确性。
+  guides: 使用指南
+  guidesDetail: 使用前可查看示例和适用限制。
+  read: 阅读使用指南（韩语）→
+  latest: 最新指南（韩语）
+  own: it-box 自制工具
+  ownDetail: 体验 Google 时间轴可视化等在本地处理数据的工具。
+palette:
+  random: 随机打开工具
+  randomDescription: 从列表中随机打开一个工具。
+  theme: 切换深色模式
+  themeDescription: 开启或关闭深色模式。
+  repo: GitHub 仓库
+  repoDescription: 在 GitHub 上查看 it-box 源代码。
+  issue: 报告问题
+  issueDescription: 报告错误或提出改进建议。
+  about: 关于 it-box
+  aboutDescription: 查看项目信息和开源声明。
+  tools: 工具
+  actions: 操作
+  external: 外部链接
+  pages: 页面
+site:
+  homeTitle: it-box {'|'} 在线开发工具
+  language: 语言

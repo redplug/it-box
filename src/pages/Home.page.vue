@@ -7,15 +7,14 @@ import Draggable from 'vuedraggable';
 import ToolCard from '../components/ToolCard.vue';
 import { useToolStore } from '@/tools/tools.store';
 import { guides } from '@/content/guides.loader';
-import { tools } from '@/tools';
 
 const toolStore = useToolStore();
 const latestGuides = guides.slice(0, 6);
 const ownToolPaths = ['/google-timeline-visualizer', '/csv-to-json', '/json-merge', '/css-gradient-generator', '/image-resizer', '/query-string-converter'];
-const ownTools = tools.filter(tool => ownToolPaths.includes(tool.path));
+const ownTools = computed(() => toolStore.tools.filter(tool => ownToolPaths.includes(tool.path)));
 
 const { t } = useI18n();
-useHead({ title: t('site.homeTitle') });
+useHead(computed(() => ({ title: t('site.homeTitle') })));
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
 
@@ -29,19 +28,19 @@ function onUpdateFavoriteTools() {
   <div class="pt-50px">
     <div class="grid-wrapper">
       <section class="home-introduction" aria-labelledby="home-introduction-title">
-        <p class="eyebrow">KOREAN DEVELOPER TOOLS</p>
-        <h1 id="home-introduction-title">개발 작업을 빠르게 확인하고 안전하게 정리하는 온라인 도구</h1>
-        <p>it-box는 JSON, JWT, Base64, 정규식, URL, SQL처럼 개발 중 자주 만나는 형식을 브라우저에서 확인할 수 있도록 모은 무료 도구 모음입니다. 각 도구의 결과만 보여주는 데서 끝나지 않고, 언제 사용하면 좋은지와 어떤 입력을 피해야 하는지도 함께 안내합니다.</p>
+        <p class="eyebrow">{{ t('homeIntro.eyebrow') }}</p>
+        <h1 id="home-introduction-title">{{ t('homeIntro.title') }}</h1>
+        <p>{{ t('homeIntro.intro') }}</p>
         <div class="home-principles">
-          <div><strong>브라우저 우선 처리</strong><span>가능한 기능은 입력을 서버에 보내지 않고 현재 브라우저에서 처리합니다.</span></div>
-          <div><strong>결과를 직접 확인</strong><span>변환 결과가 보안 검증이나 사실 확인을 대신하지 않는 경우를 설명합니다.</span></div>
-          <div><strong>사용 가이드 제공</strong><span>도구별 예제와 한계를 확인한 뒤 실제 작업에 적용할 수 있습니다.</span></div>
+          <div><strong>{{ t('homeIntro.local') }}</strong><span>{{ t('homeIntro.localDetail') }}</span></div>
+          <div><strong>{{ t('homeIntro.verify') }}</strong><span>{{ t('homeIntro.verifyDetail') }}</span></div>
+          <div><strong>{{ t('homeIntro.guides') }}</strong><span>{{ t('homeIntro.guidesDetail') }}</span></div>
         </div>
-        <RouterLink class="guide-link" to="/guides">개발 도구 사용 가이드 읽기 →</RouterLink>
+        <RouterLink class="guide-link" to="/guides">{{ t('homeIntro.read') }}</RouterLink>
       </section>
 
       <section class="home-block" aria-labelledby="home-guides-title">
-        <h2 id="home-guides-title">최신 가이드</h2>
+        <h2 id="home-guides-title">{{ t('homeIntro.latest') }}</h2>
         <ul>
           <li v-for="guide in latestGuides" :key="guide.slug">
             <RouterLink :to="`/guides/${guide.slug}`">{{ guide.title }}</RouterLink>
@@ -50,8 +49,8 @@ function onUpdateFavoriteTools() {
       </section>
 
       <section class="home-block" aria-labelledby="home-own-tools-title">
-        <h2 id="home-own-tools-title">it-box에서 직접 만든 도구</h2>
-        <p>Google Timeline 시각화 도구와 브라우저 안에서만 동작하는 추가 도구를 직접 만들어 제공합니다. 입력 데이터를 서버로 보내지 않고 확인할 수 있는 도구를 우선으로 합니다.</p>
+        <h2 id="home-own-tools-title">{{ t('homeIntro.own') }}</h2>
+        <p>{{ t('homeIntro.ownDetail') }}</p>
         <ul>
           <li v-for="tool in ownTools" :key="tool.path">
             <RouterLink :to="tool.path">{{ tool.name }}</RouterLink>

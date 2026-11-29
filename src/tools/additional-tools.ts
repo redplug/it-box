@@ -29,9 +29,11 @@ import { tool as imageResizer } from './image-resizer';
 import { tool as imageConverter } from './image-converter';
 import { tool as fileHashCalculator } from './file-hash-calculator';
 
+import { textUtilityTools } from './text-utilities';
+
 export const additionalDataTools = [csvToJson, jsonLinesConverter, jsonToTypescript, jsonToJsonSchema, jsonMerge, jsonPointer, jsonTable, envToJson];
 export const additionalWebTools = [queryStringConverter, httpHeadersParser, cookieParser, httpRequestGenerator, htmlToText, htmlLinkExtractor];
-export const additionalTextTools = [unicodeNormalizer, invisibleCharacterDetector, lineEndingConverter, stringEscapeConverter, textSetOperations, wordFrequencyCounter];
+export const additionalTextTools = [...textUtilityTools, unicodeNormalizer, invisibleCharacterDetector, lineEndingConverter, stringEscapeConverter, textSetOperations, wordFrequencyCounter];
 export const additionalDevelopmentTools = [cssGradientGenerator, cssBoxShadowGenerator, cssBorderRadiusGenerator, cssClampCalculator, colorContrastChecker];
 export const additionalImageTools = [imageResizer, imageConverter];
 export const additionalCryptoTools = [fileHashCalculator];

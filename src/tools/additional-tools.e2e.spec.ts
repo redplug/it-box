@@ -7,29 +7,29 @@ const textTools = [
   ['json-lines-converter', 'Ada'],
   ['json-to-typescript', 'Root'],
   ['json-to-json-schema', 'properties'],
-  ['json-merge', ''],
-  ['json-pointer', ''],
+  ['json-merge', 'editor'],
+  ['json-pointer', 'Ada'],
   ['json-table', 'Ada'],
-  ['env-to-json', ''],
-  ['query-string-converter', ''],
-  ['http-headers-parser', ''],
-  ['cookie-parser', ''],
+  ['env-to-json', 'APP_NAME'],
+  ['query-string-converter', 'hello world'],
+  ['http-headers-parser', 'first:part'],
+  ['cookie-parser', 'abc=='],
   ['http-request-generator', 'fetch('],
-  ['html-to-text', ''],
+  ['html-to-text', 'Second line'],
   ['html-link-extractor', 'href'],
-  ['unicode-normalizer', ''],
+  ['unicode-normalizer', 'Café'],
   ['invisible-character-detector', 'U+'],
-  ['line-ending-converter', ''],
-  ['string-escape-converter', ''],
-  ['text-set-operations', ''],
-  ['word-frequency-counter', ''],
+  ['line-ending-converter', 'third'],
+  ['string-escape-converter', '안녕'],
+  ['text-set-operations', 'banana'],
+  ['word-frequency-counter', 'hello'],
   ['css-gradient-generator', 'linear-gradient('],
   ['css-box-shadow-generator', 'box-shadow:'],
   ['css-border-radius-generator', 'border-radius:'],
   ['css-clamp-calculator', 'clamp('],
   ['color-contrast-checker', '4.47'],
-  ['data-size-converter', ''],
-  ['duration-converter', ''],
+  ['data-size-converter', '1024'],
+  ['duration-converter', '604800000'],
 ];
 
 for (const [slug, sampleResult] of textTools) {
@@ -42,9 +42,7 @@ for (const [slug, sampleResult] of textTools) {
     await page.getByTestId('sample').click();
     const output = slug === 'json-table' ? page.getByTestId('json-table') : page.getByTestId('area-content').first();
     await expect(output).not.toHaveText('');
-    if (sampleResult) {
-      await expect(output).toContainText(sampleResult);
-    }
+    await expect(output).toContainText(sampleResult);
     await expect(page.getByTestId('tool-error')).toHaveCount(0);
     await expect(page.locator('.tool-usage-guide')).toBeVisible();
     await page.getByTestId('reset').click();

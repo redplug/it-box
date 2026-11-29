@@ -58,6 +58,55 @@ toolCard:
 search:
   label: Tìm kiếm
 tools:
+  local:
+    input: Đầu vào
+    output: Kết quả
+    sample: Tải ví dụ
+    reset: Đặt lại
+    localNotice: Dữ liệu chỉ được xử lý trong trình duyệt này và không được lưu hay truyền đi.
+    convert: Chuyển đổi
+    download: Tải xuống
+    file: Chọn tệp
+    loading: Đang xử lý…
+    copy: Sao chép kết quả
+    previous: Trước
+    next: Sau
+    errors:
+      invalidInput: Kiểm tra dữ liệu và tùy chọn.
+      invalidJson: JSON không hợp lệ. Hãy kiểm tra dấu ngoặc kép và dấu phẩy.
+      textTooLarge: Văn bản UTF-8 không được vượt quá 2 MiB.
+      fileTooLarge: Tệp vượt quá kích thước cho phép.
+      unsupported: Định dạng hoặc tính năng trình duyệt không được hỗ trợ.
+  line-numberer:
+    title: "Đánh số dòng"
+    description: "Thêm số thứ tự vào đầu mỗi dòng."
+  trailing-whitespace-remover:
+    title: "Xóa khoảng trắng cuối dòng"
+    description: "Xóa dấu cách và tab ở cuối mỗi dòng."
+  grapheme-reverser:
+    title: "Đảo ngược văn bản"
+    description: "Đảo ngược văn bản mà vẫn giữ nguyên ký tự kết hợp và emoji."
+  json-key-sorter:
+    title: "Sắp xếp khóa JSON"
+    description: "Sắp xếp khóa của các đối tượng trong toàn bộ tài liệu JSON."
+  json-array-reverser:
+    title: "Đảo ngược mảng JSON"
+    description: "Đảo thứ tự các phần tử trong mảng JSON."
+  morse-encoder:
+    title: "Mã hóa Morse"
+    description: "Chuyển chữ cái Latinh và chữ số thành mã Morse."
+  hex-to-text:
+    title: "Thập lục phân sang văn bản"
+    description: "Giải mã byte thập lục phân thành văn bản UTF-8."
+  text-to-hex:
+    title: "Văn bản sang thập lục phân"
+    description: "Mã hóa văn bản thành byte UTF-8 ở dạng thập lục phân."
+  rot13-converter:
+    title: "Chuyển đổi ROT13"
+    description: "Dịch chữ cái Latinh 13 vị trí. Áp dụng lại để khôi phục văn bản gốc."
+  blank-line-remover:
+    title: "Xóa dòng trống"
+    description: "Xóa các dòng rỗng hoặc chỉ chứa khoảng trắng."
   categories:
     favorite-tools: 'Công cụ yêu thích của bạn'
     crypto: Mã hóa

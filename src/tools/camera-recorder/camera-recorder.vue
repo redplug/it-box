@@ -12,7 +12,6 @@ const {
   isSupported,
   ensurePermissions,
 } = useDevicesList({
-  requestPermissions: true,
   constraints: { video: true, audio: true },
   onUpdated() {
     refreshCurrentDevices();
@@ -88,7 +87,7 @@ onBeforeUnmount(() => stop());
 
 async function requestPermissions() {
   try {
-    await ensurePermissions();
+    permissionCannotBePrompted.value = !(await ensurePermissions());
   }
   catch (e) {
     permissionCannotBePrompted.value = true;

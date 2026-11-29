@@ -58,6 +58,55 @@ toolCard:
 search:
   label: Søk
 tools:
+  local:
+    input: Inndata
+    output: Resultat
+    sample: Last inn eksempel
+    reset: Nullstill
+    localNotice: Inndata behandles bare i denne nettleseren, uten å lagres eller sendes.
+    convert: Konverter
+    download: Last ned
+    file: Velg fil
+    loading: Behandler…
+    copy: Kopier resultat
+    previous: Forrige
+    next: Neste
+    errors:
+      invalidInput: Kontroller inndata og innstillinger.
+      invalidJson: Ugyldig JSON. Kontroller anførselstegn og kommaer.
+      textTooLarge: UTF-8-tekst kan ikke overstige 2 MiB.
+      fileTooLarge: Filen overskrider den tillatte størrelsen.
+      unsupported: Formatet eller nettleserfunksjonen støttes ikke.
+  line-numberer:
+    title: "Nummerer linjer"
+    description: "Legg til et løpenummer på hver linje."
+  trailing-whitespace-remover:
+    title: "Fjern mellomrom på slutten av linjer"
+    description: "Fjern mellomrom og tabulatorer på slutten av hver linje."
+  grapheme-reverser:
+    title: "Snu tekst"
+    description: "Snu teksten og behold sammensatte tegn og emojier."
+  json-key-sorter:
+    title: "Sorter JSON-nøkler"
+    description: "Sorter objektnøklene i hele JSON-dokumentet."
+  json-array-reverser:
+    title: "Snu en JSON-liste"
+    description: "Snu rekkefølgen på elementene i en JSON-liste."
+  morse-encoder:
+    title: "Kod til morse"
+    description: "Gjør latinske bokstaver og sifre om til morsekode."
+  hex-to-text:
+    title: "Heksadesimal til tekst"
+    description: "Dekod heksadesimale byte som UTF-8-tekst."
+  text-to-hex:
+    title: "Tekst til heksadesimal"
+    description: "Kod tekst som heksadesimale UTF-8-byte."
+  rot13-converter:
+    title: "ROT13-konvertering"
+    description: "Forskyv latinske bokstaver 13 plasser. Gjenta for å gjenopprette originalen."
+  blank-line-remover:
+    title: "Fjern tomme linjer"
+    description: "Fjern tomme linjer og linjer som bare inneholder blanktegn."
   categories:
     favorite-tools: 'Dine favoritt verktøy'
     crypto: Krypto

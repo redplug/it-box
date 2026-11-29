@@ -19,10 +19,9 @@ function toDayNumber(value: string): number {
     fail('invalidDate');
   }
   const [year, month, day] = value.split('-').map(Number);
-  const ms = Date.UTC(year, month - 1, day);
-  const date = new Date(ms);
-  // Round-trip check rejects impossible dates such as 2026-02-30 and years 0000 to 0099.
-  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
+  const date = new Date(0);
+  const ms = date.setUTCFullYear(year, month - 1, day);
+  if (year < 1 || date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
     fail('invalidDate');
   }
   return ms / DAY_MS;
@@ -31,7 +30,7 @@ function toDayNumber(value: string): number {
 function fromDayNumber(days: number): string {
   const date = new Date(days * DAY_MS);
   const year = date.getUTCFullYear();
-  if (year < 1 || year > 9999) {
+  if (!Number.isFinite(year) || year < 1 || year > 9999) {
     fail('outOfRange');
   }
   return `${pad(year, 4)}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;

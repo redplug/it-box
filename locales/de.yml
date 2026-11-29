@@ -80,6 +80,55 @@ toolCard:
 search:
   label: Suche
 tools:
+  local:
+    input: Eingabe
+    output: Ausgabe
+    sample: Beispiel laden
+    reset: Zurücksetzen
+    localNotice: Eingaben werden nur in diesem Browser verarbeitet, ohne gespeichert oder übertragen zu werden.
+    convert: Umwandeln
+    download: Herunterladen
+    file: Datei auswählen
+    loading: Wird verarbeitet…
+    copy: Ergebnis kopieren
+    previous: Zurück
+    next: Weiter
+    errors:
+      invalidInput: Prüfen Sie Eingabe und Optionen.
+      invalidJson: Ungültiges JSON. Anführungszeichen und Kommas prüfen.
+      textTooLarge: UTF-8-Text darf höchstens 2 MiB groß sein.
+      fileTooLarge: Die Datei überschreitet die zulässige Größe.
+      unsupported: Format oder Browserfunktion wird nicht unterstützt.
+  line-numberer:
+    title: "Zeilennummerierung"
+    description: "Jede Zeile fortlaufend nummerieren."
+  trailing-whitespace-remover:
+    title: "Leerraum am Zeilenende entfernen"
+    description: "Leerzeichen und Tabulatoren am Ende jeder Zeile entfernen."
+  grapheme-reverser:
+    title: "Text umkehren"
+    description: "Text umkehren und zusammengesetzte Zeichen und Emojis erhalten."
+  json-key-sorter:
+    title: "JSON-Schlüssel sortieren"
+    description: "Objektschlüssel im gesamten JSON-Dokument sortieren."
+  json-array-reverser:
+    title: "JSON-Array umkehren"
+    description: "Die Reihenfolge der Elemente eines JSON-Arrays umkehren."
+  morse-encoder:
+    title: "Morsecode-Encoder"
+    description: "Lateinische Buchstaben und Ziffern in Morsecode umwandeln."
+  hex-to-text:
+    title: "Hexadezimal zu Text"
+    description: "Hexadezimale Bytes als UTF-8-Text dekodieren."
+  text-to-hex:
+    title: "Text zu Hexadezimal"
+    description: "Text als hexadezimale UTF-8-Bytes kodieren."
+  rot13-converter:
+    title: "ROT13-Konverter"
+    description: "Lateinische Buchstaben um 13 Stellen verschieben. Erneutes Anwenden stellt den ursprünglichen Text wieder her."
+  blank-line-remover:
+    title: "Leerzeilen entfernen"
+    description: "Leere Zeilen und Zeilen mit ausschließlich Leerraum entfernen."
   categories:
     favorite-tools: Deine Lieblingstools
     crypto: Krypto

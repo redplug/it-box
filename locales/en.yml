@@ -1,3 +1,35 @@
+palette:
+  random: 'Random tool'
+  randomDescription: 'Get a random tool from the list.'
+  theme: 'Toggle dark mode'
+  themeDescription: 'Toggle dark mode on or off.'
+  repo: 'GitHub repository'
+  repoDescription: 'Open the it-box source code on GitHub.'
+  issue: 'Report an issue'
+  issueDescription: 'Report a bug or suggest an improvement.'
+  about: 'About it-box'
+  aboutDescription: 'View project information and open-source notices.'
+  tools: 'Tools'
+  actions: 'Actions'
+  external: 'External'
+  pages: 'Pages'
+site:
+  language: Language
+  homeTitle: "it-box {'|'} Online developer tools"
+homeIntro:
+  eyebrow: "Developer tools"
+  title: "Online tools for everyday development"
+  intro: "Work with JSON, JWT, Base64, regular expressions, URLs and SQL in your browser. Each tool explains its use and limitations."
+  local: "Browser-first processing"
+  localDetail: "Supported tools process input in your browser."
+  verify: "Check the result"
+  verifyDetail: "Conversion alone cannot verify security or accuracy."
+  guides: "Usage guides"
+  guidesDetail: "Explore examples and limitations before using a tool."
+  read: "Read the guides (Korean) →"
+  latest: "Latest guides (Korean)"
+  own: "Tools built for it-box"
+  ownDetail: "Explore the Google Timeline visualizer and other tools that process data locally."
 home:
   categories:
     newestTools: Newest tools
@@ -58,6 +90,36 @@ toolCard:
 search:
   label: Search
 tools:
+  line-numberer:
+    title: "Line Numberer"
+    description: "Add a sequential number to each line."
+  trailing-whitespace-remover:
+    title: "Trailing Whitespace Remover"
+    description: "Remove spaces and tabs at the end of each line."
+  grapheme-reverser:
+    title: "Text Reverser"
+    description: "Reverse text while preserving combined characters and emoji."
+  json-key-sorter:
+    title: "JSON Key Sorter"
+    description: "Sort object keys throughout a JSON document."
+  json-array-reverser:
+    title: "JSON Array Reverser"
+    description: "Reverse the order of items in a JSON array."
+  morse-encoder:
+    title: "Morse Code Encoder"
+    description: "Encode Latin letters and digits as Morse code."
+  hex-to-text:
+    title: "Hex to Text"
+    description: "Decode hexadecimal bytes as UTF-8 text."
+  text-to-hex:
+    title: "Text to Hex"
+    description: "Encode text as hexadecimal UTF-8 bytes."
+  rot13-converter:
+    title: "ROT13 Converter"
+    description: "Rotate Latin letters by 13 places. Apply again to restore the original."
+  blank-line-remover:
+    title: "Blank Line Remover"
+    description: "Remove empty lines and lines containing only whitespace."
   business-number-validator:
     title: Korean Business and Corporate Number Validator
     description: 'Check the format and check digit of Korean business registration and corporate registration numbers, one per line.'

@@ -11,7 +11,7 @@ function useMediaRecorder({ stream }: { stream: Ref<MediaStream | undefined> }):
   resumeRecording: () => void
   onRecordAvailable: (cb: (url: string) => void) => void
 } {
-  const isRecordingSupported = computed(() => MediaRecorder.isTypeSupported('video/webm'));
+  const isRecordingSupported = computed(() => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('video/webm'));
   const mediaRecorder = ref<MediaRecorder | null>(null);
   const recordedChunks = ref<Blob[]>([]);
   const recordAvailable = createEventHook();

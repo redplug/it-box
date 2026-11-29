@@ -11,12 +11,18 @@ import type { Tool } from '@/tools/tools.types';
 
 const route = useRoute();
 
+const { t } = useI18n();
+
+const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));
+const toolTitle = computed<string>(() => t(`tools.${i18nKey.value}.title`, String(route.meta.name)));
+const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description)));
+
 const head = computed<HeadObject>(() => ({
-  title: `${route.meta.name} - it-box`,
+  title: `${toolTitle.value} - it-box`,
   meta: [
     {
       name: 'description',
-      content: route.meta?.description as string,
+      content: toolDescription.value,
     },
     {
       name: 'keywords',
@@ -25,11 +31,6 @@ const head = computed<HeadObject>(() => ({
   ],
 }));
 useHead(head);
-const { t } = useI18n();
-
-const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));
-const toolTitle = computed<string>(() => t(`tools.${i18nKey.value}.title`, String(route.meta.name)));
-const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description)));
 const usageGuide = computed(() => toolGuides[route.path]);
 const showAd = computed(() => route.path !== '/google-timeline-visualizer');
 </script>

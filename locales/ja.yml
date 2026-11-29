@@ -1,0 +1,361 @@
+homeIntro:
+  eyebrow: 開発者向けツール
+  title: 日々の開発に使えるオンラインツール
+  intro: JSON、JWT、Base64、正規表現、URL、SQLをブラウザーで扱えます。各ツールで使い方と注意点を確認できます。
+  local: ブラウザー内で処理
+  localDetail: 対応ツールでは入力をブラウザー内で処理します。
+  verify: 結果を確認
+  verifyDetail: 変換結果だけでは安全性や正確性を検証できません。
+  guides: 使い方ガイド
+  guidesDetail: 実際に使う前に例や制約を確認できます。
+  read: 使い方ガイドを読む（韓国語）→
+  latest: 最新ガイド（韓国語）
+  own: it-box独自のツール
+  ownDetail: Googleタイムラインの可視化など、データを端末内で扱えるツールを試せます。
+palette:
+  random: ランダムにツールを開く
+  randomDescription: 一覧からツールを一つ開きます。
+  theme: ダークモードを切り替える
+  themeDescription: ダークモードのオン・オフを切り替えます。
+  repo: GitHubリポジトリ
+  repoDescription: it-boxのソースコードをGitHubで開きます。
+  issue: 問題を報告
+  issueDescription: 不具合や改善案を報告します。
+  about: it-boxについて
+  aboutDescription: プロジェクト情報とオープンソースのライセンスを確認できます。
+  tools: ツール
+  actions: 操作
+  external: 外部リンク
+  pages: ページ
+site:
+  homeTitle: it-box {'|'} 開発者向けオンラインツール
+  language: 言語
+tools:
+  line-numberer:
+    title: "行番号の追加"
+    description: "各行の先頭に連番を付けます。"
+  trailing-whitespace-remover:
+    title: "行末の空白を削除"
+    description: "各行の末尾からスペースとタブを取り除きます。"
+  grapheme-reverser:
+    title: "テキストの反転"
+    description: "結合文字や絵文字を分割せず、文字の並びを逆にします。"
+  json-key-sorter:
+    title: "JSONキーの並べ替え"
+    description: "JSON文書全体のオブジェクトキーを並べ替えます。"
+  json-array-reverser:
+    title: "JSON配列の反転"
+    description: "JSON配列の要素を逆順にします。"
+  morse-encoder:
+    title: "モールス符号への変換"
+    description: "ラテン文字と数字をモールス符号に変換します。"
+  hex-to-text:
+    title: "16進数からテキストへ"
+    description: "16進数のバイト列をUTF-8テキストに変換します。"
+  text-to-hex:
+    title: "テキストから16進数へ"
+    description: "テキストをUTF-8の16進バイト列に変換します。"
+  rot13-converter:
+    title: "ROT13変換"
+    description: "ラテン文字を13文字ずらします。再適用すると元に戻ります。"
+  blank-line-remover:
+    title: "空行を削除"
+    description: "空の行や空白だけの行を取り除きます。"
+  local:
+    input: 入力
+    output: 出力
+    sample: 例を読み込む
+    reset: リセット
+    localNotice: 入力はこのブラウザー内で処理され、保存や送信は行われません。
+    convert: 変換
+    download: ダウンロード
+    file: ファイルを選択
+    loading: 処理中…
+    copy: 結果をコピー
+    previous: 前へ
+    next: 次へ
+    errors:
+      invalidInput: 入力とオプションを確認してください。
+      invalidJson: 無効なJSONです。引用符とカンマを確認してください。
+      textTooLarge: UTF-8のテキストは2 MiB以下にしてください。
+      fileTooLarge: ファイルが対応サイズを超えています。
+      unsupported: 対応していない形式またはブラウザー機能です。
+  age-dday-calculator:
+    title: 満年齢・日数計算
+  ascii-text-drawer:
+    title: ASCIIアート生成
+  base-converter:
+    title: 進数変換
+  base64-file-converter:
+    title: Base64ファイル変換
+  base64-string-converter:
+    title: Base64文字列変換
+  basic-auth-generator:
+    title: Basic認証ヘッダー生成
+  bcrypt:
+    title: bcryptハッシュ
+  benchmark-builder:
+    title: ベンチマーク比較
+  bip39-generator:
+    title: BIP39ニーモニック生成
+  business-number-validator:
+    title: 韓国の事業者・法人番号検証
+  camera-recorder:
+    title: カメラ録画
+  case-converter:
+    title: 大文字・小文字変換
+  chmod-calculator:
+    title: chmod権限計算
+  chronometer:
+    title: ストップウォッチ
+  color-contrast-checker:
+    title: 色のコントラスト検査
+  color-converter:
+    title: 色形式変換
+  cookie-parser:
+    title: Cookie解析
+  crontab-generator:
+    title: crontab生成
+  css-border-radius-generator:
+    title: CSS角丸生成
+  css-box-shadow-generator:
+    title: CSSボックスシャドウ生成
+  css-clamp-calculator:
+    title: CSS clamp()計算
+  css-gradient-generator:
+    title: CSSグラデーション生成
+  csv-to-json:
+    title: CSVからJSONへ
+  data-size-converter:
+    title: データ容量変換
+  date-converter:
+    title: 日時形式変換
+  device-information:
+    title: 端末情報
+  docker-run-to-docker-compose-converter:
+    title: DockerコマンドからComposeへ
+  duration-converter:
+    title: 時間単位変換
+  email-normalizer:
+    title: メールアドレス正規化
+  emoji-picker:
+    title: 絵文字検索
+  encryption:
+    title: テキストの暗号化・復号
+  env-to-json:
+    title: 環境変数とJSONの変換
+  eta-calculator:
+    title: 完了予定時刻の計算
+  file-hash-calculator:
+    title: ファイルハッシュ計算
+  git-memo:
+    title: Gitコマンド早見表
+  google-timeline-visualizer:
+    title: Googleタイムライン可視化
+  hangul-jamo-tool:
+    title: ハングルの字母分解と初声抽出
+  hangul-keyboard-converter:
+    title: ハングルキーボード入力変換
+  hash-text:
+    title: テキストハッシュ計算
+  hmac-generator:
+    title: HMAC生成
+  html-entities:
+    title: HTMLエンティティ変換
+  html-link-extractor:
+    title: HTMLリンク抽出
+  html-to-text:
+    title: HTMLからテキストへ
+  html-wysiwyg-editor:
+    title: HTMLビジュアルエディター
+  http-headers-parser:
+    title: HTTPヘッダー解析
+  http-request-generator:
+    title: HTTPリクエスト生成
+  http-status-codes:
+    title: HTTPステータスコード
+  iban-validator-and-parser:
+    title: IBAN検証・解析
+  image-converter:
+    title: 画像形式変換
+  image-resizer:
+    title: 画像サイズ変更
+  invisible-character-detector:
+    title: 不可視文字検出
+  ipv4-address-converter:
+    title: IPv4アドレス変換
+  ipv4-range-expander:
+    title: IPv4範囲拡張
+  ipv4-subnet-calculator:
+    title: IPv4サブネット計算
+  ipv6-ula-generator:
+    title: IPv6 ULA生成
+  json-diff:
+    title: JSON差分比較
+  json-lines-converter:
+    title: JSON Lines変換
+  json-merge:
+    title: JSONマージ
+  json-minify:
+    title: JSON圧縮
+  json-pointer:
+    title: JSON Pointerで値を取得
+  json-prettify:
+    title: JSON整形
+  json-table:
+    title: JSONを表で表示
+  json-to-csv:
+    title: JSONからCSVへ
+  json-to-json-schema:
+    title: JSONからJSON Schemaへ
+  json-to-toml:
+    title: JSONからTOMLへ
+  json-to-typescript:
+    title: JSONからTypeScriptへ
+  json-to-xml:
+    title: JSONからXMLへ
+  json-to-yaml-converter:
+    title: JSONからYAMLへ
+  jwt-parser:
+    title: JWT解析
+  keycode-info:
+    title: キーコード確認
+  korean-byte-counter:
+    title: 韓国語の文字数・バイト数
+  korean-number-converter:
+    title: 韓国語の数詞変換
+  line-ending-converter:
+    title: 改行コード変換
+  list-converter:
+    title: リスト変換
+  lorem-ipsum-generator:
+    title: ダミーテキスト生成
+  mac-address-generator:
+    title: MACアドレス生成
+  mac-address-lookup:
+    title: MACアドレスのベンダー検索
+  markdown-to-html:
+    title: MarkdownからHTMLへ
+  math-evaluator:
+    title: 数式計算
+  mime-types:
+    title: MIMEタイプ検索
+  numeronym-generator:
+    title: 数字略語生成
+  og-meta-generator:
+    title: Open Graphタグ生成
+  otp-generator:
+    title: ワンタイムパスワード生成・検証
+  password-strength-analyser:
+    title: パスワード強度分析
+  pdf-signature-checker:
+    title: PDF署名確認
+  percentage-calculator:
+    title: パーセント計算
+  phone-parser-and-formatter:
+    title: 電話番号解析・整形
+  pii-masker:
+    title: 個人情報マスキング
+  qrcode-generator:
+    title: QRコード生成
+  query-string-converter:
+    title: URLクエリ文字列変換
+  random-port-generator:
+    title: ランダムポート生成
+  regex-memo:
+    title: 正規表現早見表
+  regex-tester:
+    title: 正規表現テスト
+  roman-numeral-converter:
+    title: ローマ数字変換
+  rsa-key-pair-generator:
+    title: RSA鍵ペア生成
+  safelink-decoder:
+    title: Outlook Safe Linksのデコード
+  slugify-string:
+    title: URLスラッグ生成
+  sql-prettify:
+    title: SQL整形
+  string-escape-converter:
+    title: 文字列のエスケープ変換
+  string-obfuscator:
+    title: 文字列の伏せ字化
+  svg-placeholder-generator:
+    title: SVGプレースホルダー生成
+  temperature-converter:
+    title: 温度変換
+  text-diff:
+    title: テキスト差分比較
+  text-set-operations:
+    title: テキスト集合演算
+  text-statistics:
+    title: テキスト統計
+  text-to-binary:
+    title: テキストと二進数の変換
+  text-to-nato-alphabet:
+    title: テキストからNATOフォネティックコードへ
+  text-to-unicode:
+    title: テキストとUnicodeの変換
+  token-generator:
+    title: ランダムトークン生成
+  toml-to-json:
+    title: TOMLからJSONへ
+  toml-to-yaml:
+    title: TOMLからYAMLへ
+  ulid-generator:
+    title: ULID生成
+  unicode-normalizer:
+    title: Unicode正規化
+  url-encoder:
+    title: URLのエンコード・デコード
+  url-parser:
+    title: URL解析
+  user-agent-parser:
+    title: ユーザーエージェント解析
+  uuid-generator:
+    title: UUID生成
+  wifi-qrcode-generator:
+    title: Wi-Fi QRコード生成
+  word-frequency-counter:
+    title: 単語の出現回数
+  xml-formatter:
+    title: XML整形
+  xml-to-json:
+    title: XMLからJSONへ
+  yaml-prettify:
+    title: YAML整形
+  yaml-to-json-converter:
+    title: YAMLからJSONへ
+  yaml-to-toml:
+    title: YAMLからTOMLへ
+  categories:
+    favorite-tools: お気に入り
+    crypto: 暗号
+    converter: 変換
+    web: ウェブ
+    images and videos: 画像・動画
+    development: 開発
+    network: ネットワーク
+    math: 数学
+    measurement: 計測
+    text: テキスト
+    data: データ
+home:
+  categories:
+    newestTools: 新しいツール
+    favoriteTools: お気に入りのツール
+    allTools: すべてのツール
+    favoritesDndToolTip: ドラッグしてお気に入りの順序を変更できます
+  subtitle: 開発者向けの便利なツール
+  toggleMenu: メニューの開閉
+  home: ホーム
+  nav:
+    about: it-boxについて
+    aboutLabel: サイト情報
+    lightMode: ライトモード
+    darkMode: ダークモード
+    mode: 表示モード
+toolCard:
+  new: 新着
+search:
+  label: 検索

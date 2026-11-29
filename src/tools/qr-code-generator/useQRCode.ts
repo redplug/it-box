@@ -8,7 +8,7 @@ export function useQRCode({
   errorCorrectionLevel,
   options,
 }: {
-  text: MaybeRef<string>
+  text: MaybeRef<string | null>
   color: { foreground: MaybeRef<string>; background: MaybeRef<string> }
   errorCorrectionLevel?: MaybeRef<QRCodeErrorCorrectionLevel>
   options?: QRCodeToDataURLOptions
@@ -17,9 +17,18 @@ export function useQRCode({
 
   watch(
     [text, background, foreground, errorCorrectionLevel].filter(isRef),
-    async () => {
-      if (get(text)) {
-        qrcode.value = await QRCode.toDataURL(get(text).trim(), {
+    async (_, __, onCleanup) => {
+      let active = true;
+      onCleanup(() => {
+        active = false;
+      });
+      const value = get(text);
+      qrcode.value = '';
+      if (!value) {
+        return;
+      }
+      try {
+        const rendered = await QRCode.toDataURL(value, {
           color: {
             dark: get(foreground),
             light: get(background),
@@ -28,6 +37,12 @@ export function useQRCode({
           errorCorrectionLevel: get(errorCorrectionLevel) ?? 'M',
           ...options,
         });
+        if (active) {
+          qrcode.value = rendered;
+        }
+      }
+      catch {
+        // Oversized payloads cannot be rendered.
       }
     },
     { immediate: true },

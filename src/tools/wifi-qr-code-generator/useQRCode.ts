@@ -1,6 +1,7 @@
 import { type MaybeRef, get } from '@vueuse/core';
-import QRCode, { type QRCodeToDataURLOptions } from 'qrcode';
-import { isRef, ref, watch } from 'vue';
+import type { QRCodeToDataURLOptions } from 'qrcode';
+import { computed, ref } from 'vue';
+import { useQRCode } from '../qr-code-generator/useQRCode';
 
 export const wifiEncryptions = ['WEP', 'WPA', 'nopass', 'WPA2-EAP'] as const;
 export type WifiEncryption = typeof wifiEncryptions[number];
@@ -110,37 +111,17 @@ export function useWifiQRCode({
   color: { background, foreground },
   options,
 }: IWifiQRCodeOptions) {
-  const qrcode = ref('');
   const encryption = ref<WifiEncryption>('WPA');
-
-  watch(
-    [ssid, password, encryption, eapMethod, isHiddenSSID, eapAnonymous, eapIdentity, eapPhase2Method, background, foreground].filter(isRef),
-    async () => {
-      // @see https://github.com/zxing/zxing/wiki/Barcode-Contents#wi-fi-network-config-android-ios-11
-      // This is the full spec, there's quite a bit of logic to generate the string embeddedin the QR code.
-      const text = getQrCodeText({
-        ssid: get(ssid),
-        password: get(password),
-        encryption: get(encryption),
-        eapMethod: get(eapMethod),
-        isHiddenSSID: get(isHiddenSSID),
-        eapAnonymous: get(eapAnonymous),
-        eapIdentity: get(eapIdentity),
-        eapPhase2Method: get(eapPhase2Method),
-      });
-      if (text) {
-        qrcode.value = await QRCode.toDataURL(get(text).trim(), {
-          color: {
-            dark: get(foreground),
-            light: get(background),
-            ...options?.color,
-          },
-          errorCorrectionLevel: 'M',
-          ...options,
-        });
-      }
-    },
-    { immediate: true },
-  );
+  const text = computed(() => getQrCodeText({
+    ssid: get(ssid),
+    password: get(password),
+    encryption: get(encryption),
+    eapMethod: get(eapMethod),
+    isHiddenSSID: get(isHiddenSSID),
+    eapAnonymous: get(eapAnonymous),
+    eapIdentity: get(eapIdentity),
+    eapPhase2Method: get(eapPhase2Method),
+  }));
+  const { qrcode } = useQRCode({ text, color: { foreground, background }, options });
   return { qrcode, encryption };
 }

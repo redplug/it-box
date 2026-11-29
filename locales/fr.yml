@@ -52,6 +52,55 @@ toolCard:
 search:
   label: Rechercher
 tools:
+  local:
+    input: Entrée
+    output: Résultat
+    sample: Charger un exemple
+    reset: Réinitialiser
+    localNotice: Les données sont traitées uniquement dans ce navigateur, sans être enregistrées ni transmises.
+    convert: Convertir
+    download: Télécharger
+    file: Choisir un fichier
+    loading: Traitement…
+    copy: Copier le résultat
+    previous: Précédent
+    next: Suivant
+    errors:
+      invalidInput: Vérifiez la saisie et les options.
+      invalidJson: JSON non valide. Vérifiez les guillemets et les virgules.
+      textTooLarge: Le texte UTF-8 ne doit pas dépasser 2 Mio.
+      fileTooLarge: Le fichier dépasse la taille autorisée.
+      unsupported: Format ou fonctionnalité du navigateur non pris en charge.
+  line-numberer:
+    title: "Numéroter les lignes"
+    description: "Ajoute un numéro séquentiel à chaque ligne."
+  trailing-whitespace-remover:
+    title: "Supprimer les espaces en fin de ligne"
+    description: "Supprime les espaces et tabulations en fin de ligne."
+  grapheme-reverser:
+    title: "Inverser le texte"
+    description: "Inverse le texte en préservant les caractères combinés et les émojis."
+  json-key-sorter:
+    title: "Trier les clés JSON"
+    description: "Trie les clés des objets dans tout le document JSON."
+  json-array-reverser:
+    title: "Inverser un tableau JSON"
+    description: "Inverse l’ordre des éléments d’un tableau JSON."
+  morse-encoder:
+    title: "Encoder en morse"
+    description: "Convertit les lettres latines et les chiffres en code Morse."
+  hex-to-text:
+    title: "Hexadécimal vers texte"
+    description: "Décode des octets hexadécimaux en texte UTF-8."
+  text-to-hex:
+    title: "Texte vers hexadécimal"
+    description: "Encode le texte en octets UTF-8 hexadécimaux."
+  rot13-converter:
+    title: "Conversion ROT13"
+    description: "Décale les lettres latines de 13 positions. Réappliquez la conversion pour retrouver le texte original."
+  blank-line-remover:
+    title: "Supprimer les lignes vides"
+    description: "Supprime les lignes vides ou composées uniquement de caractères d’espacement."
   categories:
     favorite-tools: 'Vos outils favoris'
     crypto: Cryptographie

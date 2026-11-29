@@ -1,0 +1,135 @@
+path	spec	scenario
+/age-dday-calculator	tools/tool-workflows.e2e.spec.ts	exercise /age-dday-calculator
+/ascii-text-drawer	tools/tool-workflows.e2e.spec.ts	exercise /ascii-text-drawer
+/base-converter	tools/conversion-vectors.e2e.spec.ts	base-converter returns the expected result for a custom input
+/base64-file-converter	tools/tool-workflows.e2e.spec.ts	exercise /base64-file-converter
+/base64-string-converter	tools/conversion-vectors.e2e.spec.ts	base64-string-converter returns the expected result for a custom input
+/basic-auth-generator	tools/conversion-vectors.e2e.spec.ts	basic-auth-generator returns the expected result for a custom input
+/bcrypt	tools/tool-workflows.e2e.spec.ts	exercise /bcrypt
+/benchmark-builder	tools/tool-workflows.e2e.spec.ts	exercise /benchmark-builder
+/bip39-generator	tools/conversion-vectors.e2e.spec.ts	bip39-generator returns the expected result for a custom input
+/blank-line-remover	tools/text-utilities/utilities.e2e.spec.ts	/blank-line-remover transforms a custom value
+/business-number-validator	tools/conversion-vectors.e2e.spec.ts	business-number-validator returns the expected result for a custom input
+/camera-recorder	tools/tool-workflows.e2e.spec.ts	camera-recorder explains denied permission
+/case-converter	tools/conversion-vectors.e2e.spec.ts	case-converter returns the expected result for a custom input
+/chmod-calculator	tools/tool-workflows.e2e.spec.ts	exercise /chmod-calculator
+/chronometer	tools/tool-workflows.e2e.spec.ts	exercise /chronometer
+/color-contrast-checker	tools/additional-tools.e2e.spec.ts	new tool: color-contrast-checker supports direct access, sample and reset
+/color-converter	tools/color-converter/color-converter.e2e.spec.ts	Color is converted from its name to other formats
+/cookie-parser	tools/additional-tools.e2e.spec.ts	new tool: cookie-parser supports direct access, sample and reset
+/crontab-generator	tools/conversion-vectors.e2e.spec.ts	crontab-generator returns the expected result for a custom input
+/css-border-radius-generator	tools/additional-tools.e2e.spec.ts	new tool: css-border-radius-generator supports direct access, sample and reset
+/css-box-shadow-generator	tools/additional-tools.e2e.spec.ts	new tool: css-box-shadow-generator supports direct access, sample and reset
+/css-clamp-calculator	tools/additional-tools.e2e.spec.ts	new tool: css-clamp-calculator supports direct access, sample and reset
+/css-gradient-generator	tools/additional-tools.e2e.spec.ts	new tool: css-gradient-generator supports direct access, sample and reset
+/csv-to-json	tools/additional-tools.e2e.spec.ts	new tool: csv-to-json supports direct access, sample and reset
+/data-size-converter	tools/additional-tools.e2e.spec.ts	new tool: data-size-converter supports direct access, sample and reset
+/date-converter	tools/date-time-converter/date-time-converter.e2e.spec.ts	Format is auto detected from a date and the date is correctly converted
+/device-information	tools/tool-workflows.e2e.spec.ts	exercise /device-information
+/docker-run-to-docker-compose-converter	tools/conversion-vectors.e2e.spec.ts	docker-run-to-docker-compose-converter returns the expected result for a custom input
+/duration-converter	tools/additional-tools.e2e.spec.ts	new tool: duration-converter supports direct access, sample and reset
+/email-normalizer	tools/conversion-vectors.e2e.spec.ts	email-normalizer returns the expected result for a custom input
+/emoji-picker	tools/conversion-vectors.e2e.spec.ts	emoji-picker returns the expected result for a custom input
+/encryption	tools/tool-workflows.e2e.spec.ts	exercise /encryption
+/env-to-json	tools/additional-tools.e2e.spec.ts	new tool: env-to-json supports direct access, sample and reset
+/eta-calculator	tools/conversion-vectors.e2e.spec.ts	eta-calculator returns the expected result for a custom input
+/file-hash-calculator	tools/additional-tools.e2e.spec.ts	file hash computes a known checksum and invalidates when algorithm changes
+/git-memo	tools/tool-workflows.e2e.spec.ts	exercise /git-memo
+/google-timeline-visualizer	tools/google-timeline-visualizer/google-timeline-visualizer.e2e.spec.ts	analyzes nested segments and summarizes available and visited dates
+/grapheme-reverser	tools/text-utilities/utilities.e2e.spec.ts	/grapheme-reverser transforms a custom value
+/hangul-jamo-tool	tools/conversion-vectors.e2e.spec.ts	hangul-jamo-tool returns the expected result for a custom input
+/hangul-keyboard-converter	tools/conversion-vectors.e2e.spec.ts	hangul-keyboard-converter returns the expected result for a custom input
+/hash-text	tools/conversion-vectors.e2e.spec.ts	hash-text returns the expected result for a custom input
+/hex-to-text	tools/text-utilities/utilities.e2e.spec.ts	/hex-to-text transforms a custom value
+/hmac-generator	tools/conversion-vectors.e2e.spec.ts	hmac-generator returns the expected result for a custom input
+/html-entities	tools/conversion-vectors.e2e.spec.ts	html-entities returns the expected result for a custom input
+/html-link-extractor	tools/additional-tools.e2e.spec.ts	new tool: html-link-extractor supports direct access, sample and reset
+/html-to-text	tools/additional-tools.e2e.spec.ts	new tool: html-to-text supports direct access, sample and reset
+/html-wysiwyg-editor	tools/tool-workflows.e2e.spec.ts	exercise /html-wysiwyg-editor
+/http-headers-parser	tools/additional-tools.e2e.spec.ts	new tool: http-headers-parser supports direct access, sample and reset
+/http-request-generator	tools/additional-tools.e2e.spec.ts	new tool: http-request-generator supports direct access, sample and reset
+/http-status-codes	tools/conversion-vectors.e2e.spec.ts	http-status-codes returns the expected result for a custom input
+/iban-validator-and-parser	tools/iban-validator-and-parser/iban-validator-and-parser.e2e.spec.ts	iban info are extracted from a valid iban
+/image-converter	tools/additional-tools.e2e.spec.ts	new tool: image-converter processes and downloads actual image bytes
+/image-resizer	tools/additional-tools.e2e.spec.ts	new tool: image-resizer processes and downloads actual image bytes
+/invisible-character-detector	tools/additional-tools.e2e.spec.ts	new tool: invisible-character-detector supports direct access, sample and reset
+/ipv4-address-converter	tools/conversion-vectors.e2e.spec.ts	ipv4-address-converter returns the expected result for a custom input
+/ipv4-range-expander	tools/ipv4-range-expander/ipv4-range-expander.e2e.spec.ts	Calculates correct for valid input
+/ipv4-subnet-calculator	tools/conversion-vectors.e2e.spec.ts	ipv4-subnet-calculator returns the expected result for a custom input
+/ipv6-ula-generator	tools/tool-workflows.e2e.spec.ts	exercise /ipv6-ula-generator
+/json-array-reverser	tools/text-utilities/utilities.e2e.spec.ts	/json-array-reverser transforms a custom value
+/json-diff	tools/json-diff/json-diff.e2e.spec.ts	Identical JSONs have a custom result message
+/json-key-sorter	tools/text-utilities/utilities.e2e.spec.ts	/json-key-sorter transforms a custom value
+/json-lines-converter	tools/additional-tools.e2e.spec.ts	new tool: json-lines-converter supports direct access, sample and reset
+/json-merge	tools/additional-tools.e2e.spec.ts	new tool: json-merge supports direct access, sample and reset
+/json-minify	tools/conversion-vectors.e2e.spec.ts	json-minify returns the expected result for a custom input
+/json-pointer	tools/additional-tools.e2e.spec.ts	new tool: json-pointer supports direct access, sample and reset
+/json-prettify	tools/conversion-vectors.e2e.spec.ts	json-prettify returns the expected result for a custom input
+/json-table	tools/additional-tools.e2e.spec.ts	new tool: json-table supports direct access, sample and reset
+/json-to-csv	tools/json-to-csv/json-to-csv.e2e.spec.ts	Provided json is converted to csv
+/json-to-json-schema	tools/additional-tools.e2e.spec.ts	new tool: json-to-json-schema supports direct access, sample and reset
+/json-to-toml	tools/json-to-toml/json-to-toml.e2e.spec.ts	JSON is parsed and outputs clean TOML
+/json-to-typescript	tools/additional-tools.e2e.spec.ts	new tool: json-to-typescript supports direct access, sample and reset
+/json-to-xml	tools/conversion-vectors.e2e.spec.ts	json-to-xml returns the expected result for a custom input
+/json-to-yaml-converter	tools/json-to-yaml-converter/json-to-yaml.e2e.spec.ts	json is parsed and output clean yaml
+/jwt-parser	tools/tool-workflows.e2e.spec.ts	exercise /jwt-parser
+/keycode-info	tools/tool-workflows.e2e.spec.ts	exercise /keycode-info
+/korean-byte-counter	tools/conversion-vectors.e2e.spec.ts	korean-byte-counter returns the expected result for a custom input
+/korean-number-converter	tools/conversion-vectors.e2e.spec.ts	korean-number-converter returns the expected result for a custom input
+/line-ending-converter	tools/additional-tools.e2e.spec.ts	new tool: line-ending-converter supports direct access, sample and reset
+/line-numberer	tools/text-utilities/utilities.e2e.spec.ts	/line-numberer transforms a custom value
+/list-converter	tools/list-converter/list-converter.e2e.spec.ts	Simple list should be converted with default settings
+/lorem-ipsum-generator	tools/tool-workflows.e2e.spec.ts	exercise /lorem-ipsum-generator
+/mac-address-generator	tools/tool-workflows.e2e.spec.ts	exercise /mac-address-generator
+/mac-address-lookup	tools/conversion-vectors.e2e.spec.ts	mac-address-lookup returns the expected result for a custom input
+/markdown-to-html	tools/conversion-vectors.e2e.spec.ts	markdown-to-html returns the expected result for a custom input
+/math-evaluator	tools/conversion-vectors.e2e.spec.ts	math-evaluator returns the expected result for a custom input
+/mime-types	tools/tool-workflows.e2e.spec.ts	exercise /mime-types
+/morse-encoder	tools/text-utilities/utilities.e2e.spec.ts	/morse-encoder transforms a custom value
+/numeronym-generator	tools/conversion-vectors.e2e.spec.ts	numeronym-generator returns the expected result for a custom input
+/og-meta-generator	tools/conversion-vectors.e2e.spec.ts	og-meta-generator returns the expected result for a custom input
+/otp-generator	tools/otp-code-generator-and-validator/otp-code-generator.e2e.spec.ts	Secret hexa value is computed from provided secret
+/password-strength-analyser	tools/password-strength-analyser/password-strength-analyser.e2e.spec.ts	Computes the brute force attack time of a password
+/pdf-signature-checker	tools/tool-workflows.e2e.spec.ts	exercise /pdf-signature-checker
+/percentage-calculator	tools/percentage-calculator/percentage-calculator.e2e.spec.ts	Correctly works out percentages
+/phone-parser-and-formatter	tools/conversion-vectors.e2e.spec.ts	phone-parser-and-formatter returns the expected result for a custom input
+/pii-masker	tools/conversion-vectors.e2e.spec.ts	pii-masker returns the expected result for a custom input
+/qrcode-generator	tools/tool-workflows.e2e.spec.ts	/qrcode-generator renders the expected payload and clears stale output
+/query-string-converter	tools/additional-tools.e2e.spec.ts	new tool: query-string-converter supports direct access, sample and reset
+/random-port-generator	tools/tool-workflows.e2e.spec.ts	exercise /random-port-generator
+/regex-memo	tools/tool-workflows.e2e.spec.ts	exercise /regex-memo
+/regex-tester	tools/tool-workflows.e2e.spec.ts	exercise /regex-tester
+/roman-numeral-converter	tools/conversion-vectors.e2e.spec.ts	roman-numeral-converter returns the expected result for a custom input
+/rot13-converter	tools/text-utilities/utilities.e2e.spec.ts	/rot13-converter transforms a custom value
+/rsa-key-pair-generator	tools/tool-workflows.e2e.spec.ts	exercise /rsa-key-pair-generator
+/safelink-decoder	tools/conversion-vectors.e2e.spec.ts	safelink-decoder returns the expected result for a custom input
+/slugify-string	tools/conversion-vectors.e2e.spec.ts	slugify-string returns the expected result for a custom input
+/sql-prettify	tools/conversion-vectors.e2e.spec.ts	sql-prettify returns the expected result for a custom input
+/string-escape-converter	tools/additional-tools.e2e.spec.ts	new tool: string-escape-converter supports direct access, sample and reset
+/string-obfuscator	tools/conversion-vectors.e2e.spec.ts	string-obfuscator returns the expected result for a custom input
+/svg-placeholder-generator	tools/tool-workflows.e2e.spec.ts	exercise /svg-placeholder-generator
+/temperature-converter	tools/conversion-vectors.e2e.spec.ts	temperature-converter returns the expected result for a custom input
+/text-diff	tools/tool-workflows.e2e.spec.ts	exercise /text-diff
+/text-set-operations	tools/additional-tools.e2e.spec.ts	new tool: text-set-operations supports direct access, sample and reset
+/text-statistics	tools/conversion-vectors.e2e.spec.ts	text-statistics returns the expected result for a custom input
+/text-to-binary	tools/text-to-binary/text-to-binary.e2e.spec.ts	Text to binary conversion
+/text-to-hex	tools/text-utilities/utilities.e2e.spec.ts	/text-to-hex transforms a custom value
+/text-to-nato-alphabet	tools/conversion-vectors.e2e.spec.ts	text-to-nato-alphabet returns the expected result for a custom input
+/text-to-unicode	tools/text-to-unicode/text-to-unicode.e2e.spec.ts	Text to unicode conversion
+/token-generator	tools/token-generator/token-generator.e2e.spec.ts	New token on refresh
+/toml-to-json	tools/toml-to-json/toml-to-json.e2e.spec.ts	TOML is parsed and outputs clean JSON
+/toml-to-yaml	tools/toml-to-yaml/toml-to-yaml.e2e.spec.ts	TOML is parsed and outputs clean YAML
+/trailing-whitespace-remover	tools/text-utilities/utilities.e2e.spec.ts	/trailing-whitespace-remover transforms a custom value
+/ulid-generator	tools/ulid-generator/ulid-generator.e2e.spec.ts	the refresh button generates a new ulid
+/unicode-normalizer	tools/additional-tools.e2e.spec.ts	new tool: unicode-normalizer supports direct access, sample and reset
+/url-encoder	tools/conversion-vectors.e2e.spec.ts	url-encoder returns the expected result for a custom input
+/url-parser	tools/conversion-vectors.e2e.spec.ts	url-parser returns the expected result for a custom input
+/user-agent-parser	tools/conversion-vectors.e2e.spec.ts	user-agent-parser returns the expected result for a custom input
+/uuid-generator	tools/tool-workflows.e2e.spec.ts	exercise /uuid-generator
+/wifi-qrcode-generator	tools/tool-workflows.e2e.spec.ts	/wifi-qrcode-generator renders the expected payload and clears stale output
+/word-frequency-counter	tools/additional-tools.e2e.spec.ts	new tool: word-frequency-counter supports direct access, sample and reset
+/xml-formatter	tools/conversion-vectors.e2e.spec.ts	xml-formatter returns the expected result for a custom input
+/xml-to-json	tools/conversion-vectors.e2e.spec.ts	xml-to-json returns the expected result for a custom input
+/yaml-prettify	tools/conversion-vectors.e2e.spec.ts	yaml-prettify returns the expected result for a custom input
+/yaml-to-json-converter	tools/yaml-to-json-converter/yaml-to-json.e2e.spec.ts	Yaml is parsed and output clean json
+/yaml-to-toml	tools/yaml-to-toml/yaml-to-toml.e2e.spec.ts	JSON is parsed and outputs clean TOML

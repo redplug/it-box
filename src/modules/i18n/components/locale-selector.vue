@@ -1,9 +1,10 @@
 <script setup lang="ts">
-const { availableLocales, locale } = useI18n();
+const { availableLocales, locale, t } = useI18n();
 
 const localesLong: Record<string, string> = {
   ko: '한국어',
   en: 'English',
+  ja: '日本語',
   de: 'Deutsch',
   es: 'Español',
   fr: 'Français',
@@ -27,7 +28,7 @@ const localeOptions = computed(() =>
   <c-select
     v-model:value="locale"
     :options="localeOptions"
-    placeholder="언어 선택"
+    :placeholder="t('site.language')"
     w-100px
   />
 </template>
