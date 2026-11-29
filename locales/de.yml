@@ -1,3 +1,10 @@
+usageGuide:
+  title: "So verwenden Sie dieses Werkzeug sicher"
+  steps: "Schritte"
+  examples: "Beispiel und Einschränkungen"
+  safety: "Sicherheitshinweis"
+  background: "Hintergrund"
+  faq: "Häufig gestellte Fragen"
 '404':
   notFound: 404 Nicht gefunden
   sorry: Entschuldigung, diese Seite scheint nicht zu existieren
@@ -80,6 +87,15 @@ toolCard:
 search:
   label: Suche
 tools:
+  text-to-base32:
+    title: "Text zu Base32"
+    description: "UTF-8-Text in Standard-Base32 kodieren."
+  base32-to-text:
+    title: "Base32 zu Text"
+    description: "Standard-Base32 als UTF-8-Text dekodieren."
+  json-structure-summary:
+    title: "JSON-Strukturübersicht"
+    description: "Objekte, Arrays, Schlüssel und Werttypen zählen und die maximale Tiefe ermitteln."
   local:
     input: Eingabe
     output: Ausgabe

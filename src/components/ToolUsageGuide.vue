@@ -1,37 +1,77 @@
 <script setup lang="ts">
+import { computed, shallowRef, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import type { ToolGuide } from '@/content/tool-guides';
 
-defineProps<{ guide: ToolGuide }>();
+const props = defineProps<{ path: string; guide: ToolGuide }>();
+const { locale, t } = useI18n();
+const translations = import.meta.glob<{ default: Record<string, ToolGuide> }>('../content/tool-guide-translations/*.json');
+const localized = shallowRef<{ lang: string; guide: ToolGuide }>();
+
+watch([() => props.path, locale], async ([path, lang], _, onCleanup) => {
+  localized.value = undefined;
+  const load = translations[`../content/tool-guide-translations/tool-guide-${lang}.json`];
+  if (!load) {
+    return;
+  }
+  let current = true;
+  onCleanup(() => {
+    current = false;
+  });
+  try {
+    const guide = (await load()).default[path];
+    if (current && guide) {
+      localized.value = { lang, guide };
+    }
+  }
+  catch {
+    // Keep the Korean guide available if the translation chunk fails to load.
+  }
+}, { immediate: true });
+
+const displayed = computed(() => localized.value?.guide ?? props.guide);
+const language = computed(() => localized.value?.lang ?? 'ko');
+const label = (key: string) => t(`usageGuide.${key}`, {}, { locale: language.value });
 </script>
 
 <template>
-  <section class="tool-usage-guide" aria-labelledby="tool-usage-guide-title">
-    <h2 id="tool-usage-guide-title">이 도구를 안전하게 사용하는 방법</h2>
-    <p class="purpose">{{ guide.purpose }}</p>
+  <section class="tool-usage-guide" aria-labelledby="tool-usage-guide-title" :lang="language">
+    <h2 id="tool-usage-guide-title">
+      {{ label('title') }}
+    </h2>
+    <p class="purpose">
+      {{ displayed.purpose }}
+    </p>
 
-    <h3>사용 순서</h3>
+    <h3>{{ label('steps') }}</h3>
     <ol>
-      <li v-for="step in guide.steps" :key="step">{{ step }}</li>
+      <li v-for="step in displayed.steps" :key="step">
+        {{ step }}
+      </li>
     </ol>
 
-    <h3>예시와 한계</h3>
-    <p>{{ guide.example }}</p>
-    <p>{{ guide.limitations }}</p>
+    <h3>{{ label('examples') }}</h3>
+    <p>{{ displayed.example }}</p>
+    <p>{{ displayed.limitations }}</p>
 
     <div class="safety-note">
-      <strong>보안 주의</strong>
-      <p>{{ guide.safety }}</p>
+      <strong>{{ label('safety') }}</strong>
+      <p>{{ displayed.safety }}</p>
     </div>
 
-    <template v-if="guide.background?.length">
-      <h3>배경 지식</h3>
-      <p v-for="paragraph in guide.background" :key="paragraph">{{ paragraph }}</p>
+    <template v-if="displayed.background?.length">
+      <h3>{{ label('background') }}</h3>
+      <p v-for="paragraph in displayed.background" :key="paragraph">
+        {{ paragraph }}
+      </p>
     </template>
 
-    <template v-if="guide.faq?.length">
-      <h3>자주 묻는 질문</h3>
-      <div v-for="item in guide.faq" :key="item.q" class="faq-item">
-        <p class="faq-question">Q. {{ item.q }}</p>
+    <template v-if="displayed.faq?.length">
+      <h3>{{ label('faq') }}</h3>
+      <div v-for="item in displayed.faq" :key="item.q" class="faq-item">
+        <p class="faq-question">
+          Q. {{ item.q }}
+        </p>
         <p>A. {{ item.a }}</p>
       </div>
     </template>

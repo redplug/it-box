@@ -60,7 +60,7 @@ const showAd = computed(() => route.path !== '/google-timeline-visualizer');
     <div class="tool-content">
       <slot />
     </div>
-    <ToolUsageGuide v-if="usageGuide" :guide="usageGuide" />
+    <ToolUsageGuide v-if="usageGuide" :path="route.path" :guide="usageGuide" />
     <AdSlot v-if="showAd" placement="tool-bottom" />
   </BaseLayout>
 </template>

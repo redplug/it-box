@@ -1,3 +1,10 @@
+usageGuide:
+  title: "How to use this tool safely"
+  steps: "Steps"
+  examples: "Example and limitations"
+  safety: "Security note"
+  background: "Background"
+  faq: "Frequently asked questions"
 palette:
   random: 'Random tool'
   randomDescription: 'Get a random tool from the list.'
@@ -90,6 +97,15 @@ toolCard:
 search:
   label: Search
 tools:
+  text-to-base32:
+    title: "Text to Base32"
+    description: "Encode UTF-8 text as standard Base32."
+  base32-to-text:
+    title: "Base32 to Text"
+    description: "Decode standard Base32 into UTF-8 text."
+  json-structure-summary:
+    title: "JSON Structure Summary"
+    description: "Count objects, arrays, keys and value types, and measure maximum depth."
   line-numberer:
     title: "Line Numberer"
     description: "Add a sequential number to each line."

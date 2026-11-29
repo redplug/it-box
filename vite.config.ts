@@ -68,7 +68,8 @@ export default defineConfig(({ mode }) => {
         // These files must be served as plain text/XML, not routed to the SPA shell.
         navigateFallbackDenylist: [/^\/(?:robots\.txt|sitemap\.xml|ads\.txt)$/],
         // Prerendered pages (dist/<path>/index.html) stay out of the precache; only the root shell is cached.
-        globIgnores: ['**/*/index.html'],
+        // Guide translations load on demand for the selected language.
+        globIgnores: ['**/*/index.html', '**/tool-guide-*.js'],
       },
       manifest: {
         name: 'it-box',

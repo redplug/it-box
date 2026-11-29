@@ -3,6 +3,27 @@ import type { ToolGuide } from '../tool-guides';
 const localProcessing = '입력은 현재 브라우저에서 처리됩니다. 결과를 붙여넣거나 공유하기 전에 원문과 비교하세요.';
 
 export const textUtilityGuides: Record<string, ToolGuide> = {
+  '/text-to-base32': {
+    purpose: 'UTF-8 텍스트를 표준 Base32 문자열로 변환합니다.',
+    steps: ['텍스트를 입력합니다.', '필요한 경우 등호 패딩을 포함해 결과를 복사합니다.'],
+    example: 'foobar를 입력하면 MZXW6YTBOI======가 나옵니다.',
+    limitations: '표준 Base32 알파벳 A–Z와 2–7을 사용합니다.',
+    safety: 'Base32 문자열은 쉽게 원문으로 돌아갈 수 있습니다. 비밀 정보는 공유하지 마세요.',
+  },
+  '/base32-to-text': {
+    purpose: '표준 Base32 문자열을 UTF-8 텍스트로 복원합니다.',
+    steps: ['Base32 문자열을 입력합니다.', '오류가 나면 문자와 패딩, UTF-8 형식을 확인합니다.'],
+    example: 'MZXW6YTBOI======를 입력하면 foobar가 나옵니다.',
+    limitations: '대소문자, 공백과 패딩 생략을 허용합니다. 비표준 알파벳과 유효하지 않은 UTF-8은 거부합니다.',
+    safety: '복원한 값에 비밀 정보가 포함돼 있는지 확인한 뒤 공유하세요.',
+  },
+  '/json-structure-summary': {
+    purpose: 'JSON 안의 객체, 배열, 키, 값 유형 수와 최대 깊이를 확인합니다.',
+    steps: ['유효한 JSON을 붙여넣습니다.', '결과에서 유형별 개수와 최대 깊이를 확인합니다.'],
+    example: '{"a":[1,null]}은 객체 1개, 배열 1개, 키 1개, 숫자 1개, null 1개, 최대 깊이 2입니다.',
+    limitations: '최상위 값의 깊이는 0입니다. 같은 객체 내 중복 키는 JSON 파싱 결과의 마지막 값을 기준으로 계산합니다.',
+    safety: localProcessing,
+  },
   '/line-numberer': {
     purpose: '코드 검토 메모나 목록에 줄 번호를 추가합니다.',
     steps: ['여러 줄의 텍스트를 붙여넣습니다.', '번호와 원문을 확인하고 결과를 복사합니다.'],

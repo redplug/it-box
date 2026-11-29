@@ -1,3 +1,10 @@
+usageGuide:
+  title: "이 도구를 안전하게 사용하는 방법"
+  steps: "사용 순서"
+  examples: "예시와 한계"
+  safety: "보안 주의"
+  background: "배경 지식"
+  faq: "자주 묻는 질문"
 palette:
   random: '무작위 도구'
   randomDescription: '목록에서 도구 하나를 무작위로 엽니다.'
@@ -139,6 +146,15 @@ toolCard:
 search:
   label: '도구 검색'
 tools:
+  text-to-base32:
+    title: "텍스트에서 Base32로"
+    description: "UTF-8 텍스트를 표준 Base32로 인코딩합니다."
+  base32-to-text:
+    title: "Base32에서 텍스트로"
+    description: "표준 Base32 값을 UTF-8 텍스트로 복원합니다."
+  json-structure-summary:
+    title: "JSON 구조 요약"
+    description: "객체·배열·키·값 유형 수와 최대 깊이를 계산합니다."
   line-numberer:
     title: "줄 번호 추가"
     description: "각 줄 앞에 순서대로 번호를 붙입니다."

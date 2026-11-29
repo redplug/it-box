@@ -1,3 +1,10 @@
+usageGuide:
+  title: "Cách sử dụng công cụ an toàn"
+  steps: "Các bước"
+  examples: "Ví dụ và giới hạn"
+  safety: "Lưu ý bảo mật"
+  background: "Thông tin nền"
+  faq: "Câu hỏi thường gặp"
 home:
   categories:
     newestTools: Công cụ mới nhất
@@ -58,6 +65,15 @@ toolCard:
 search:
   label: Tìm kiếm
 tools:
+  text-to-base32:
+    title: "Văn bản sang Base32"
+    description: "Mã hóa văn bản UTF-8 theo chuẩn Base32."
+  base32-to-text:
+    title: "Base32 sang văn bản"
+    description: "Giải mã Base32 chuẩn thành văn bản UTF-8."
+  json-structure-summary:
+    title: "Tóm tắt cấu trúc JSON"
+    description: "Đếm đối tượng, mảng, khóa và các kiểu giá trị, đồng thời tính độ sâu tối đa."
   local:
     input: Đầu vào
     output: Kết quả

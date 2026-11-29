@@ -1,4 +1,6 @@
 import { checkTextSize, parseJson } from '../_shared/local-tool';
+import { decodeBase32, encodeBase32 } from './base32';
+import { summarizeJson } from './json-structure';
 
 function reverseText(text: string): string {
   if (typeof Intl.Segmenter === 'undefined') {
@@ -48,6 +50,9 @@ function decodeHex(text: string): string {
 }
 
 export const textUtilities = {
+  'text-to-base32': { sample: 'foobar', run: encodeBase32 },
+  'base32-to-text': { sample: 'MZXW6YTBOI======', run: decodeBase32 },
+  'json-structure-summary': { sample: '{"posts":[{"id":1}]}', run: summarizeJson },
   'line-numberer': { sample: 'Alpha\nBeta', run: (text: string) => lines(text).map((line, index) => `${index + 1}. ${line}`).join('\n') },
   'trailing-whitespace-remover': {
     sample: '  Alpha  \n Beta\t',

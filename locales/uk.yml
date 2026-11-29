@@ -1,3 +1,10 @@
+usageGuide:
+  title: "Як безпечно користуватися цим інструментом"
+  steps: "Кроки"
+  examples: "Приклад і обмеження"
+  safety: "Зауваження щодо безпеки"
+  background: "Передумови"
+  faq: "Поширені запитання"
 home:
   categories:
     newestTools: Найновіші інструменти
@@ -58,6 +65,15 @@ toolCard:
 search:
   label: Пошук
 tools:
+  text-to-base32:
+    title: "Текст у Base32"
+    description: "Кодує текст UTF-8 у стандартний Base32."
+  base32-to-text:
+    title: "Base32 у текст"
+    description: "Декодує стандартний Base32 у текст UTF-8."
+  json-structure-summary:
+    title: "Огляд структури JSON"
+    description: "Підраховує об’єкти, масиви, ключі й типи значень та визначає максимальну глибину."
   local:
     input: Вхідні дані
     output: Результат

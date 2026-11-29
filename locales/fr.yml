@@ -1,3 +1,10 @@
+usageGuide:
+  title: "Utiliser cet outil en toute sécurité"
+  steps: "Étapes"
+  examples: "Exemple et limites"
+  safety: "Note de sécurité"
+  background: "Contexte"
+  faq: "Questions fréquentes"
 home:
   categories:
     newestTools: 'Les nouveaux outils'
@@ -52,6 +59,15 @@ toolCard:
 search:
   label: Rechercher
 tools:
+  text-to-base32:
+    title: "Texte vers Base32"
+    description: "Encode du texte UTF-8 en Base32 standard."
+  base32-to-text:
+    title: "Base32 vers texte"
+    description: "Décode le Base32 standard en texte UTF-8."
+  json-structure-summary:
+    title: "Résumé de la structure JSON"
+    description: "Compte les objets, tableaux, clés et types de valeurs, puis mesure la profondeur maximale."
   local:
     input: Entrée
     output: Résultat

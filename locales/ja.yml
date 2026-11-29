@@ -1,3 +1,10 @@
+usageGuide:
+  title: "このツールを安全に使うには"
+  steps: "手順"
+  examples: "例と制約"
+  safety: "セキュリティ上の注意"
+  background: "背景知識"
+  faq: "よくある質問"
 homeIntro:
   eyebrow: 開発者向けツール
   title: 日々の開発に使えるオンラインツール
@@ -31,6 +38,15 @@ site:
   homeTitle: it-box {'|'} 開発者向けオンラインツール
   language: 言語
 tools:
+  text-to-base32:
+    title: "テキストからBase32へ"
+    description: "UTF-8テキストを標準Base32でエンコードします。"
+  base32-to-text:
+    title: "Base32からテキストへ"
+    description: "標準Base32からUTF-8テキストにデコードします。"
+  json-structure-summary:
+    title: "JSON構造の概要"
+    description: "オブジェクト、配列、キー、値の型を数え、最大の深さを求めます。"
   line-numberer:
     title: "行番号の追加"
     description: "各行の先頭に連番を付けます。"

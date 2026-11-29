@@ -1,3 +1,10 @@
+usageGuide:
+  title: "Slik bruker du verktøyet trygt"
+  steps: "Fremgangsmåte"
+  examples: "Eksempel og begrensninger"
+  safety: "Sikkerhetsmerknad"
+  background: "Bakgrunn"
+  faq: "Vanlige spørsmål"
 home:
   categories:
     newestTools: Nyeste verktøy
@@ -58,6 +65,15 @@ toolCard:
 search:
   label: Søk
 tools:
+  text-to-base32:
+    title: "Tekst til Base32"
+    description: "Kod UTF-8-tekst som standard Base32."
+  base32-to-text:
+    title: "Base32 til tekst"
+    description: "Dekod standard Base32 til UTF-8-tekst."
+  json-structure-summary:
+    title: "Oversikt over JSON-struktur"
+    description: "Tell objekter, lister, nøkler og verdityper, og mål største dybde."
   local:
     input: Inndata
     output: Resultat

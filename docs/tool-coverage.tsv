@@ -2,6 +2,7 @@ path	spec	scenario
 /age-dday-calculator	tools/tool-workflows.e2e.spec.ts	exercise /age-dday-calculator
 /ascii-text-drawer	tools/tool-workflows.e2e.spec.ts	exercise /ascii-text-drawer
 /base-converter	tools/conversion-vectors.e2e.spec.ts	base-converter returns the expected result for a custom input
+/base32-to-text	tools/text-utilities/utilities.e2e.spec.ts	/base32-to-text transforms a custom value
 /base64-file-converter	tools/tool-workflows.e2e.spec.ts	exercise /base64-file-converter
 /base64-string-converter	tools/conversion-vectors.e2e.spec.ts	base64-string-converter returns the expected result for a custom input
 /basic-auth-generator	tools/conversion-vectors.e2e.spec.ts	basic-auth-generator returns the expected result for a custom input
@@ -65,6 +66,7 @@ path	spec	scenario
 /json-minify	tools/conversion-vectors.e2e.spec.ts	json-minify returns the expected result for a custom input
 /json-pointer	tools/additional-tools.e2e.spec.ts	new tool: json-pointer supports direct access, sample and reset
 /json-prettify	tools/conversion-vectors.e2e.spec.ts	json-prettify returns the expected result for a custom input
+/json-structure-summary	tools/text-utilities/utilities.e2e.spec.ts	/json-structure-summary transforms a custom value
 /json-table	tools/additional-tools.e2e.spec.ts	new tool: json-table supports direct access, sample and reset
 /json-to-csv	tools/json-to-csv/json-to-csv.e2e.spec.ts	Provided json is converted to csv
 /json-to-json-schema	tools/additional-tools.e2e.spec.ts	new tool: json-to-json-schema supports direct access, sample and reset
@@ -112,6 +114,7 @@ path	spec	scenario
 /text-diff	tools/tool-workflows.e2e.spec.ts	exercise /text-diff
 /text-set-operations	tools/additional-tools.e2e.spec.ts	new tool: text-set-operations supports direct access, sample and reset
 /text-statistics	tools/conversion-vectors.e2e.spec.ts	text-statistics returns the expected result for a custom input
+/text-to-base32	tools/text-utilities/utilities.e2e.spec.ts	/text-to-base32 transforms a custom value
 /text-to-binary	tools/text-to-binary/text-to-binary.e2e.spec.ts	Text to binary conversion
 /text-to-hex	tools/text-utilities/utilities.e2e.spec.ts	/text-to-hex transforms a custom value
 /text-to-nato-alphabet	tools/conversion-vectors.e2e.spec.ts	text-to-nato-alphabet returns the expected result for a custom input

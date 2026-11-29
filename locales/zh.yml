@@ -1,3 +1,10 @@
+usageGuide:
+  title: "如何安全使用此工具"
+  steps: "操作步骤"
+  examples: "示例与限制"
+  safety: "安全提示"
+  background: "背景知识"
+  faq: "常见问题"
 home:
   categories:
     newestTools: '最新工具'
@@ -58,6 +65,15 @@ toolCard:
 search:
   label: '搜索'
 tools:
+  text-to-base32:
+    title: "文本转 Base32"
+    description: "将 UTF-8 文本编码为标准 Base32。"
+  base32-to-text:
+    title: "Base32 转文本"
+    description: "将标准 Base32 解码为 UTF-8 文本。"
+  json-structure-summary:
+    title: "JSON 结构摘要"
+    description: "统计对象、数组、键及各类型值的数量，并计算最大深度。"
   line-numberer:
     title: "添加行号"
     description: "为每一行添加连续编号。"

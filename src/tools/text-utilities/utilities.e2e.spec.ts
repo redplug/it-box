@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 const vectors = [
+  ['text-to-base32', 'foobar', 'MZXW6YTBOI======'],
+  ['base32-to-text', 'mzxw 6', 'foo'],
+  ['json-structure-summary', '{"a":[1,null]}', JSON.stringify({
+    objects: 1, arrays: 1, keys: 1, strings: 0, numbers: 1, booleans: 0, nulls: 1, maxDepth: 2,
+  }, null, 2)],
   ['line-numberer', 'a\nb', '1. a\n2. b'],
   ['trailing-whitespace-remover', '  a \nb ', '  a\nb'],
   ['grapheme-reverser', 'A👨‍👩‍👧é', 'é👨‍👩‍👧A'],
