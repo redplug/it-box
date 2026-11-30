@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { readStored, writeStored } from '../../composables/storage';
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useGameLocale } from '../../composables/useGameLocale';
 import { createConnectFourGame, dropDisc, type ConnectPlayer } from './engine';
 
@@ -16,8 +15,6 @@ function play(column: number) { game.value = dropDisc(game.value, column); }
 function reset() { game.value = createConnectFourGame(); }
 function cellLabel(index: number) { const value = game.value.board[index]; return `${Math.floor(index / game.value.columns) + 1},${index % game.value.columns + 1}: ${value ?? 'empty'}`; }
 watch(() => game.value.status, status => { if (status === 'won' && game.value.winner) results.value[game.value.winner] += 1; else if (status === 'draw') results.value.draws += 1; });
-onMounted(() => { try { const stored = readStored('game-site:connect-four:results'); if (stored) results.value = { ...results.value, ...JSON.parse(stored) }; } catch { writeStored('game-site:connect-four:results', null); } });
-watch(results, value => writeStored('game-site:connect-four:results', JSON.stringify(value)), { deep: true });
 </script>
 
 <template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { finishRound, isRecordControl } from '../../composables/useGameRecords';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useGameLocale } from '../../composables/useGameLocale';
 import { createFlappyGame, flap, stepFlappy } from './engine';
@@ -8,10 +9,10 @@ const copy = computed(() => ({ en: { title: 'Flappy Jump', intro: 'Tap or press 
   ja: { title: "フラッピー ジャンプ", intro: "タップやスペースキーで飛び、すき間を通り抜けましょう。", start: "開始", reset: "新しいゲーム", score: "スコア", idle: "スペースキーまたは画面を押して開始します。", over: "ゲームオーバー - もう一度やり直してください。" },
   zh: { title: "飞鸟跳跃", intro: "点击屏幕或按空格键飞行，穿过障碍间隙。", start: "开始", reset: "新游戏", score: "成绩", idle: "按空格键或点击屏幕开始。", over: "游戏结束 - 再试一次。" } })[locale.value]);
 function stop() { if (frame.value !== undefined) { cancelAnimationFrame(frame.value); frame.value = undefined; } }
-function loop(time: number) { const previous = (loop as typeof loop & { last?: number }).last ?? time; (loop as typeof loop & { last?: number }).last = time; game.value = stepFlappy(game.value, time - previous); if (game.value.status === 'playing') frame.value = requestAnimationFrame(loop); else stop(); }
+function loop(time: number) { const previous = (loop as typeof loop & { last?: number }).last ?? time; (loop as typeof loop & { last?: number }).last = time; game.value = stepFlappy(game.value, time - previous); if (game.value.status === 'playing') frame.value = requestAnimationFrame(loop); else { stop(); if (game.value.status === 'game-over') finishRound('flappy', game.value.score); } }
 function play() { if (game.value.status === 'game-over') game.value = createFlappyGame(); game.value = flap(game.value); stop(); (loop as typeof loop & { last?: number }).last = undefined; frame.value = requestAnimationFrame(loop); }
 function reset() { stop(); game.value = createFlappyGame(); }
-function key(event: KeyboardEvent) { if (event.code === 'Space') { event.preventDefault(); play(); } }
+function key(event: KeyboardEvent) { if (isRecordControl(event)) return; if (event.code === 'Space') { event.preventDefault(); play(); } }
 onMounted(() => window.addEventListener('keydown', key)); onBeforeUnmount(() => { stop(); window.removeEventListener('keydown', key); });
 </script>
 <template><section class="flappy" aria-labelledby="flappy-title"><header><p class="eyebrow">IT-BOX · ARCADE</p><h1 id="flappy-title">{{ copy.title }}</h1><p>{{ copy.intro }}</p></header><div class="stats"><span>{{ copy.score }} <strong>{{ game.score }}</strong></span></div><button class="sky" type="button" :aria-label="localeCopy.accessibility.flap" @click="play"><span class="pipe top" v-for="(pipe, index) in game.pipes" :key="`t${index}`" :style="{ left: `${pipe.x / game.width * 100}%`, height: `${pipe.gapY / game.height * 100}%` }"/><span class="pipe bottom" v-for="(pipe, index) in game.pipes" :key="`b${index}`" :style="{ left: `${pipe.x / game.width * 100}%`, top: `${(pipe.gapY + pipe.gap) / game.height * 100}%`, height: `${(game.height - pipe.gapY - pipe.gap) / game.height * 100}%` }"/><span class="bird" :style="{ left: `${game.birdX / game.width * 100}%`, top: `${game.birdY / game.height * 100}%` }"><i class="bird-body"/><i class="bird-wing"/><i class="bird-eye"/></span></button><p class="status" aria-live="polite">{{ game.status === 'game-over' ? copy.over : game.status === 'idle' ? copy.idle : '' }}</p><div class="actions"><button type="button" @click="play">{{ game.status === 'idle' ? copy.start : copy.start }}</button><button type="button" @click="reset">{{ copy.reset }}</button></div></section></template>

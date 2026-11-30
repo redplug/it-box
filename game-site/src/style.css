@@ -108,3 +108,38 @@ main.sidebar-collapsed { margin-left: 0; }
   main, main.sidebar-collapsed { margin-left: 0; padding: 14px 18px 64px; }
   .topbar { display: none; }
 }
+
+.game-player, .game-player-form, .score-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+}
+.game-player { padding: .35rem 0 .65rem; font-size: .9rem; }
+.player-value { overflow-wrap: anywhere; }
+.game-player-form label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.game-player input, .game-scoreboard input, .game-player button, .game-scoreboard button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .35rem .7rem;
+  border: 1px solid var(--muted-color);
+  border-radius: .4rem;
+  background: var(--surface-background);
+  color: var(--text-color);
+}
+.game-player button, .game-scoreboard button { background: var(--control-background); cursor: pointer; }
+.game-player button:disabled, .game-scoreboard button:disabled { opacity: .55; cursor: default; }
+.game-scoreboard { max-width: 50rem; margin: 1.5rem auto 0; padding: 1rem; border: 1px solid var(--border-color); border-radius: .65rem; background: var(--surface-background); }
+.game-scoreboard h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.game-scoreboard p { margin: .3rem 0 .75rem; }
+.game-round-result { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--muted-color); }
+.game-round-result label { display: grid; gap: .35rem; margin-bottom: .65rem; }
+.game-round-result input { width: 100%; }
+.game-round-result h2 { scroll-margin-top: 70px; }
+.game-scoreboard .score-count { text-align: end; color: var(--muted-color); }
+.game-scoreboard .score-invalid { color: var(--text-color); font-weight: 700; }
+.game-scoreboard ol { margin: .75rem 0 0; padding-inline-start: 1.5rem; }
+.game-scoreboard li { padding: .55rem 0; border-top: 1px solid var(--border-color); }
+.score-entry { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .65rem; overflow-wrap: anywhere; }
+.score-entry time { margin-inline-start: auto; color: var(--muted-color); font-size: .85rem; }
+.score-entry p { flex-basis: 100%; margin: 0; }

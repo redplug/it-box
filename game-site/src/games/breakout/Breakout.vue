@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { finishRound, isRecordControl } from '../../composables/useGameRecords';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useBestScore } from '../../composables/useBestScore';
 import { useGameLocale } from '../../composables/useGameLocale';
@@ -8,17 +9,17 @@ const { locale } = useGameLocale();
 const game = ref(createBreakoutGame());
 const frame = ref<number>();
 const keys = new Set<string>();
-const { best, updateBest } = useBestScore('breakout');
+const { best, updateBest } = useBestScore();
 const copy = computed(() => ({ en: { title: 'Breakout', intro: 'Move the paddle and clear every brick.', start: 'Start game', pause: 'Pause', resume: 'Resume', reset: 'New game', score: 'Score', best: 'Best', lives: 'Lives', won: 'You cleared the wall!', over: 'Game over', controls: 'Use ← → or A / D.' },
   ko: { title: '벽돌깨기', intro: '패들을 움직여 모든 벽돌을 깨 보세요.', start: '게임 시작', pause: '일시정지', resume: '계속하기', reset: '새 게임', score: '점수', best: '최고 점수', lives: '목숨', won: '벽돌을 모두 깼어요!', over: '게임 오버', controls: '← → 또는 A / D 키를 사용하세요.' },
   ja: { title: "ブロック崩し", intro: "パドルを動かしてブロックをすべて崩しましょう。", start: "ゲームを開始します", pause: "休止", resume: "続ける", reset: "新しいゲーム", score: "スコア", best: "最高のスコア", lives: "残りライフ", won: "すべてのブロックを崩しました！", over: "ゲームオーバー", controls: "← → または A/D キーを使用します。" },
   zh: { title: "打砖块", intro: "移动挡板打碎所有砖块。", start: "开始游戏", pause: "暂停", resume: "继续", reset: "新游戏", score: "成绩", best: "最高分", lives: "剩余生命", won: "已打碎全部砖块！", over: "游戏结束", controls: "使用 ← → 或 A/D 键。" } })[locale.value]);
 function clearFrame() { if (frame.value !== undefined) { cancelAnimationFrame(frame.value); frame.value = undefined; } }
-function loop(time: number) { const previous = (loop as typeof loop & { last?: number }).last ?? time; (loop as typeof loop & { last?: number }).last = time; moveWithKeys(); game.value = stepBreakout(game.value, time - previous); if (game.value.status === 'playing') frame.value = requestAnimationFrame(loop); else { clearFrame(); if (game.value.status === 'won') updateBest(game.value.score); } }
+function loop(time: number) { const previous = (loop as typeof loop & { last?: number }).last ?? time; (loop as typeof loop & { last?: number }).last = time; moveWithKeys(); game.value = stepBreakout(game.value, time - previous); if (game.value.status === 'playing') frame.value = requestAnimationFrame(loop); else { clearFrame(); if (game.value.status === 'won' || game.value.status === 'game-over') { updateBest(game.value.score); finishRound('breakout', game.value.score); } } }
 function start() { if (game.value.status === 'idle' || game.value.status === 'game-over' || game.value.status === 'won') game.value = createBreakoutGame(); game.value = { ...game.value, status: 'playing' }; clearFrame(); (loop as typeof loop & { last?: number }).last = undefined; frame.value = requestAnimationFrame(loop); }
 function pause() { if (game.value.status === 'playing') { game.value = { ...game.value, status: 'paused' }; clearFrame(); } else if (game.value.status === 'paused') start(); }
 function reset() { clearFrame(); game.value = createBreakoutGame(); }
-function handleKey(event: KeyboardEvent) { if (['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D', ' '].includes(event.key)) event.preventDefault(); if (event.key === ' ') pause(); else keys.add(event.key); }
+function handleKey(event: KeyboardEvent) { if (isRecordControl(event)) return; if (['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D', ' '].includes(event.key)) event.preventDefault(); if (event.key === ' ') pause(); else keys.add(event.key); }
 function releaseKey(event: KeyboardEvent) { keys.delete(event.key); }
 function moveWithKeys() { const direction = keys.has('ArrowLeft') || keys.has('a') || keys.has('A') ? -1 : keys.has('ArrowRight') || keys.has('d') || keys.has('D') ? 1 : 0; if (direction) game.value = movePaddle(game.value, direction); }
 onMounted(() => { window.addEventListener('keydown', handleKey); window.addEventListener('keyup', releaseKey); });

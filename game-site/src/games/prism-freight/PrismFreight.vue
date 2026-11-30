@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { finishRound } from '../../composables/useGameRecords';
 import { computed, ref } from 'vue';
 import { useBestScore } from '../../composables/useBestScore';
 import { useGameLocale } from '../../composables/useGameLocale';
@@ -13,8 +14,9 @@ const strings = {
 
 const { locale, gameTitle, gameDescription } = useGameLocale();
 const copy = computed(() => strings[locale.value]);
-const records = stages.map((_, index) => useBestScore(`prism-freight:${index + 1}`, (moves, best) => moves < best));
+const records = stages.map(() => useBestScore((moves, best) => moves < best));
 const stageIndex = ref(0);
+let completedMoves: number[] = [];
 const stage = computed(() => stages[stageIndex.value]);
 const board = ref<readonly number[]>(stage.value.start);
 const history = ref<ReadonlyArray<readonly number[]>>([]);
@@ -40,6 +42,16 @@ function reset(index = stageIndex.value) {
   feedback.value = null;
 }
 
+function selectStage(index: number) {
+  completedMoves = [];
+  reset(index);
+}
+
+function nextStage() {
+  if (completedMoves.length === stageIndex.value) completedMoves.push(history.value.length);
+  reset(stageIndex.value + 1);
+}
+
 function choose(index: number) {
   if (won.value) return;
   feedback.value = null;
@@ -61,7 +73,12 @@ function choose(index: number) {
   history.value = [...history.value, board.value];
   board.value = next;
   selected.value = null;
-  if (won.value) records[stageIndex.value].updateBest(history.value.length);
+  if (!won.value) return;
+  records[stageIndex.value].updateBest(history.value.length);
+  if (stageIndex.value === stages.length - 1 && completedMoves.length === stageIndex.value) {
+    finishRound('prism-freight', completedMoves.reduce((sum, moves) => sum + moves, history.value.length));
+    completedMoves = [];
+  }
 }
 
 function undo() {
@@ -94,7 +111,7 @@ function focusNeighbor(event: KeyboardEvent, index: number) {
       <div class="toolbar">
         <label>
           {{ copy.stage }}
-          <select :value="stageIndex" @change="reset(Number(($event.target as HTMLSelectElement).value))">
+          <select :value="stageIndex" @change="selectStage(Number(($event.target as HTMLSelectElement).value))">
             <option v-for="(_, index) in stages" :key="index" :value="index">{{ index + 1 }} / {{ stages.length }}</option>
           </select>
         </label>
@@ -131,7 +148,7 @@ function focusNeighbor(event: KeyboardEvent, index: number) {
       <div class="actions">
         <button type="button" :disabled="!history.length || won" @click="undo">{{ copy.undo }}</button>
         <button type="button" @click="reset()">{{ copy.reset }}</button>
-        <button v-if="won && stageIndex < stages.length - 1" type="button" class="primary" @click="reset(stageIndex + 1)">{{ copy.next }}</button>
+        <button v-if="won && stageIndex < stages.length - 1" type="button" class="primary" @click="nextStage">{{ copy.next }}</button>
       </div>
     </div>
   </section>

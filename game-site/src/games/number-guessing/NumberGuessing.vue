@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { readStored, writeStored } from '../../composables/storage';
+import { finishRound } from '../../composables/useGameRecords';
+import { useBestScore } from '../../composables/useBestScore';
 import { computed, ref } from 'vue';
 import { createNumberGuessingGame, submitGuess } from './engine';
 import { useGameLocale } from '../../composables/useGameLocale';
 
-const storageKey = 'game-site:number-guessing:best';
 const state = ref(createNumberGuessingGame());
 const guess = ref<number | null>(null);
-const best = ref(readBest());
+const { best, updateBest } = useBestScore((score, current) => score < current);
 const { locale } = useGameLocale();
 
 const message = computed(() => {
@@ -19,22 +19,13 @@ const message = computed(() => {
   return ({ en: 'Guess a number between 1 and 100.', ko: '1부터 100 사이의 숫자를 맞혀 보세요.', ja: "1 から 100 の間の数値を推測してみてください。", zh: "尝试猜测 1 到 100 之间的数字。" })[locale.value];
 });
 
-function readBest(): number | null {
-  const value = Number(readStored(storageKey));
-  return Number.isFinite(value) && value > 0 ? value : null;
-}
-
-function saveBest(attempts: number) {
-  if (best.value === null || attempts < best.value) {
-    best.value = attempts;
-    writeStored(storageKey, String(attempts));
-  }
-}
-
 function submit() {
   if (guess.value === null) return;
   state.value = submitGuess(state.value, Number(guess.value));
-  if (state.value.status === 'won') saveBest(state.value.attempts);
+  if (state.value.status === 'won') {
+    updateBest(state.value.attempts);
+    finishRound('number-guessing', state.value.attempts);
+  }
   guess.value = null;
 }
 

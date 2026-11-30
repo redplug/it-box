@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { readStored, writeStored } from '../../composables/storage';
+import { finishRound, isRecordControl } from '../../composables/useGameRecords';
+import { useBestScore } from '../../composables/useBestScore';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { createGame, continueGame, move, type Direction, type GameState } from './engine';
 import { useGameLocale } from '../../composables/useGameLocale';
 
-const STORAGE_KEY = 'game-site:2048:best';
 const state = ref<GameState>(createGame());
-const best = ref(readBest());
+const { best, updateBest } = useBestScore();
 const touchStart = ref<{ x: number, y: number } | null>(null);
 const { locale } = useGameLocale();
 
@@ -23,30 +23,20 @@ const copy = computed(() => ({ en: {
   title: "2048 数字拼图", intro: "通过组合数字创建 2048 磁贴。", score: "成绩", best: "最高分", newGame: "新游戏", keepGoing: "继续", playAgain: "再来一遍", won: "我做了2048！", over: "游戏结束", controls: "用方向键、WASD 或滑动来移动。", board: "2048 游戏板", tile: (value: number) => `${value} 瓦`,
 } })[locale.value]);
 
-function readBest(): number {
-  const value = Number(readStored(STORAGE_KEY));
-  return Number.isFinite(value) && value > 0 ? value : 0;
-}
-
-function saveBest(score: number) {
-  if (score > best.value) {
-    best.value = score;
-    writeStored(STORAGE_KEY, String(score));
-  }
-}
-
 function play(direction: Direction) {
   const result = move(state.value, direction);
   if (!result.changed) return;
   state.value = result.state;
-  saveBest(state.value.score);
+  updateBest(state.value.score);
+  if (state.value.status === 'game-over') finishRound('2048', state.value.score);
 }
 
 function restart() {
+  if (state.value.status === 'won') finishRound('2048', state.value.score);
   state.value = createGame();
 }
 
-function handleKey(event: KeyboardEvent) {
+function handleKey(event: KeyboardEvent) { if (isRecordControl(event)) return;
   const directions: Record<string, Direction> = { ArrowUp: 'up', w: 'up', W: 'up', ArrowRight: 'right', d: 'right', D: 'right', ArrowDown: 'down', s: 'down', S: 'down', ArrowLeft: 'left', a: 'left', A: 'left' };
   const direction = directions[event.key];
   if (!direction) return;
@@ -111,8 +101,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKey));
       <div v-if="state.status !== 'playing'" class="result-overlay" role="dialog" aria-modal="true" aria-live="polite">
         <h3>{{ state.status === 'won' ? copy.won : copy.over }}</h3>
         <div class="result-actions">
-          <button v-if="state.status === 'won'" type="button" @click="keepGoing">{{ copy.keepGoing }}</button>
-          <button type="button" class="primary" @click="restart">{{ copy.playAgain }}</button>
+          <template v-if="state.status === 'won'">
+            <button type="button" @click="keepGoing">{{ copy.keepGoing }}</button>
+            <button type="button" @click="restart">{{ ({ ko: '종료하고 점수 보기', en: 'End and view score', ja: '終了してスコアを見る', zh: '结束并查看成绩' })[locale] }}</button>
+          </template>
+          <button v-else type="button" class="primary" @click="restart">{{ copy.playAgain }}</button>
         </div>
       </div>
     </div>

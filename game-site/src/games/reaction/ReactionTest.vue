@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { readStored, writeStored } from '../../composables/storage';
+import { finishRound } from '../../composables/useGameRecords';
+import { useBestScore } from '../../composables/useBestScore';
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { activateReactionGame, createReactionGame, markReady, startReactionGame } from './engine';
 import { useGameLocale } from '../../composables/useGameLocale';
 
-const storageKey = 'game-site:reaction:best';
 const state = ref(createReactionGame());
-const best = ref(readBest());
+const { best, updateBest } = useBestScore((score, current) => score < current);
 let timer: ReturnType<typeof setTimeout> | undefined;
 const { locale } = useGameLocale();
 
@@ -17,18 +17,6 @@ const label = computed(() => ({
   result: `${state.value.reactionMs}ms · ${({ en: 'Click to retry', ko: '다시 하려면 누르세요', ja: "もう一度押すと再挑戦できます", zh: "按下再做一次" })[locale.value]}`,
   'false-start': ({ en: 'Too early! Click to retry', ko: '너무 빨랐어요! 다시 하려면 누르세요', ja: "早すぎます！ もう一度押すと再挑戦できます", zh: "太快了！ 按下再做一次" })[locale.value],
 }[state.value.status]));
-
-function readBest(): number | null {
-  const value = Number(readStored(storageKey));
-  return Number.isFinite(value) && value >= 0 ? value : null;
-}
-
-function saveBest(result: number) {
-  if (best.value === null || result < best.value) {
-    best.value = result;
-    writeStored(storageKey, String(result));
-  }
-}
 
 function begin() {
   state.value = startReactionGame(state.value);
@@ -48,7 +36,10 @@ function activate() {
     clearTimeout(timer);
     timer = undefined;
   }
-  if (state.value.status === 'result' && state.value.reactionMs !== null) saveBest(state.value.reactionMs);
+  if (state.value.status === 'result' && state.value.reactionMs !== null) {
+    updateBest(state.value.reactionMs);
+    finishRound('reaction', state.value.reactionMs);
+  }
 }
 
 onBeforeUnmount(() => {
