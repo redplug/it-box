@@ -65,6 +65,21 @@ toolCard:
 search:
   label: Buscar
 tools:
+  duplicate-line-finder:
+    title: "Buscar líneas repetidas"
+    description: "Encuentra líneas repetidas y cuenta sus apariciones."
+  character-frequency-counter:
+    title: "Contar frecuencia de caracteres"
+    description: "Cuenta cuántas veces aparece cada punto de código Unicode."
+  json-leaf-paths:
+    title: "Rutas de hojas JSON"
+    description: "Enumera los JSON Pointer de valores y contenedores vacíos."
+  csv-transposer:
+    title: "Transponer CSV"
+    description: "Intercambia filas y columnas de una tabla CSV."
+  markdown-outline-extractor:
+    title: "Extraer esquema Markdown"
+    description: "Extrae los encabezados de Markdown y sus niveles."
   text-to-base32:
     title: "Texto a Base32"
     description: "Codifica texto UTF-8 en Base32 estándar."

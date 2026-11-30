@@ -3895,5 +3895,55 @@
     "example": "{\"a\":[1,null]} er 1 objekt, 1 matrise, 1 nøkkel, 1 tall, 1 null og 2 dybde.",
     "limitations": "Dybden på toppverdien er 0. Dupliserte nøkler i samme objekt beregnes basert på den siste verdien av JSON-parsingsresultatet.",
     "safety": "Inngangen behandles for øyeblikket av nettleseren. Før du limer inn eller deler resultatene, sammenlign dem med originalteksten."
+  },
+  "/duplicate-line-finder": {
+    "purpose": "Finn den repeterende tekstlinjen og tell antall ganger på hver linje.",
+    "steps": [
+      "Lim inn flere linjer.",
+      "Sjekk antall gjentatte linjer og repetisjoner i resultatet."
+    ],
+    "example": "alpha / beta / alpha → [{\"line\":\"alpha\",\"count\":2}]",
+    "limitations": "Separer store og små bokstaver og mellomrom foran og bak. Den teller også de tomme linjene som gjentas.",
+    "safety": "Inngangen behandles for øyeblikket av nettleseren. Før du limer inn eller deler resultatene, sammenlign dem med originalteksten."
+  },
+  "/character-frequency-counter": {
+    "purpose": "Tell frekvensen av Unicode-kodepunkter for tekst.",
+    "steps": [
+      "Lim inn teksten du vil analysere.",
+      "Sjekk resultatene av sortert i rekkefølge etter frekvens."
+    ],
+    "example": "A😀A → [{\"character\":\"A\",\"count\":2},{\"character\":\"😀\",\"count\":1}]",
+    "limitations": "Tell de kombinerte bokstavene og komplekse emojiene i flere akkordpunkter. Inkluderer mellomrom og linjeskift.",
+    "safety": "Inngangen behandles for øyeblikket av nettleseren. Før du limer inn eller deler resultatene, sammenlign dem med originalteksten."
+  },
+  "/json-leaf-paths": {
+    "purpose": "Finner den endelige verdien av JSON og banen som peker til den tomme beholderen.",
+    "steps": [
+      "Lim inn en gyldig JSON.",
+      "Kopier den trykte JSON-pekeren."
+    ],
+    "example": "{\"items\":[1]} → [\"/items/0\"]",
+    "limitations": "Baner er i JSON-pekerformat. Banen til rotverdien er en tom streng.",
+    "safety": "Inngangen behandles for øyeblikket av nettleseren. Før du limer inn eller deler resultatene, sammenlign dem med originalteksten."
+  },
+  "/csv-transposer": {
+    "purpose": "Bytt ut rader og kolonner i en CSV-tabell.",
+    "steps": [
+      "Angi en CSV med samme antall kolonner i alle rader.",
+      "Sjekk de konverterte radene og kolonnene, og kopier deretter resultatet."
+    ],
+    "example": "name,age / Ada,36 → name,Ada / age,36",
+    "limitations": "Støtter kommaseparerte tabeller. Alle rader, inkludert den første raden, behandles som data.",
+    "safety": "Inngangen behandles for øyeblikket av nettleseren. Før du limer inn eller deler resultatene, sammenlign dem med originalteksten."
+  },
+  "/markdown-outline-extractor": {
+    "purpose": "Trekk ut tittelteksten og hierarkiet fra Markdown.",
+    "steps": [
+      "Lim inn avmerkingen.",
+      "Sjekk tittelrekkefølgen og hierarkiet."
+    ],
+    "example": "# Project / ## Setup → # Project / ## Setup",
+    "limitations": "ekskluder innholdet i kodeblokken. Utdata er en tekstoversikt uten lenker.",
+    "safety": "Inngangen behandles for øyeblikket av nettleseren. Før du limer inn eller deler resultatene, sammenlign dem med originalteksten."
   }
 }

@@ -3895,5 +3895,55 @@
     "example": "{\"a\":[1,null]} est 1 objet, 1 array, 1 clé, 1 numéro, 1 null et 2 profondeurs.",
     "limitations": "La profondeur de la valeur supérieure est de 0. Les clés en double dans le même objet sont calculées en fonction de la dernière valeur du résultat d'analyse JSON.",
     "safety": "L'entrée est actuellement traitée par le navigateur. Avant de coller ou de partager les résultats, comparez-les avec le texte original."
+  },
+  "/duplicate-line-finder": {
+    "purpose": "Trouvez la ligne de texte répétitive et comptez le nombre de fois sur chaque ligne.",
+    "steps": [
+      "Collez plusieurs lignes.",
+      "Vérifiez le nombre de lignes répétées et de répétitions dans le résultat."
+    ],
+    "example": "alpha / beta / alpha → [{\"line\":\"alpha\",\"count\":2}]",
+    "limitations": "Majuscules et minuscules séparées et espaces à l'avant et à l'arrière. Il compte également les lignes vides qui sont répétées.",
+    "safety": "L'entrée est actuellement traitée par le navigateur. Avant de coller ou de partager les résultats, comparez-les avec le texte original."
+  },
+  "/character-frequency-counter": {
+    "purpose": "Comptez la fréquence des points de code Unicode pour le texte.",
+    "steps": [
+      "Collez le texte que vous souhaitez analyser.",
+      "Vérifiez les résultats de triés par ordre de fréquence."
+    ],
+    "example": "A😀A → [{\"character\":\"A\",\"count\":2},{\"character\":\"😀\",\"count\":1}]",
+    "limitations": "Comptez les lettres combinées et les emojis complexes en plusieurs points d'accord. Comprend des espaces et des sauts de ligne.",
+    "safety": "L'entrée est actuellement traitée par le navigateur. Avant de coller ou de partager les résultats, comparez-les avec le texte original."
+  },
+  "/json-leaf-paths": {
+    "purpose": "Recherche la valeur finale de JSON et le chemin pointant vers le conteneur vide.",
+    "steps": [
+      "Collez un JSON valide.",
+      "Copiez le pointeur JSON imprimé."
+    ],
+    "example": "{\"items\":[1]} → [\"/items/0\"]",
+    "limitations": "Les chemins sont au format de pointeur JSON. Le chemin de la valeur racine est une chaîne vide.",
+    "safety": "L'entrée est actuellement traitée par le navigateur. Avant de coller ou de partager les résultats, comparez-les avec le texte original."
+  },
+  "/csv-transposer": {
+    "purpose": "Remplacez les lignes et les colonnes dans une table CSV.",
+    "steps": [
+      "Entrez un CSV avec le même nombre de colonnes dans toutes les lignes.",
+      "Vérifiez les lignes et les colonnes converties, puis copiez le résultat."
+    ],
+    "example": "name,age / Ada,36 → name,Ada / age,36",
+    "limitations": "Prend en charge les tables séparées par des virgules. Toutes les lignes, y compris la première ligne, sont traitées comme des données.",
+    "safety": "L'entrée est actuellement traitée par le navigateur. Avant de coller ou de partager les résultats, comparez-les avec le texte original."
+  },
+  "/markdown-outline-extractor": {
+    "purpose": "Extrayez le texte du titre et la hiérarchie de Markdown.",
+    "steps": [
+      "Collez la démarque.",
+      "Vérifiez l'ordre et la hiérarchie des titres."
+    ],
+    "example": "# Project / ## Setup → # Project / ## Setup",
+    "limitations": "Exclure le contenu du bloc de code. La sortie est un contour de texte sans liens.",
+    "safety": "L'entrée est actuellement traitée par le navigateur. Avant de coller ou de partager les résultats, comparez-les avec le texte original."
   }
 }

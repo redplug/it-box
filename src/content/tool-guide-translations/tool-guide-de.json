@@ -3895,5 +3895,55 @@
     "example": "{\"a\":[1,null]} ist 1 Objekt, 1 Array, 1 Schlüssel, 1 Zahl, 1 Null und 2 Tiefe.",
     "limitations": "Die Tiefe des oberen Wertes ist 0. Doppelte Schlüssel innerhalb desselben Objekts werden basierend auf dem letzten Wert des JSON-Parsing-Ergebnisses berechnet.",
     "safety": "Die Eingabe wird derzeit vom Browser verarbeitet. Bevor Sie die Ergebnisse einfügen oder teilen, vergleichen Sie sie mit dem Originaltext."
+  },
+  "/duplicate-line-finder": {
+    "purpose": "Suchen Sie die sich wiederholende Textzeile und zählen Sie die Anzahl der Male in jeder Zeile.",
+    "steps": [
+      "Fügen Sie mehrere Zeilen ein.",
+      "Überprüfen Sie die Anzahl der wiederholten Zeilen und Wiederholungen im Ergebnis."
+    ],
+    "example": "alpha / beta / alpha → [{\"line\":\"alpha\",\"count\":2}]",
+    "limitations": "Trennen Sie Groß- und Kleinbuchstaben und Leerzeichen vorne und hinten. Es zählt auch die leeren Zeilen, die wiederholt werden.",
+    "safety": "Die Eingabe wird derzeit vom Browser verarbeitet. Bevor Sie die Ergebnisse einfügen oder teilen, vergleichen Sie sie mit dem Originaltext."
+  },
+  "/character-frequency-counter": {
+    "purpose": "Zählen Sie die Häufigkeit von Unicode-Codepunkten für Text.",
+    "steps": [
+      "Fügen Sie den Text ein, den Sie analysieren möchten.",
+      "Überprüfen Sie die Ergebnisse der Sortierung in der Reihenfolge der Frequenz."
+    ],
+    "example": "A😀A → [{\"character\":\"A\",\"count\":2},{\"character\":\"😀\",\"count\":1}]",
+    "limitations": "Zählen Sie die kombinierten Buchstaben und komplexen Emojis zu mehreren Akkordpunkten. Beinhaltet Leerzeichen und Zeilenumbrüche.",
+    "safety": "Die Eingabe wird derzeit vom Browser verarbeitet. Bevor Sie die Ergebnisse einfügen oder teilen, vergleichen Sie sie mit dem Originaltext."
+  },
+  "/json-leaf-paths": {
+    "purpose": "Findet den endgültigen Wert von JSON und den Pfad, der auf den leeren Container zeigt.",
+    "steps": [
+      "Fügen Sie einen gültigen JSON ein.",
+      "Kopieren Sie den gedruckten JSON-Zeiger."
+    ],
+    "example": "{\"items\":[1]} → [\"/items/0\"]",
+    "limitations": "Pfade sind im JSON-Zeigerformat. Der Pfad des Wurzelwerts ist eine leere Zeichenfolge.",
+    "safety": "Die Eingabe wird derzeit vom Browser verarbeitet. Bevor Sie die Ergebnisse einfügen oder teilen, vergleichen Sie sie mit dem Originaltext."
+  },
+  "/csv-transposer": {
+    "purpose": "Ersetzen Sie Zeilen und Spalten in einer CSV-Tabelle.",
+    "steps": [
+      "Geben Sie in allen Zeilen eine CSV mit derselben Spaltenanzahl ein.",
+      "Überprüfen Sie die konvertierten Zeilen und Spalten und kopieren Sie das Ergebnis."
+    ],
+    "example": "name,age / Ada,36 → name,Ada / age,36",
+    "limitations": "Unterstützt durch Kommas getrennte Tabellen. Alle Zeilen, einschließlich der ersten Zeile, werden als Daten behandelt.",
+    "safety": "Die Eingabe wird derzeit vom Browser verarbeitet. Bevor Sie die Ergebnisse einfügen oder teilen, vergleichen Sie sie mit dem Originaltext."
+  },
+  "/markdown-outline-extractor": {
+    "purpose": "Extrahieren Sie den Titeltext und die Hierarchie aus Markdown.",
+    "steps": [
+      "Füge den Markdown ein.",
+      "Überprüfen Sie die Titelreihenfolge und Hierarchie."
+    ],
+    "example": "# Project / ## Setup → # Project / ## Setup",
+    "limitations": "Schließen Sie den Inhalt des Codeblocks aus. Die Ausgabe ist ein Textumriss ohne Links.",
+    "safety": "Die Eingabe wird derzeit vom Browser verarbeitet. Bevor Sie die Ergebnisse einfügen oder teilen, vergleichen Sie sie mit dem Originaltext."
   }
 }

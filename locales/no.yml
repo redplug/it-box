@@ -65,6 +65,21 @@ toolCard:
 search:
   label: Søk
 tools:
+  duplicate-line-finder:
+    title: "Finn duplikatlinjer"
+    description: "Finn gjentatte linjer og antall forekomster."
+  character-frequency-counter:
+    title: "Tell tegnfrekvens"
+    description: "Tell forekomster av hvert Unicode-kodepunkt."
+  json-leaf-paths:
+    title: "JSON-bladstier"
+    description: "List JSON-pekere til verdier og tomme beholdere."
+  csv-transposer:
+    title: "Transponer CSV"
+    description: "Bytt om rader og kolonner i en CSV-tabell."
+  markdown-outline-extractor:
+    title: "Hent Markdown-disposisjon"
+    description: "Hent overskrifter og nivåer fra Markdown."
   text-to-base32:
     title: "Tekst til Base32"
     description: "Kod UTF-8-tekst som standard Base32."

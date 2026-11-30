@@ -97,6 +97,21 @@ toolCard:
 search:
   label: Search
 tools:
+  duplicate-line-finder:
+    title: "Duplicate Line Finder"
+    description: "Find repeated lines and their occurrence counts."
+  character-frequency-counter:
+    title: "Character Frequency Counter"
+    description: "Count occurrences of each Unicode code point."
+  json-leaf-paths:
+    title: "JSON Leaf Paths"
+    description: "List JSON Pointers to values and empty containers."
+  csv-transposer:
+    title: "CSV Transposer"
+    description: "Swap the rows and columns of a CSV table."
+  markdown-outline-extractor:
+    title: "Markdown Outline Extractor"
+    description: "Extract headings and their levels from Markdown."
   text-to-base32:
     title: "Text to Base32"
     description: "Encode UTF-8 text as standard Base32."

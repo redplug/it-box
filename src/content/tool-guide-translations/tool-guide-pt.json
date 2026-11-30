@@ -3895,5 +3895,55 @@
     "example": "{\"a\":[1,null]} é 1 objeto, 1 matriz, 1 chave, 1 número, 1 nulo e 2 profundidade.",
     "limitations": "A profundidade do valor superior é 0. As chaves duplicadas no mesmo objeto são calculadas com base no último valor do resultado da análise JSON.",
     "safety": "A entrada é atualmente processada pelo navegador. Antes de colar ou compartilhar os resultados, compare-os com o texto original."
+  },
+  "/duplicate-line-finder": {
+    "purpose": "Encontre a linha de texto repetitiva e conte o número de vezes em cada linha.",
+    "steps": [
+      "Cole várias linhas.",
+      "Verifique o número de linhas repetidas e repetições no resultado."
+    ],
+    "example": "alpha / beta / alpha → [{\"line\":\"alpha\",\"count\":2}]",
+    "limitations": "Separe letras maiúsculas e minúsculas e espaços na frente e atrás. Ele também conta as linhas em branco que são repetidas.",
+    "safety": "A entrada é atualmente processada pelo navegador. Antes de colar ou compartilhar os resultados, compare-os com o texto original."
+  },
+  "/character-frequency-counter": {
+    "purpose": "Conte a frequência de pontos de código Unicode para texto.",
+    "steps": [
+      "Cole o texto que deseja analisar.",
+      "Verifique os resultados ordenados por ordem de frequência."
+    ],
+    "example": "A😀A → [{\"character\":\"A\",\"count\":2},{\"character\":\"😀\",\"count\":1}]",
+    "limitations": "Conte as letras combinadas e emojis complexos em vários pontos de acordes. Inclui espaços e quebras de linha.",
+    "safety": "A entrada é atualmente processada pelo navegador. Antes de colar ou compartilhar os resultados, compare-os com o texto original."
+  },
+  "/json-leaf-paths": {
+    "purpose": "Localiza o valor final de JSON e o caminho que aponta para o contêiner vazio.",
+    "steps": [
+      "Cole um JSON válido.",
+      "Copie o ponteiro JSON impresso."
+    ],
+    "example": "{\"items\":[1]} → [\"/items/0\"]",
+    "limitations": "Os caminhos estão no formato JSON Pointer. O caminho do valor da raiz é uma string vazia.",
+    "safety": "A entrada é atualmente processada pelo navegador. Antes de colar ou compartilhar os resultados, compare-os com o texto original."
+  },
+  "/csv-transposer": {
+    "purpose": "Substitua linhas e colunas em uma tabela CSV.",
+    "steps": [
+      "Insira um CSV com o mesmo número de colunas em todas as linhas.",
+      "Verifique as linhas e colunas convertidas e, em seguida, copie o resultado."
+    ],
+    "example": "name,age / Ada,36 → name,Ada / age,36",
+    "limitations": "Suporta tabelas separadas por vírgulas. Todas as linhas, incluindo a primeira linha, são tratadas como dados.",
+    "safety": "A entrada é atualmente processada pelo navegador. Antes de colar ou compartilhar os resultados, compare-os com o texto original."
+  },
+  "/markdown-outline-extractor": {
+    "purpose": "Extraia o texto do título e a hierarquia de Markdown.",
+    "steps": [
+      "Cole o Markdown.",
+      "Verifique a ordem do título e a hierarquia."
+    ],
+    "example": "# Project / ## Setup → # Project / ## Setup",
+    "limitations": "Exclua o conteúdo do bloco de código. A saída é um contorno de texto sem links.",
+    "safety": "A entrada é atualmente processada pelo navegador. Antes de colar ou compartilhar os resultados, compare-os com o texto original."
   }
 }

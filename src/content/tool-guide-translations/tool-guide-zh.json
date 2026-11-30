@@ -3895,5 +3895,55 @@
     "example": "{\"a\":[1,null]} 是 1 个对象、1 个数组、1 个键、1 个数字、1 个空值和 2 个深度。",
     "limitations": "顶部值的深度为 0。同一对象中的重复键是根据 JSON 解析结果的最后一个值计算得出的。",
     "safety": "输入当前由浏览器处理。 在粘贴或共享结果之前，请将它们与原始文本进行比较。"
+  },
+  "/duplicate-line-finder": {
+    "purpose": "找到重复的文本行并计算每行上的次数。",
+    "steps": [
+      "粘贴多行。",
+      "检查结果中重复的行数和重复次数。"
+    ],
+    "example": "alpha / beta / alpha → [{\"line\":\"alpha\",\"count\":2}]",
+    "limitations": "前后分隔大写和小写字母和空格。 它还计算重复的空白行。",
+    "safety": "输入当前由浏览器处理。 在粘贴或共享结果之前，请将它们与原始文本进行比较。"
+  },
+  "/character-frequency-counter": {
+    "purpose": "计算文本的 Unicode 代码点的频率。",
+    "steps": [
+      "粘贴要分析的文本。",
+      "按频率顺序检查排序结果。"
+    ],
+    "example": "A😀A → [{\"character\":\"A\",\"count\":2},{\"character\":\"😀\",\"count\":1}]",
+    "limitations": "将组合的字母和复杂的表情符号计数为多个和弦点。 包括空格和换行符。",
+    "safety": "输入当前由浏览器处理。 在粘贴或共享结果之前，请将它们与原始文本进行比较。"
+  },
+  "/json-leaf-paths": {
+    "purpose": "查找 JSON 的最终值和指向空容器的路径。",
+    "steps": [
+      "粘贴有效的 JSON。",
+      "复制打印的 JSON 指针。"
+    ],
+    "example": "{\"items\":[1]} → [\"/items/0\"]",
+    "limitations": "路径是 JSON 指针格式。 根值的路径是一个空字符串。",
+    "safety": "输入当前由浏览器处理。 在粘贴或共享结果之前，请将它们与原始文本进行比较。"
+  },
+  "/csv-transposer": {
+    "purpose": "替换 CSV 表中的行和列。",
+    "steps": [
+      "在所有行中输入具有相同列数的 CSV。",
+      "检查转换后的行和列，然后复制结果。"
+    ],
+    "example": "name,age / Ada,36 → name,Ada / age,36",
+    "limitations": "支持逗号分隔的表。 所有行，包括第一行，都被视为数据。",
+    "safety": "输入当前由浏览器处理。 在粘贴或共享结果之前，请将它们与原始文本进行比较。"
+  },
+  "/markdown-outline-extractor": {
+    "purpose": "从 Markdown 中提取标题文本和层次结构。",
+    "steps": [
+      "粘贴降价。",
+      "检查标题顺序和层次结构。"
+    ],
+    "example": "# Project / ## Setup → # Project / ## Setup",
+    "limitations": "排除代码块的内容。 输出是一个没有链接的文本轮廓。",
+    "safety": "输入当前由浏览器处理。 在粘贴或共享结果之前，请将它们与原始文本进行比较。"
   }
 }

@@ -65,6 +65,21 @@ toolCard:
 search:
   label: Tìm kiếm
 tools:
+  duplicate-line-finder:
+    title: "Tìm dòng trùng lặp"
+    description: "Tìm các dòng lặp lại và đếm số lần xuất hiện."
+  character-frequency-counter:
+    title: "Đếm tần suất ký tự"
+    description: "Đếm số lần xuất hiện của từng điểm mã Unicode."
+  json-leaf-paths:
+    title: "Đường dẫn lá JSON"
+    description: "Liệt kê JSON Pointer tới các giá trị và vùng chứa rỗng."
+  csv-transposer:
+    title: "Chuyển vị CSV"
+    description: "Hoán đổi hàng và cột của bảng CSV."
+  markdown-outline-extractor:
+    title: "Trích xuất dàn ý Markdown"
+    description: "Trích xuất các tiêu đề Markdown và cấp của chúng."
   text-to-base32:
     title: "Văn bản sang Base32"
     description: "Mã hóa văn bản UTF-8 theo chuẩn Base32."

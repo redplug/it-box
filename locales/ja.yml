@@ -38,6 +38,21 @@ site:
   homeTitle: it-box {'|'} 開発者向けオンラインツール
   language: 言語
 tools:
+  duplicate-line-finder:
+    title: "重複行の検出"
+    description: "繰り返し現れる行と出現回数を調べます。"
+  character-frequency-counter:
+    title: "文字の出現回数"
+    description: "Unicodeコードポイントごとに出現回数を数えます。"
+  json-leaf-paths:
+    title: "JSONの末端パス"
+    description: "値と空のコンテナーへのJSON Pointerを一覧表示します。"
+  csv-transposer:
+    title: "CSVの行列入れ替え"
+    description: "CSV表の行と列を入れ替えます。"
+  markdown-outline-extractor:
+    title: "Markdownの見出し抽出"
+    description: "Markdownから見出しとその階層を抽出します。"
   text-to-base32:
     title: "テキストからBase32へ"
     description: "UTF-8テキストを標準Base32でエンコードします。"

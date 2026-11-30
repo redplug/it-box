@@ -1,4 +1,5 @@
 import { checkTextSize, parseJson } from '../_shared/local-tool';
+import { characterFrequency, duplicateLines, jsonLeafPaths, markdownOutline, transposeCsv } from './analysis-tools';
 import { decodeBase32, encodeBase32 } from './base32';
 import { summarizeJson } from './json-structure';
 
@@ -50,6 +51,11 @@ function decodeHex(text: string): string {
 }
 
 export const textUtilities = {
+  'duplicate-line-finder': { sample: 'alpha\nbeta\nalpha', run: duplicateLines },
+  'character-frequency-counter': { sample: 'A😀A', run: characterFrequency },
+  'json-leaf-paths': { sample: '{"items":[1,{"a/b":true}]}', run: jsonLeafPaths },
+  'csv-transposer': { sample: 'name,age\nAda,36', run: transposeCsv },
+  'markdown-outline-extractor': { sample: '# Project\n\n## Getting started', run: markdownOutline },
   'text-to-base32': { sample: 'foobar', run: encodeBase32 },
   'base32-to-text': { sample: 'MZXW6YTBOI======', run: decodeBase32 },
   'json-structure-summary': { sample: '{"posts":[{"id":1}]}', run: summarizeJson },

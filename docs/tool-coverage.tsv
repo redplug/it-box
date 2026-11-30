@@ -13,6 +13,7 @@ path	spec	scenario
 /business-number-validator	tools/conversion-vectors.e2e.spec.ts	business-number-validator returns the expected result for a custom input
 /camera-recorder	tools/tool-workflows.e2e.spec.ts	camera-recorder explains denied permission
 /case-converter	tools/conversion-vectors.e2e.spec.ts	case-converter returns the expected result for a custom input
+/character-frequency-counter	tools/text-utilities/utilities.e2e.spec.ts	/character-frequency-counter transforms a custom value
 /chmod-calculator	tools/tool-workflows.e2e.spec.ts	exercise /chmod-calculator
 /chronometer	tools/tool-workflows.e2e.spec.ts	exercise /chronometer
 /color-contrast-checker	tools/additional-tools.e2e.spec.ts	new tool: color-contrast-checker supports direct access, sample and reset
@@ -24,10 +25,12 @@ path	spec	scenario
 /css-clamp-calculator	tools/additional-tools.e2e.spec.ts	new tool: css-clamp-calculator supports direct access, sample and reset
 /css-gradient-generator	tools/additional-tools.e2e.spec.ts	new tool: css-gradient-generator supports direct access, sample and reset
 /csv-to-json	tools/additional-tools.e2e.spec.ts	new tool: csv-to-json supports direct access, sample and reset
+/csv-transposer	tools/text-utilities/utilities.e2e.spec.ts	/csv-transposer transforms a custom value
 /data-size-converter	tools/additional-tools.e2e.spec.ts	new tool: data-size-converter supports direct access, sample and reset
 /date-converter	tools/date-time-converter/date-time-converter.e2e.spec.ts	Format is auto detected from a date and the date is correctly converted
 /device-information	tools/tool-workflows.e2e.spec.ts	exercise /device-information
 /docker-run-to-docker-compose-converter	tools/conversion-vectors.e2e.spec.ts	docker-run-to-docker-compose-converter returns the expected result for a custom input
+/duplicate-line-finder	tools/text-utilities/utilities.e2e.spec.ts	/duplicate-line-finder transforms a custom value
 /duration-converter	tools/additional-tools.e2e.spec.ts	new tool: duration-converter supports direct access, sample and reset
 /email-normalizer	tools/conversion-vectors.e2e.spec.ts	email-normalizer returns the expected result for a custom input
 /emoji-picker	tools/conversion-vectors.e2e.spec.ts	emoji-picker returns the expected result for a custom input
@@ -61,6 +64,7 @@ path	spec	scenario
 /json-array-reverser	tools/text-utilities/utilities.e2e.spec.ts	/json-array-reverser transforms a custom value
 /json-diff	tools/json-diff/json-diff.e2e.spec.ts	Identical JSONs have a custom result message
 /json-key-sorter	tools/text-utilities/utilities.e2e.spec.ts	/json-key-sorter transforms a custom value
+/json-leaf-paths	tools/text-utilities/utilities.e2e.spec.ts	/json-leaf-paths transforms a custom value
 /json-lines-converter	tools/additional-tools.e2e.spec.ts	new tool: json-lines-converter supports direct access, sample and reset
 /json-merge	tools/additional-tools.e2e.spec.ts	new tool: json-merge supports direct access, sample and reset
 /json-minify	tools/conversion-vectors.e2e.spec.ts	json-minify returns the expected result for a custom input
@@ -84,6 +88,7 @@ path	spec	scenario
 /lorem-ipsum-generator	tools/tool-workflows.e2e.spec.ts	exercise /lorem-ipsum-generator
 /mac-address-generator	tools/tool-workflows.e2e.spec.ts	exercise /mac-address-generator
 /mac-address-lookup	tools/conversion-vectors.e2e.spec.ts	mac-address-lookup returns the expected result for a custom input
+/markdown-outline-extractor	tools/text-utilities/utilities.e2e.spec.ts	/markdown-outline-extractor transforms a custom value
 /markdown-to-html	tools/conversion-vectors.e2e.spec.ts	markdown-to-html returns the expected result for a custom input
 /math-evaluator	tools/conversion-vectors.e2e.spec.ts	math-evaluator returns the expected result for a custom input
 /mime-types	tools/tool-workflows.e2e.spec.ts	exercise /mime-types

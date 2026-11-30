@@ -3895,5 +3895,55 @@
     "example": "{\"a\":[1,null]} is 1 object, 1 array, 1 key, 1 number, 1 null, and 2 depth.",
     "limitations": "The depth of the top value is 0. Duplicate keys within the same object are calculated based on the last value of the JSON parsing result.",
     "safety": "The input is currently processed by the browser. Before pasting or sharing the results, compare them with the original text."
+  },
+  "/duplicate-line-finder": {
+    "purpose": "Find the repetitive text line and count the number of times on each line.",
+    "steps": [
+      "Paste multiple lines.",
+      "Check the number of repeated lines and repetitions in the result."
+    ],
+    "example": "alpha / beta / alpha → [{\"line\":\"alpha\",\"count\":2}]",
+    "limitations": "Separate uppercase and lowercase letters and spaces in front and back. It also counts the blank lines that are repeated.",
+    "safety": "The input is currently processed by the browser. Before pasting or sharing the results, compare them with the original text."
+  },
+  "/character-frequency-counter": {
+    "purpose": "Count the frequency of Unicode code points for text.",
+    "steps": [
+      "Paste the text you want to analyze.",
+      "Check the results of sorted in order of frequency."
+    ],
+    "example": "A😀A → [{\"character\":\"A\",\"count\":2},{\"character\":\"😀\",\"count\":1}]",
+    "limitations": "Count the combined letters and complex emojis into multiple chord points. Includes spaces and line breaks.",
+    "safety": "The input is currently processed by the browser. Before pasting or sharing the results, compare them with the original text."
+  },
+  "/json-leaf-paths": {
+    "purpose": "Finds the final value of JSON and the path pointing to the empty container.",
+    "steps": [
+      "Paste a valid JSON.",
+      "Copy the printed JSON pointer."
+    ],
+    "example": "{\"items\":[1]} → [\"/items/0\"]",
+    "limitations": "Paths are in JSON Pointer format. The path of the root value is an empty string.",
+    "safety": "The input is currently processed by the browser. Before pasting or sharing the results, compare them with the original text."
+  },
+  "/csv-transposer": {
+    "purpose": "Replace rows and columns in a CSV table.",
+    "steps": [
+      "Enter a CSV with the same number of columns in all rows.",
+      "Check the converted rows and columns, and then copy the result."
+    ],
+    "example": "name,age / Ada,36 → name,Ada / age,36",
+    "limitations": "Supports comma-separated tables. All rows, including the first row, are treated as data.",
+    "safety": "The input is currently processed by the browser. Before pasting or sharing the results, compare them with the original text."
+  },
+  "/markdown-outline-extractor": {
+    "purpose": "Extract the title text and hierarchy from Markdown.",
+    "steps": [
+      "Paste the markdown.",
+      "Check the title order and hierarchy."
+    ],
+    "example": "# Project / ## Setup → # Project / ## Setup",
+    "limitations": "Exclude the contents of the code block. The output is a text outline without links.",
+    "safety": "The input is currently processed by the browser. Before pasting or sharing the results, compare them with the original text."
   }
 }

@@ -1,6 +1,6 @@
 import { checkTextSize } from '../_shared/local-tool';
 
-export function csvToJson(text: string, delimiter: ',' | '\t' = ','): string {
+export function parseCsvRows(text: string, delimiter: ',' | '\t' = ','): string[][] {
   checkTextSize(text);
   const input = text.replace(/^\uFEFF/, '');
   const rows: string[][] = [];
@@ -62,6 +62,11 @@ export function csvToJson(text: string, delimiter: ',' | '\t' = ','): string {
     finishCell();
     rows.push(row);
   }
+  return rows;
+}
+
+export function csvToJson(text: string, delimiter: ',' | '\t' = ','): string {
+  const rows = parseCsvRows(text, delimiter);
   const headers = rows.shift();
   if (!headers || headers.some(header => header.trim() === '') || new Set(headers).size !== headers.length) {
     throw new Error('tools.csv-to-json.errors.headers');

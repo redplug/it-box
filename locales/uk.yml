@@ -65,6 +65,21 @@ toolCard:
 search:
   label: Пошук
 tools:
+  duplicate-line-finder:
+    title: "Пошук повторюваних рядків"
+    description: "Знаходить повторювані рядки та рахує їхні входження."
+  character-frequency-counter:
+    title: "Частота символів"
+    description: "Рахує входження кожної кодової точки Unicode."
+  json-leaf-paths:
+    title: "Шляхи до листків JSON"
+    description: "Показує вказівники JSON на значення й порожні контейнери."
+  csv-transposer:
+    title: "Транспонування CSV"
+    description: "Міняє місцями рядки й стовпці таблиці CSV."
+  markdown-outline-extractor:
+    title: "Видобування структури Markdown"
+    description: "Видобуває заголовки Markdown та їхні рівні."
   text-to-base32:
     title: "Текст у Base32"
     description: "Кодує текст UTF-8 у стандартний Base32."

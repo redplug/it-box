@@ -3895,5 +3895,55 @@
     "example": "{\"A\": [1, null]} là 1 đối tượng, 1 mảng, 1 khóa, 1 số, 1 null và 2 độ sâu.",
     "limitations": "Độ sâu của giá trị hàng đầu là 0. Các khóa trùng lặp trong cùng một đối tượng được tính toán dựa trên giá trị cuối cùng của kết quả phân tích cú pháp JSON.",
     "safety": "Đầu vào hiện đang được trình duyệt xử lý. Trước khi dán hoặc chia sẻ kết quả, hãy so sánh chúng với văn bản gốc."
+  },
+  "/duplicate-line-finder": {
+    "purpose": "Tìm dòng văn bản lặp lại và đếm số lần trên mỗi dòng.",
+    "steps": [
+      "Dán nhiều dòng.",
+      "Kiểm tra số lượng dòng lặp lại và số lần lặp lại trong kết quả."
+    ],
+    "example": "alpha / beta / alpha → [{\"line\":\"alpha\",\"count\":2}]",
+    "limitations": "Tách chữ hoa và chữ thường và khoảng trống ở phía trước và sau. Nó cũng đếm các dòng trống được lặp lại.",
+    "safety": "Đầu vào hiện đang được trình duyệt xử lý. Trước khi dán hoặc chia sẻ kết quả, hãy so sánh chúng với văn bản gốc."
+  },
+  "/character-frequency-counter": {
+    "purpose": "Đếm tần số của các điểm mã Unicode cho văn bản.",
+    "steps": [
+      "Dán văn bản bạn muốn phân tích.",
+      "Kiểm tra kết quả sắp xếp theo thứ tự tần số."
+    ],
+    "example": "A😀A → [{\"character\":\"A\",\"count\":2},{\"character\":\"😀\",\"count\":1}]",
+    "limitations": "Đếm các chữ cái kết hợp và biểu tượng cảm xúc phức tạp thành nhiều điểm hợp âm. Bao gồm khoảng trống và ngắt dòng.",
+    "safety": "Đầu vào hiện đang được trình duyệt xử lý. Trước khi dán hoặc chia sẻ kết quả, hãy so sánh chúng với văn bản gốc."
+  },
+  "/json-leaf-paths": {
+    "purpose": "Tìm giá trị cuối cùng của JSON và đường dẫn trỏ đến vùng chứa trống.",
+    "steps": [
+      "Dán một JSON hợp lệ.",
+      "Sao chép con trỏ JSON đã in."
+    ],
+    "example": "{\"items\":[1]} → [\"/items/0\"]",
+    "limitations": "Đường dẫn có định dạng con trỏ JSON. Đường dẫn của giá trị gốc là một chuỗi rỗng.",
+    "safety": "Đầu vào hiện đang được trình duyệt xử lý. Trước khi dán hoặc chia sẻ kết quả, hãy so sánh chúng với văn bản gốc."
+  },
+  "/csv-transposer": {
+    "purpose": "Thay thế các hàng và cột trong bảng CSV.",
+    "steps": [
+      "Nhập CSV có cùng số cột trong tất cả các hàng.",
+      "Kiểm tra các hàng và cột đã chuyển đổi, sau đó sao chép kết quả."
+    ],
+    "example": "name,age / Ada,36 → name,Ada / age,36",
+    "limitations": "Hỗ trợ các bảng được phân tách bằng dấu phẩy. Tất cả các hàng, bao gồm cả hàng đầu tiên, được coi là dữ liệu.",
+    "safety": "Đầu vào hiện đang được trình duyệt xử lý. Trước khi dán hoặc chia sẻ kết quả, hãy so sánh chúng với văn bản gốc."
+  },
+  "/markdown-outline-extractor": {
+    "purpose": "Trích xuất văn bản tiêu đề và phân cấp từ Markdown.",
+    "steps": [
+      "Dán Markdown.",
+      "Kiểm tra thứ tự tiêu đề và hệ thống phân cấp."
+    ],
+    "example": "# Project / ## Setup → # Project / ## Setup",
+    "limitations": "Loại trừ nội dung của khối mã. Đầu ra là một phác thảo văn bản không có liên kết.",
+    "safety": "Đầu vào hiện đang được trình duyệt xử lý. Trước khi dán hoặc chia sẻ kết quả, hãy so sánh chúng với văn bản gốc."
   }
 }

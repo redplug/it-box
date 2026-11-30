@@ -65,6 +65,21 @@ toolCard:
 search:
   label: '搜索'
 tools:
+  duplicate-line-finder:
+    title: "查找重复行"
+    description: "找出重复行并统计出现次数。"
+  character-frequency-counter:
+    title: "字符频率统计"
+    description: "统计每个 Unicode 码位的出现次数。"
+  json-leaf-paths:
+    title: "JSON 叶节点路径"
+    description: "列出指向值和空容器的 JSON Pointer。"
+  csv-transposer:
+    title: "CSV 行列转置"
+    description: "交换 CSV 表格的行和列。"
+  markdown-outline-extractor:
+    title: "提取 Markdown 大纲"
+    description: "提取 Markdown 标题及其层级。"
   text-to-base32:
     title: "文本转 Base32"
     description: "将 UTF-8 文本编码为标准 Base32。"

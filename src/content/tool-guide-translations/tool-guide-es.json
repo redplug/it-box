@@ -3895,5 +3895,55 @@
     "example": "{\"a\":[1,null]} es 1 objeto, 1 matriz, 1 tecla, 1 número, 1 nulo y 2 profundidad.",
     "limitations": "La profundidad del valor superior es 0. Las claves duplicadas dentro del mismo objeto se calculan en función del último valor del resultado de análisis JSON.",
     "safety": "La entrada es procesada actualmente por el navegador. Antes de pegar o compartir los resultados, compárelos con el texto original."
+  },
+  "/duplicate-line-finder": {
+    "purpose": "Encuentre la línea de texto repetitivo y cuente el número de veces en cada línea.",
+    "steps": [
+      "Pegue varias líneas.",
+      "Compruebe el número de líneas repetidas y repeticiones en el resultado."
+    ],
+    "example": "alpha / beta / alpha → [{\"line\":\"alpha\",\"count\":2}]",
+    "limitations": "Separe letras mayúsculas y minúsculas y espacios en la parte delantera y trasera. También cuenta las líneas en blanco que se repiten.",
+    "safety": "La entrada es procesada actualmente por el navegador. Antes de pegar o compartir los resultados, compárelos con el texto original."
+  },
+  "/character-frequency-counter": {
+    "purpose": "Cuente la frecuencia de los puntos de código Unicode para el texto.",
+    "steps": [
+      "Pegue el texto que desea analizar.",
+      "Compruebe los resultados de ordenado en orden de frecuencia."
+    ],
+    "example": "A😀A → [{\"character\":\"A\",\"count\":2},{\"character\":\"😀\",\"count\":1}]",
+    "limitations": "Cuente las letras combinadas y los emojis complejos en múltiples puntos de acorde. Incluye espacios y saltos de línea.",
+    "safety": "La entrada es procesada actualmente por el navegador. Antes de pegar o compartir los resultados, compárelos con el texto original."
+  },
+  "/json-leaf-paths": {
+    "purpose": "Encuentra el valor final de JSON y la ruta que apunta al contenedor vacío.",
+    "steps": [
+      "Pegue un JSON válido.",
+      "Copie el puntero JSON impreso."
+    ],
+    "example": "{\"items\":[1]} → [\"/items/0\"]",
+    "limitations": "Las rutas están en formato de puntero JSON. La ruta del valor raíz es una cadena vacía.",
+    "safety": "La entrada es procesada actualmente por el navegador. Antes de pegar o compartir los resultados, compárelos con el texto original."
+  },
+  "/csv-transposer": {
+    "purpose": "Reemplace filas y columnas en una tabla CSV.",
+    "steps": [
+      "Introduzca un CSV con el mismo número de columnas en todas las filas.",
+      "Compruebe las filas y columnas convertidas y, a continuación, copie el resultado."
+    ],
+    "example": "name,age / Ada,36 → name,Ada / age,36",
+    "limitations": "Soporta tablas separadas por comas. Todas las filas, incluida la primera fila, se tratan como datos.",
+    "safety": "La entrada es procesada actualmente por el navegador. Antes de pegar o compartir los resultados, compárelos con el texto original."
+  },
+  "/markdown-outline-extractor": {
+    "purpose": "Extraiga el texto del título y la jerarquía de Markdown.",
+    "steps": [
+      "Pegue la rebaja.",
+      "Compruebe el orden de título y la jerarquía."
+    ],
+    "example": "# Project / ## Setup → # Project / ## Setup",
+    "limitations": "Excluya el contenido del bloque de código. La salida es un esquema de texto sin enlaces.",
+    "safety": "La entrada es procesada actualmente por el navegador. Antes de pegar o compartir los resultados, compárelos con el texto original."
   }
 }

@@ -146,6 +146,21 @@ toolCard:
 search:
   label: '도구 검색'
 tools:
+  duplicate-line-finder:
+    title: "중복 줄 찾기"
+    description: "반복되는 줄과 각 줄의 출현 횟수를 찾습니다."
+  character-frequency-counter:
+    title: "문자 빈도 계산"
+    description: "유니코드 코드 포인트별 출현 횟수를 셉니다."
+  json-leaf-paths:
+    title: "JSON 말단 경로"
+    description: "최종 값과 빈 컨테이너의 JSON Pointer를 나열합니다."
+  csv-transposer:
+    title: "CSV 행·열 전환"
+    description: "CSV의 행과 열을 서로 바꿉니다."
+  markdown-outline-extractor:
+    title: "Markdown 개요 추출"
+    description: "Markdown에서 제목 텍스트와 계층을 추출합니다."
   text-to-base32:
     title: "텍스트에서 Base32로"
     description: "UTF-8 텍스트를 표준 Base32로 인코딩합니다."

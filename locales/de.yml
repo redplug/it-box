@@ -87,6 +87,21 @@ toolCard:
 search:
   label: Suche
 tools:
+  duplicate-line-finder:
+    title: "Doppelte Zeilen finden"
+    description: "Wiederholte Zeilen und ihre Häufigkeit finden."
+  character-frequency-counter:
+    title: "Zeichenhäufigkeit zählen"
+    description: "Vorkommen jedes Unicode-Codepunkts zählen."
+  json-leaf-paths:
+    title: "JSON-Blattpfade"
+    description: "JSON-Pointer zu Werten und leeren Containern auflisten."
+  csv-transposer:
+    title: "CSV transponieren"
+    description: "Zeilen und Spalten einer CSV-Tabelle vertauschen."
+  markdown-outline-extractor:
+    title: "Markdown-Gliederung extrahieren"
+    description: "Überschriften und Ebenen aus Markdown extrahieren."
   text-to-base32:
     title: "Text zu Base32"
     description: "UTF-8-Text in Standard-Base32 kodieren."

@@ -3,6 +3,41 @@ import type { ToolGuide } from '../tool-guides';
 const localProcessing = '입력은 현재 브라우저에서 처리됩니다. 결과를 붙여넣거나 공유하기 전에 원문과 비교하세요.';
 
 export const textUtilityGuides: Record<string, ToolGuide> = {
+  '/duplicate-line-finder': {
+    purpose: '반복되는 텍스트 줄을 찾고 각 줄의 횟수를 셉니다.',
+    steps: ['여러 줄을 붙여넣습니다.', '결과에서 반복된 줄과 횟수를 확인합니다.'],
+    example: 'alpha, beta, alpha를 각각 한 줄에 입력하면 alpha가 두 번 나온 것으로 표시됩니다.',
+    limitations: '대소문자와 앞뒤 공백을 구분합니다. 반복되는 빈 줄도 집계합니다.',
+    safety: localProcessing,
+  },
+  '/character-frequency-counter': {
+    purpose: '텍스트의 유니코드 코드 포인트별 빈도를 셉니다.',
+    steps: ['분석할 텍스트를 붙여넣습니다.', '빈도가 높은 순서로 정렬된 결과를 확인합니다.'],
+    example: 'A😀A에서 A는 두 번, 😀는 한 번 나옵니다.',
+    limitations: '결합 문자와 복합 이모지를 여러 코드 포인트로 셉니다. 공백과 줄바꿈도 포함합니다.',
+    safety: localProcessing,
+  },
+  '/json-leaf-paths': {
+    purpose: 'JSON의 최종 값과 빈 컨테이너를 가리키는 경로를 찾습니다.',
+    steps: ['유효한 JSON을 붙여넣습니다.', '출력된 JSON Pointer를 복사합니다.'],
+    example: '입력 {"items":[1]}의 경로는 /items/0입니다.',
+    limitations: '경로는 JSON Pointer 형식입니다. 루트 값의 경로는 빈 문자열입니다.',
+    safety: localProcessing,
+  },
+  '/csv-transposer': {
+    purpose: 'CSV 표의 행과 열을 서로 바꿉니다.',
+    steps: ['모든 행의 열 수가 같은 CSV를 입력합니다.', '변환된 행과 열을 확인한 뒤 결과를 복사합니다.'],
+    example: '첫 행이 name,age이고 둘째 행이 Ada,36이면 첫 번째 출력 행은 name,Ada입니다.',
+    limitations: '쉼표로 구분된 표를 지원합니다. 첫 행을 포함한 모든 행을 데이터로 처리합니다.',
+    safety: localProcessing,
+  },
+  '/markdown-outline-extractor': {
+    purpose: 'Markdown에서 제목 텍스트와 계층을 추출합니다.',
+    steps: ['Markdown을 붙여넣습니다.', '제목 순서와 계층을 확인합니다.'],
+    example: '# Project와 ## Setup을 입력하면 두 제목이 같은 순서와 계층으로 나옵니다.',
+    limitations: '코드 블록의 내용은 제외합니다. 출력은 링크 없는 텍스트 개요입니다.',
+    safety: localProcessing,
+  },
   '/text-to-base32': {
     purpose: 'UTF-8 텍스트를 표준 Base32 문자열로 변환합니다.',
     steps: ['텍스트를 입력합니다.', '필요한 경우 등호 패딩을 포함해 결과를 복사합니다.'],

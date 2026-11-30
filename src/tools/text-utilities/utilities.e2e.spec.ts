@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 const vectors = [
+  ['duplicate-line-finder', 'a\nb\na', JSON.stringify([{ line: 'a', count: 2 }], null, 2)],
+  ['character-frequency-counter', '😀A😀', JSON.stringify([{ character: '😀', count: 2 }, { character: 'A', count: 1 }], null, 2)],
+  ['json-leaf-paths', '{"a/b":[true,{}]}', JSON.stringify(['/a~1b/0', '/a~1b/1'], null, 2)],
+  ['csv-transposer', 'a,b\nc,"d,e"', 'a,c\nb,"d,e"'],
+  ['markdown-outline-extractor', 'Top\n===\n\n## **Setup**', '# Top\n## Setup'],
   ['text-to-base32', 'foobar', 'MZXW6YTBOI======'],
   ['base32-to-text', 'mzxw 6', 'foo'],
   ['json-structure-summary', '{"a":[1,null]}', JSON.stringify({
