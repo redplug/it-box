@@ -31,6 +31,7 @@ function updateDocumentMetadata(route: typeof router.currentRoute.value) {
   const title = metadata.title;
   const description = metadata.description;
   const canonicalUrl = `${siteUrl}${route.path === '/' ? '/' : route.path}`;
+  document.documentElement.lang = locale.value;
   document.title = title;
   document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', description);
   document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);

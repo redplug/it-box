@@ -11,11 +11,11 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 const { locale } = useGameLocale();
 
 const label = computed(() => ({
-  idle: locale.value === 'en' ? 'Click to start' : '시작하려면 누르세요',
-  waiting: locale.value === 'en' ? 'Wait for green…' : '초록색이 될 때까지 기다리세요…',
-  ready: locale.value === 'en' ? 'Click now!' : '지금 누르세요!',
-  result: `${state.value.reactionMs}ms · ${locale.value === 'en' ? 'Click to retry' : '다시 하려면 누르세요'}`,
-  'false-start': locale.value === 'en' ? 'Too early! Click to retry' : '너무 빨랐어요! 다시 하려면 누르세요',
+  idle: ({ en: 'Click to start', ko: '시작하려면 누르세요', ja: "クリックして開始します", zh: "点击开始" })[locale.value],
+  waiting: ({ en: 'Wait for green…', ko: '초록색이 될 때까지 기다리세요…', ja: "緑色になるまで待ってください...", zh: "等它变成绿色..." })[locale.value],
+  ready: ({ en: 'Click now!', ko: '지금 누르세요!', ja: "今すぐクリック！", zh: "立即点击！" })[locale.value],
+  result: `${state.value.reactionMs}ms · ${({ en: 'Click to retry', ko: '다시 하려면 누르세요', ja: "もう一度押すと再挑戦できます", zh: "按下再做一次" })[locale.value]}`,
+  'false-start': ({ en: 'Too early! Click to retry', ko: '너무 빨랐어요! 다시 하려면 누르세요', ja: "早すぎます！ もう一度押すと再挑戦できます", zh: "太快了！ 按下再做一次" })[locale.value],
 }[state.value.status]));
 
 function readBest(): number | null {
@@ -58,12 +58,12 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="reaction-game" aria-labelledby="reaction-title">
-    <h2 id="reaction-title">{{ locale === 'en' ? 'Reaction Test' : '반응 속도 테스트' }}</h2>
-    <p>{{ locale === 'en' ? 'Best' : '최고 기록' }} {{ best === null ? (locale === 'en' ? 'none' : '없음') : `${best}ms` }}</p>
+    <h2 id="reaction-title">{{ ({ ko: '반응 속도 테스트', en: 'Reaction Test', ja: '反応速度テスト', zh: '反应速度测试' })[locale] }}</h2>
+    <p>{{ ({ ko: '최고 기록', en: 'Best', ja: '自己ベスト', zh: '最佳纪录' })[locale] }} {{ best === null ? (({ ko: '없음', en: 'none', ja: 'なし', zh: '暂无' })[locale]) : `${best}ms` }}</p>
     <button type="button" class="reaction-pad" :class="state.status" @click="activate">
       <span role="status" aria-live="polite">{{ label }}</span>
     </button>
-    <p class="help">{{ locale === 'en' ? 'Use mouse, touch, Enter, or Space to play.' : '마우스, 터치, Enter 또는 Space 키로 플레이할 수 있습니다.' }}</p>
+    <p class="help">{{ ({ ko: '마우스, 터치, Enter 또는 Space 키로 플레이할 수 있습니다.', en: 'Use mouse, touch, Enter, or Space to play.', ja: 'マウス、タッチ、Enterキー、またはスペースキーで遊べます。', zh: '可使用鼠标、触摸、回车键或空格键操作。' })[locale] }}</p>
   </section>
 </template>
 

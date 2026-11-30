@@ -18,12 +18,12 @@ const { locale } = useGameLocale();
 
 const statusMessage = computed(() => {
   if (game.value.status === 'won') {
-    return locale.value === 'en' ? `${game.value.winner} wins!` : `${game.value.winner} 승리!`;
+    return ({ en: `${game.value.winner} wins!`, ko: `${game.value.winner} 승리!`, ja: `${game.value.winner} の勝ち！`, zh: `${game.value.winner} 获胜！` })[locale.value];
   }
   if (game.value.status === 'draw') {
-    return locale.value === 'en' ? 'It is a draw.' : '무승부입니다.';
+    return ({ en: 'It is a draw.', ko: '무승부입니다.', ja: "引き分けです。", zh: "这是平局。" })[locale.value];
   }
-  return locale.value === 'en' ? `${game.value.currentPlayer}'s turn.` : `${game.value.currentPlayer} 차례입니다.`;
+  return ({ en: `${game.value.currentPlayer}'s turn.`, ko: `${game.value.currentPlayer} 차례입니다.`, ja: `${game.value.currentPlayer} の番です。`, zh: `${game.value.currentPlayer} 落子。` })[locale.value];
 });
 
 function selectCell(index: number) {
@@ -68,13 +68,13 @@ watch(() => game.value.status, (status, previousStatus) => {
 <template>
   <section class="tic-tac-toe" aria-labelledby="tic-tac-toe-title">
     <header>
-    <h1 id="tic-tac-toe-title">{{ locale === 'en' ? 'Tic-Tac-Toe' : '틱택토' }}</h1>
-      <p>{{ locale === 'en' ? 'Take turns completing three cells in a row, column, or diagonal.' : '두 사람이 번갈아 칸을 선택해 가로, 세로 또는 대각선 세 칸을 먼저 완성하세요.' }}</p>
+    <h1 id="tic-tac-toe-title">{{ ({ ko: '틱택토', en: 'Tic-Tac-Toe', ja: '三目並べ', zh: '井字棋' })[locale] }}</h1>
+      <p>{{ ({ ko: '두 사람이 번갈아 칸을 선택해 가로, 세로 또는 대각선 세 칸을 먼저 완성하세요.', en: 'Take turns completing three cells in a row, column, or diagonal.', ja: '交互にマスを選び、縦・横・斜めに3つ並べましょう。', zh: '轮流选择格子，先在横、竖或对角线上连成三子即获胜。' })[locale] }}</p>
     </header>
 
     <p class="status" aria-live="polite">{{ statusMessage }}</p>
 
-    <div class="board" role="grid" aria-label="틱택토 게임판">
+    <div class="board" role="grid" :aria-label="({ ko: '틱택토 게임판', en: 'Tic-tac-toe board', ja: '三目並べの盤面', zh: '井字棋棋盘' })[locale]">
       <button
         v-for="(cell, index) in game.board"
         :key="index"
@@ -82,7 +82,7 @@ watch(() => game.value.status, (status, previousStatus) => {
         :class="{ winner: game.winningLine?.includes(index) }"
         type="button"
         role="gridcell"
-        :aria-label="cell ? `${index + 1}번 칸: ${cell}` : `${index + 1}번 빈 칸`"
+        :aria-label="`${index + 1} · ${cell || ({ ko: '빈 칸', en: 'empty', ja: '空きマス', zh: '空格' })[locale]}`"
         :disabled="cell !== null || game.status !== 'playing'"
         @click="selectCell(index)"
       >
@@ -90,12 +90,12 @@ watch(() => game.value.status, (status, previousStatus) => {
       </button>
     </div>
 
-    <button class="restart" type="button" @click="restart">{{ locale === 'en' ? 'New game' : '새 게임' }}</button>
+    <button class="restart" type="button" @click="restart">{{ ({ ko: '새 게임', en: 'New game', ja: '新しいゲーム', zh: '新游戏' })[locale] }}</button>
 
-    <dl class="results" aria-label="이 브라우저의 경기 기록">
-      <div><dt>X 승</dt><dd>{{ results.X }}</dd></div>
-      <div><dt>O 승</dt><dd>{{ results.O }}</dd></div>
-      <div><dt>무승부</dt><dd>{{ results.draws }}</dd></div>
+    <dl class="results" :aria-label="({ ko: '이 브라우저의 경기 기록', en: 'Game records in this browser', ja: 'このブラウザーの対戦記録', zh: '此浏览器中的比赛记录' })[locale]">
+      <div><dt>{{ ({ ko: 'X 승', en: 'X wins', ja: 'X の勝利', zh: 'X 胜' })[locale] }}</dt><dd>{{ results.X }}</dd></div>
+      <div><dt>{{ ({ ko: 'O 승', en: 'O wins', ja: 'O の勝利', zh: 'O 胜' })[locale] }}</dt><dd>{{ results.O }}</dd></div>
+      <div><dt>{{ ({ ko: '무승부', en: 'Draws', ja: '引き分け', zh: '平局' })[locale] }}</dt><dd>{{ results.draws }}</dd></div>
     </dl>
   </section>
 </template>

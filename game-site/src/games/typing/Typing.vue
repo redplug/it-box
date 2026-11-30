@@ -5,7 +5,10 @@ import { useGameLocale } from '../../composables/useGameLocale';
 import { createTypingGame, typeCharacter } from './engine';
 const PHRASES = ['small steps make progress', 'practice makes things easier', 'build something useful'];
 const { locale } = useGameLocale(); const phrase = ref(PHRASES[0]); const game = ref(createTypingGame(phrase.value)); const { best, updateBest } = useBestScore('typing');
-const copy = computed(() => locale.value === 'en' ? { title: 'Type Sprint', intro: 'Type the phrase as quickly and accurately as you can.', mistakes: 'Mistakes', best: 'Best score', reset: 'New phrase', won: 'Nice sprint!', hint: 'Start typing to begin.' } : { title: '타이핑 스프린트', intro: '문장을 빠르고 정확하게 입력해 보세요.', mistakes: '오타', best: '최고 점수', reset: '새 문장', won: '멋진 기록이에요!', hint: '키보드로 입력을 시작하세요.' });
+const copy = computed(() => ({ en: { title: 'Type Sprint', intro: 'Type the phrase as quickly and accurately as you can.', mistakes: 'Mistakes', best: 'Best score', reset: 'New phrase', won: 'Nice sprint!', hint: 'Start typing to begin.' },
+  ko: { title: '타이핑 스프린트', intro: '문장을 빠르고 정확하게 입력해 보세요.', mistakes: '오타', best: '최고 점수', reset: '새 문장', won: '멋진 기록이에요!', hint: '키보드로 입력을 시작하세요.' },
+  ja: { title: "タイピングスプリント", intro: "英語の文章をすばやく正確に入力しましょう。", mistakes: "打ち間違え", best: "最高のスコア", reset: "新しい文", won: "入力完了！", hint: "キーボードで入力を開始します。" },
+  zh: { title: "打字冲刺", intro: "快速准确地输入英文句子。", mistakes: "错字", best: "最高分", reset: "新句子", won: "输入完成！", hint: "开始用键盘打字。" } })[locale.value]);
 function play(event: KeyboardEvent) { if (event.key.length !== 1) return; event.preventDefault(); game.value = typeCharacter(game.value, event.key); if (game.value.status === 'won') updateBest(Math.max(0, 100 - game.value.mistakes * 5)); }
 function reset() { phrase.value = PHRASES[Math.floor(Math.random() * PHRASES.length)]; game.value = createTypingGame(phrase.value); }
 onMounted(() => window.addEventListener('keydown', play)); onBeforeUnmount(() => window.removeEventListener('keydown', play));

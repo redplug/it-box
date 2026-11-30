@@ -8,7 +8,10 @@ interface Results { red: number; yellow: number; draws: number }
 const { locale, copy: localeCopy } = useGameLocale();
 const game = ref(createConnectFourGame());
 const results = ref<Results>({ red: 0, yellow: 0, draws: 0 });
-const copy = computed(() => locale.value === 'en' ? { title: 'Connect Four', intro: 'Drop four discs in a row before your opponent.', red: 'Red', yellow: 'Yellow', turn: 'turn', win: 'wins!', draw: 'Draw game.', reset: 'New game', column: (n: number) => `Drop in column ${n}` } : { title: '커넥트 포', intro: '상대보다 먼저 같은 색 말 네 개를 이어 보세요.', red: '빨강', yellow: '노랑', turn: '차례', win: '승리!', draw: '무승부입니다.', reset: '새 게임', column: (n: number) => `${n}번 열에 놓기` });
+const copy = computed(() => ({ en: { title: 'Connect Four', intro: 'Drop four discs in a row before your opponent.', red: 'Red', yellow: 'Yellow', turn: 'turn', win: 'wins!', draw: 'Draw game.', reset: 'New game', column: (n: number) => `Drop in column ${n}` },
+  ko: { title: '커넥트 포', intro: '상대보다 먼저 같은 색 말 네 개를 이어 보세요.', red: '빨강', yellow: '노랑', turn: '차례', win: '승리!', draw: '무승부입니다.', reset: '새 게임', column: (n: number) => `${n}번 열에 놓기` },
+  ja: { title: "コネクトフォー", intro: "相手より先に同じ色の石を4個並べましょう。", red: "赤い", yellow: "黄", turn: "の番", win: "の勝ち！", draw: "引き分けです。", reset: "新しいゲーム", column: (n: number) => `${n}列目に落とす` },
+  zh: { title: "四子棋", intro: "抢先把四枚同色棋子连成一线。", red: "红色", yellow: "黄色", turn: "落子", win: "获胜！", draw: "这是平局。", reset: "新游戏", column: (n: number) => `${n}列落子` } })[locale.value]);
 function play(column: number) { game.value = dropDisc(game.value, column); }
 function reset() { game.value = createConnectFourGame(); }
 function cellLabel(index: number) { const value = game.value.board[index]; return `${Math.floor(index / game.value.columns) + 1},${index % game.value.columns + 1}: ${value ?? 'empty'}`; }

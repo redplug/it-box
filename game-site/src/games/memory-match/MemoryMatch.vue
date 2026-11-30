@@ -8,7 +8,10 @@ const { locale } = useGameLocale();
 const game = ref(createMemoryGame());
 const timeout = ref<ReturnType<typeof setTimeout>>();
 const { best, updateBest } = useBestScore('memory-match', (score, current) => score < current);
-const copy = computed(() => locale.value === 'en' ? { title: 'Memory Match', intro: 'Flip cards and find every matching pair.', moves: 'Moves', best: 'Best', reset: 'New game', hidden: 'Hidden card', matched: 'Matched', won: `Completed in ${game.value.moves} moves!` } : { title: '카드 짝맞추기', intro: '카드를 뒤집어 모든 짝을 찾아보세요.', moves: '이동', best: '최고 기록', reset: '새 게임', hidden: '숨겨진 카드', matched: '맞춘 카드', won: `${game.value.moves}번 만에 완료했습니다!` });
+const copy = computed(() => ({ en: { title: 'Memory Match', intro: 'Flip cards and find every matching pair.', moves: 'Moves', best: 'Best', reset: 'New game', hidden: 'Hidden card', matched: 'Matched', won: `Completed in ${game.value.moves} moves!` },
+  ko: { title: '카드 짝맞추기', intro: '카드를 뒤집어 모든 짝을 찾아보세요.', moves: '이동', best: '최고 기록', reset: '새 게임', hidden: '숨겨진 카드', matched: '맞춘 카드', won: `${game.value.moves}번 만에 완료했습니다!` },
+  ja: { title: "神経衰弱", intro: "カードをめくって、同じ絵柄のペアをすべて見つけましょう。", moves: "移動", best: "最高の記録", reset: "新しいゲーム", hidden: "隠しカード", matched: "ペア成立", won: `${game.value.moves}回でクリア！` },
+  zh: { title: "翻牌配对", intro: "翻开卡片，找出所有相同的图案。", moves: "运动", best: "最佳记录", reset: "新游戏", hidden: "隐藏的卡片", matched: "已配对", won: `${game.value.moves}步完成！` } })[locale.value]);
 
 function clearTimeoutHandle() { if (timeout.value) { clearTimeout(timeout.value); timeout.value = undefined; } }
 function reset() { clearTimeoutHandle(); game.value = createMemoryGame(); }

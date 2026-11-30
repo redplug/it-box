@@ -3,7 +3,10 @@ import { computed, ref } from 'vue';
 import { useGameLocale } from '../../composables/useGameLocale';
 import { createSudokuGame, enterDigit } from './engine';
 const { locale, copy: localeCopy } = useGameLocale(); const game = ref(createSudokuGame()); const selected = ref<number | null>(null);
-const copy = computed(() => locale.value === 'en' ? { title: 'Sudoku', intro: 'Fill every row, column, and box with digits 1–9.', reset: 'New puzzle', select: 'Selected cell', won: 'Puzzle complete!', hint: 'Choose a blank cell, then a digit.' } : { title: '스도쿠', intro: '각 행·열·3×3 칸에 1부터 9까지 채워 보세요.', reset: '새 퍼즐', select: '선택한 칸', won: '퍼즐을 완성했어요!', hint: '빈칸을 고른 뒤 숫자를 눌러 주세요.' });
+const copy = computed(() => ({ en: { title: 'Sudoku', intro: 'Fill every row, column, and box with digits 1–9.', reset: 'New puzzle', select: 'Selected cell', won: 'Puzzle complete!', hint: 'Choose a blank cell, then a digit.' },
+  ko: { title: '스도쿠', intro: '각 행·열·3×3 칸에 1부터 9까지 채워 보세요.', reset: '새 퍼즐', select: '선택한 칸', won: '퍼즐을 완성했어요!', hint: '빈칸을 고른 뒤 숫자를 눌러 주세요.' },
+  ja: { title: "数独", intro: "各行・列・3×3のブロックに1から9を入れましょう。", reset: "新しいパズル", select: "選択したマス", won: "パズルを終えました！", hint: "空白を選択したら、番号をクリックします。" },
+  zh: { title: "数独", intro: "在每一行、每一列和每个 3×3 宫格填入 1 到 9。", reset: "新谜题", select: "选中的格子", won: "你已经完成了拼图！", hint: "选择空白后，单击该号码。" } })[locale.value]);
 function choose(index: number) { if (!game.value.givens[index] && game.value.status === 'playing') selected.value = index; }
 function digit(value: number) { if (selected.value !== null) game.value = enterDigit(game.value, selected.value, value); }
 function reset() { game.value = createSudokuGame(); selected.value = null; }
