@@ -6,7 +6,7 @@ import { roundResult } from '../composables/useGameRecords';
 import { readStored, writeStored } from '../composables/storage';
 import { computed, ref, watch } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
-import { games } from '../games/registry';
+import { gameGroups, games } from '../games/registry';
 import AdSlot from './AdSlot.vue';
 import GameIcon from './GameIcon.vue';
 import ItBoxToolbar from '../shared/ItBoxToolbar.vue';
@@ -84,9 +84,12 @@ function toggleTheme() {
         <div v-if="!menuCollapsed" class="itbox-menu-wrapper">
           <div class="itbox-menu-toggle-bar" />
           <nav class="itbox-game-menu" :aria-label="copy.allGames">
-              <RouterLink v-for="game in games" :key="game.slug" :to="`/games/${game.slug}`" @click="menuOpen = false">
+            <div v-for="group in gameGroups" :key="group.dimension" class="game-menu-group" :aria-labelledby="`sidebar-${group.dimension}`">
+              <h2 :id="`sidebar-${group.dimension}`">{{ copy.dimensions[group.dimension] }}</h2>
+              <RouterLink v-for="game in group.games" :key="game.slug" :to="`/games/${game.slug}`" @click="menuOpen = false">
               <GameIcon :slug="game.slug" /><span>{{ gameTitle(game.slug) }}</span>
-            </RouterLink>
+              </RouterLink>
+            </div>
           </nav>
         </div>
         <div class="footer">
