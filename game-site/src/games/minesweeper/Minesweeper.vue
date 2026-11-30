@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { finishRound } from '../../composables/useGameRecords';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useBestScore } from '../../composables/useBestScore';
 import { useGameLocale } from '../../composables/useGameLocale';
@@ -8,7 +9,7 @@ const { locale } = useGameLocale();
 const game = ref(createMinesweeperGame());
 const elapsed = ref(0);
 const timer = ref<ReturnType<typeof setInterval>>();
-const { best, updateBest } = useBestScore('minesweeper', (score, current) => score < current);
+const { best, updateBest } = useBestScore((score, current) => score < current);
 const copy = computed(() => ({ en: { title: 'Minesweeper', intro: 'Reveal safe cells, flag mines, and clear the board.', reset: 'New game', flag: 'Flag', mine: 'Mine', hidden: 'Hidden cell', status: 'Status', playing: 'Find the mines.', won: `Cleared in ${elapsed.value} seconds!`, lost: 'You hit a mine.', best: 'Best time', seconds: 'seconds' },
   ko: { title: '지뢰찾기', intro: '안전한 칸을 열고 지뢰를 표시해 보드를 클리어하세요.', reset: '새 게임', flag: '지뢰 표시', mine: '지뢰', hidden: '숨겨진 칸', status: '상태', playing: '지뢰를 찾아보세요.', won: `${elapsed.value}초 만에 클리어했습니다!`, lost: '지뢰를 밟았습니다.', best: '최고 기록', seconds: '초' },
   ja: { title: "マインスイーパー", intro: "安全なコンパートメントを開き、地雷に印を付けてボードをクリアします。", reset: "新しいゲーム", flag: "地雷に旗を立てる", mine: "地雷", hidden: "未公開のマス", status: "状態", playing: "地雷を避けて安全なマスを開きましょう。", won: `${elapsed.value}秒でクリア！`, lost: "地雷を踏んだ。", best: "最高の記録", seconds: "秒" },
@@ -20,7 +21,7 @@ function reset() { clearTimer(); elapsed.value = 0; game.value = createMinesweep
 function open(index: number) { if (!game.value.started) startTimer(); game.value = revealCell(game.value, index); }
 function flag(index: number) { game.value = toggleFlag(game.value, index); }
 function cellLabel(index: number) { const cell = game.value.cells[index]; if (cell.flagged) return `${index + 1}: ${copy.value.flag}`; if (!cell.revealed) return `${index + 1}: ${copy.value.hidden}`; if (cell.mine) return `${index + 1}: ${copy.value.mine}`; return `${index + 1}: ${cell.adjacent || ''}`; }
-watch(() => game.value.status, status => { if (status !== 'playing') { clearTimer(); if (status === 'won') updateBest(elapsed.value); } });
+watch(() => game.value.status, status => { if (status !== 'playing') { clearTimer(); if (status === 'won') { updateBest(elapsed.value); finishRound('minesweeper', elapsed.value); } } });
 onBeforeUnmount(clearTimer);
 </script>
 

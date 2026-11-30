@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { readStored, writeStored } from '../../composables/storage';
-import { computed, onMounted, ref, watch } from 'vue';
-
+import { computed, ref, watch } from 'vue';
 import { createGame, playMove, resetGame } from './engine';
 import { useGameLocale } from '../../composables/useGameLocale';
 
@@ -11,7 +9,6 @@ interface Results {
   draws: number
 }
 
-const STORAGE_KEY = 'game-site:tic-tac-toe:results';
 const game = ref(createGame());
 const results = ref<Results>({ X: 0, O: 0, draws: 0 });
 const { locale } = useGameLocale();
@@ -34,23 +31,6 @@ function restart() {
   game.value = resetGame();
 }
 
-onMounted(() => {
-  try {
-    const stored = readStored(STORAGE_KEY);
-    if (stored) {
-      const parsed = JSON.parse(stored) as Partial<Results>;
-      results.value = {
-        X: Number.isFinite(parsed.X) ? Number(parsed.X) : 0,
-        O: Number.isFinite(parsed.O) ? Number(parsed.O) : 0,
-        draws: Number.isFinite(parsed.draws) ? Number(parsed.draws) : 0,
-      };
-    }
-  }
-  catch {
-    writeStored(STORAGE_KEY, null);
-  }
-});
-
 watch(() => game.value.status, (status, previousStatus) => {
   if (previousStatus !== 'playing' || status === 'playing') {
     return;
@@ -61,7 +41,6 @@ watch(() => game.value.status, (status, previousStatus) => {
   else if (status === 'draw') {
     results.value.draws += 1;
   }
-  writeStored(STORAGE_KEY, JSON.stringify(results.value));
 });
 </script>
 

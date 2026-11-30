@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { finishRound } from '../../composables/useGameRecords';
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { useBestScore } from '../../composables/useBestScore';
 import { useGameLocale } from '../../composables/useGameLocale';
@@ -7,7 +8,7 @@ import { createMemoryGame, flipCard, resolvePair } from './engine';
 const { locale } = useGameLocale();
 const game = ref(createMemoryGame());
 const timeout = ref<ReturnType<typeof setTimeout>>();
-const { best, updateBest } = useBestScore('memory-match', (score, current) => score < current);
+const { best, updateBest } = useBestScore((score, current) => score < current);
 const copy = computed(() => ({ en: { title: 'Memory Match', intro: 'Flip cards and find every matching pair.', moves: 'Moves', best: 'Best', reset: 'New game', hidden: 'Hidden card', matched: 'Matched', won: `Completed in ${game.value.moves} moves!` },
   ko: { title: '카드 짝맞추기', intro: '카드를 뒤집어 모든 짝을 찾아보세요.', moves: '이동', best: '최고 기록', reset: '새 게임', hidden: '숨겨진 카드', matched: '맞춘 카드', won: `${game.value.moves}번 만에 완료했습니다!` },
   ja: { title: "神経衰弱", intro: "カードをめくって、同じ絵柄のペアをすべて見つけましょう。", moves: "移動", best: "最高の記録", reset: "新しいゲーム", hidden: "隠しカード", matched: "ペア成立", won: `${game.value.moves}回でクリア！` },
@@ -21,7 +22,7 @@ function flip(index: number) {
   game.value = next;
   if (next.selectedIndices.length === 2) {
     clearTimeoutHandle();
-    timeout.value = setTimeout(() => { game.value = resolvePair(game.value); timeout.value = undefined; if (game.value.status === 'won') updateBest(game.value.moves); }, 550);
+    timeout.value = setTimeout(() => { game.value = resolvePair(game.value); timeout.value = undefined; if (game.value.status === 'won') { updateBest(game.value.moves); finishRound('memory-match', game.value.moves); } }, 550);
   }
 }
 function label(index: number) { const card = game.value.cards[index]; return card.matched ? `${index + 1}: ${copy.value.matched}` : card.faceUp ? `${index + 1}: ${card.pairId + 1}` : `${index + 1}: ${copy.value.hidden}`; }

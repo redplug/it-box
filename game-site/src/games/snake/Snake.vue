@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { readStored, writeStored } from '../../composables/storage';
+import { finishRound, isRecordControl } from '../../composables/useGameRecords';
+import { useBestScore } from '../../composables/useBestScore';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useGameLocale } from '../../composables/useGameLocale';
 import { createSnakeGame, queueDirection, startSnakeGame, tick, togglePause, type Direction } from './engine';
 
-const STORAGE_KEY = 'game-site:snake:best';
 const state = ref(createSnakeGame());
-const best = ref(readBest());
+const { best, updateBest } = useBestScore();
 const { locale } = useGameLocale();
 let timer: ReturnType<typeof setInterval> | undefined;
 let touchStart: { x: number; y: number } | null = null;
@@ -25,14 +25,12 @@ const copy = computed(() => ({ en: {
   title: "蛇游戏", intro: "吃食物并成长你的身体以挑战最高分。", score: "成绩", best: "最高分", start: "开始游戏", pause: "暂停", resume: "继续", restart: "再来一遍", over: "游戏结束", won: "所有的板子都填满了！", controls: "用方向键、WASD 或滑动来移动。", paused: "暂停",
 } })[locale.value]);
 
-function readBest() { const value = Number(readStored(STORAGE_KEY)); return Number.isFinite(value) && value > 0 ? value : 0; }
-function saveBest() { if (state.value.score > best.value) { best.value = state.value.score; writeStored(STORAGE_KEY, String(best.value)); } }
 function clearTimer() { if (timer) { clearInterval(timer); timer = undefined; } }
-function startTimer() { clearTimer(); timer = setInterval(() => { state.value = tick(state.value); if (state.value.status === 'game-over' || state.value.status === 'won') { saveBest(); clearTimer(); } }, 150); }
+function startTimer() { clearTimer(); timer = setInterval(() => { state.value = tick(state.value); if (state.value.status === 'game-over' || state.value.status === 'won') { updateBest(state.value.score); finishRound('snake', state.value.score); clearTimer(); } }, 150); }
 function begin() { state.value = startSnakeGame(createSnakeGame()); startTimer(); }
 function pause() { state.value = togglePause(state.value); if (state.value.status === 'paused') clearTimer(); else startTimer(); }
 function change(direction: Direction) { state.value = queueDirection(state.value, direction); }
-function handleKey(event: KeyboardEvent) {
+function handleKey(event: KeyboardEvent) { if (isRecordControl(event)) return;
   const keys: Record<string, Direction> = { ArrowUp: 'up', w: 'up', W: 'up', ArrowRight: 'right', d: 'right', D: 'right', ArrowDown: 'down', s: 'down', S: 'down', ArrowLeft: 'left', a: 'left', A: 'left' };
   const direction = keys[event.key];
   if (direction) { event.preventDefault(); change(direction); }

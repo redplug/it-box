@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { finishRound } from '../../composables/useGameRecords';
 import { computed, ref } from 'vue';
 import { evaluateGuess, generateSecretNumber, validateGuess, type GuessValidationError } from './engine';
 import { useGameLocale } from '../../composables/useGameLocale';
@@ -43,6 +44,7 @@ function updateGuess(value: string) {
 }
 
 function submitGuess() {
+  if (isWon.value) return;
   const error = validateGuess(guess.value);
   if (error) {
     validationError.value = error;
@@ -50,6 +52,7 @@ function submitGuess() {
   }
 
   attempts.value.unshift({ guess: guess.value, ...evaluateGuess(secret.value, guess.value) });
+  if (isWon.value) finishRound('number-baseball', attempts.value.length);
   guess.value = '';
   validationError.value = null;
 }

@@ -4,7 +4,7 @@ import { getSiteMetadata } from '../src/composables/useGameLocale';
 
 const route = '/games/prism-freight';
 
-test('wins with the keyboard, persists the record, and undoes a different stage', async ({ page }) => {
+test('wins with the keyboard and undoes a different stage', async ({ page }) => {
   await page.goto(route);
   const station = page.getByTestId('station');
   await station.first().focus();
@@ -26,7 +26,7 @@ test('wins with the keyboard, persists the record, and undoes a different stage'
   await expect(page.getByTestId('moves')).toHaveText('0');
   await expect(station.nth(1).locator('.amount')).toHaveText('2 / 0');
   await page.reload();
-  await expect(page.getByTestId('best')).toHaveText('1');
+  await expect(page.getByTestId('best')).toHaveText('—');
   await expect(page.getByTestId('moves')).toHaveText('0');
 });
 
@@ -106,6 +106,7 @@ test('completes all five stages and can restart the final stage', async ({ page 
     }
   }
   await expect(page.getByTestId('status')).toContainText('Final stage complete');
+  await expect(page.locator('#game-result-title')).toHaveText('Final score · 30 moves');
   await page.getByRole('button', { name: 'Restart' }).click();
   await expect(page.getByTestId('moves')).toHaveText('0');
   await expect(page.getByTestId('status')).toContainText('Choose a station');
