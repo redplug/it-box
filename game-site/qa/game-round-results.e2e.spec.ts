@@ -98,7 +98,7 @@ test('reports 2048 after a full game', async ({ page }) => {
   }
   expect(state.status).toBe('game-over');
   await page.goto('/games/2048');
-  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('#game-2048-title')).toBeVisible();
   for (const direction of playback) await page.keyboard.press(directions[direction]);
   await expect(result(page)).toHaveText(`Final score · ${state.score.toLocaleString('en')} points`);
 });
