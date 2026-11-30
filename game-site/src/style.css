@@ -94,6 +94,7 @@ main.sidebar-collapsed { margin-left: 0; }
 .eyebrow { color: #16855d; font-size: .78rem; font-weight: 800; letter-spacing: .15em; }
 .ad-slot { width: 100%; max-width: 970px; min-height: 100px; margin: 40px auto 0; overflow: hidden; border-top: 1px solid #282828; padding-top: 24px; }
 .adsbygoogle { display: block; min-height: 90px; }
+.mobile-header .brand { color: var(--text-color); text-decoration: none; font-weight: 750; }
 .mobile-header, .menu-backdrop { display: none; }
 
 @media (max-width: 760px) {

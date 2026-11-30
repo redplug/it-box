@@ -10,11 +10,18 @@ const best = ref(readBest());
 const touchStart = ref<{ x: number, y: number } | null>(null);
 const { locale } = useGameLocale();
 
-const copy = computed(() => locale.value === 'en' ? {
+const copy = computed(() => ({ en: {
   title: '2048', intro: 'Join the numbers and reach the 2048 tile.', score: 'Score', best: 'Best', newGame: 'New game', keepGoing: 'Keep going', playAgain: 'Try again', won: 'You reached 2048!', over: 'Game over', controls: 'Use arrow keys, WASD, or swipe to move.', board: '2048 game board', tile: (value: number) => `Tile ${value}`,
-} : {
+},
+  ko: {
   title: '2048 숫자 퍼즐', intro: '숫자를 합쳐 2048 타일을 만들어 보세요.', score: '점수', best: '최고 점수', newGame: '새 게임', keepGoing: '계속하기', playAgain: '다시 하기', won: '2048을 만들었어요!', over: '게임 종료', controls: '방향키, WASD 또는 스와이프로 이동하세요.', board: '2048 게임 보드', tile: (value: number) => `${value} 타일`,
-});
+},
+  ja: {
+  title: "2048 ナンバー パズル", intro: "数字を組み合わせて 2048 タイルを作成します。", score: "スコア", best: "最高のスコア", newGame: "新しいゲーム", keepGoing: "続ける", playAgain: "再びそれを行う", won: "2048を作りました！", over: "ゲームの終わり", controls: "矢印キー、WASD、またはスワイプで移動します。", board: "2048 ゲーム ボード", tile: (value: number) => `${value} タイル`,
+},
+  zh: {
+  title: "2048 数字拼图", intro: "通过组合数字创建 2048 磁贴。", score: "成绩", best: "最高分", newGame: "新游戏", keepGoing: "继续", playAgain: "再来一遍", won: "我做了2048！", over: "游戏结束", controls: "用方向键、WASD 或滑动来移动。", board: "2048 游戏板", tile: (value: number) => `${value} 瓦`,
+} })[locale.value]);
 
 function readBest(): number {
   const value = Number(readStored(STORAGE_KEY));

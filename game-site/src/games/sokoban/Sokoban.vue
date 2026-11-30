@@ -7,7 +7,10 @@ import { createSokobanGame, movePlayer, type Direction } from './engine';
 const { locale, copy: localeCopy } = useGameLocale();
 const game = ref(createSokobanGame());
 const { best, updateBest } = useBestScore('sokoban', (score, current) => score < current);
-const copy = computed(() => locale.value === 'en' ? { title: 'Sokoban', intro: 'Push every box onto a target.', moves: 'Moves', best: 'Best', reset: 'Reset level', won: 'Level complete!', controls: 'Arrow keys or buttons' } : { title: '창고 밀기', intro: '모든 상자를 목표 지점으로 밀어 넣으세요.', moves: '이동', best: '최고 기록', reset: '레벨 다시 시작', won: '레벨을 완료했어요!', controls: '방향키 또는 버튼으로 이동하세요.' });
+const copy = computed(() => ({ en: { title: 'Sokoban', intro: 'Push every box onto a target.', moves: 'Moves', best: 'Best', reset: 'Reset level', won: 'Level complete!', controls: 'Arrow keys or buttons' },
+  ko: { title: '창고 밀기', intro: '모든 상자를 목표 지점으로 밀어 넣으세요.', moves: '이동', best: '최고 기록', reset: '레벨 다시 시작', won: '레벨을 완료했어요!', controls: '방향키 또는 버튼으로 이동하세요.' },
+  ja: { title: "倉庫パズル", intro: "すべてのボックスをターゲット ポイントにスライドさせます。", moves: "移動", best: "最高の記録", reset: "レベルを再起動します", won: "ステージクリア！", controls: "矢印キーまたはボタンで移動します。" },
+  zh: { title: "推箱子", intro: "将所有框滑入目标点。", moves: "运动", best: "最佳记录", reset: "重新启动级别", won: "关卡完成！", controls: "使用方向键或按钮移动。" } })[locale.value]);
 function play(direction: Direction) { game.value = movePlayer(game.value, direction); if (game.value.status === 'won') updateBest(game.value.moves); }
 function reset() { game.value = createSokobanGame(); }
 function handleKey(event: KeyboardEvent) { const directions: Record<string, Direction> = { ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down', ArrowLeft: 'left', w: 'up', d: 'right', s: 'down', a: 'left' }; const direction = directions[event.key]; if (direction) { event.preventDefault(); play(direction); } }

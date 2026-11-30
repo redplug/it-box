@@ -3,7 +3,10 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useGameLocale } from '../../composables/useGameLocale';
 import { createFlappyGame, flap, stepFlappy } from './engine';
 const { locale, copy: localeCopy } = useGameLocale(); const game = ref(createFlappyGame()); const frame = ref<number>();
-const copy = computed(() => locale.value === 'en' ? { title: 'Flappy Jump', intro: 'Tap or press Space to fly through the gaps.', start: 'Start', reset: 'New run', score: 'Score', idle: 'Press Space or tap to start.', over: 'Game over — try again.' } : { title: '플래피 점프', intro: '탭하거나 스페이스를 눌러 틈 사이를 날아가세요.', start: '시작', reset: '새 게임', score: '점수', idle: '스페이스 또는 화면을 눌러 시작하세요.', over: '게임 오버 — 다시 도전해 보세요.' });
+const copy = computed(() => ({ en: { title: 'Flappy Jump', intro: 'Tap or press Space to fly through the gaps.', start: 'Start', reset: 'New run', score: 'Score', idle: 'Press Space or tap to start.', over: 'Game over — try again.' },
+  ko: { title: '플래피 점프', intro: '탭하거나 스페이스를 눌러 틈 사이를 날아가세요.', start: '시작', reset: '새 게임', score: '점수', idle: '스페이스 또는 화면을 눌러 시작하세요.', over: '게임 오버 — 다시 도전해 보세요.' },
+  ja: { title: "フラッピー ジャンプ", intro: "タップやスペースキーで飛び、すき間を通り抜けましょう。", start: "開始", reset: "新しいゲーム", score: "スコア", idle: "スペースキーまたは画面を押して開始します。", over: "ゲームオーバー - もう一度やり直してください。" },
+  zh: { title: "飞鸟跳跃", intro: "点击屏幕或按空格键飞行，穿过障碍间隙。", start: "开始", reset: "新游戏", score: "成绩", idle: "按空格键或点击屏幕开始。", over: "游戏结束 - 再试一次。" } })[locale.value]);
 function stop() { if (frame.value !== undefined) { cancelAnimationFrame(frame.value); frame.value = undefined; } }
 function loop(time: number) { const previous = (loop as typeof loop & { last?: number }).last ?? time; (loop as typeof loop & { last?: number }).last = time; game.value = stepFlappy(game.value, time - previous); if (game.value.status === 'playing') frame.value = requestAnimationFrame(loop); else stop(); }
 function play() { if (game.value.status === 'game-over') game.value = createFlappyGame(); game.value = flap(game.value); stop(); (loop as typeof loop & { last?: number }).last = undefined; frame.value = requestAnimationFrame(loop); }

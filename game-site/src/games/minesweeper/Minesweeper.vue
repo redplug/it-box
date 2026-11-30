@@ -9,9 +9,10 @@ const game = ref(createMinesweeperGame());
 const elapsed = ref(0);
 const timer = ref<ReturnType<typeof setInterval>>();
 const { best, updateBest } = useBestScore('minesweeper', (score, current) => score < current);
-const copy = computed(() => locale.value === 'en'
-  ? { title: 'Minesweeper', intro: 'Reveal safe cells, flag mines, and clear the board.', reset: 'New game', flag: 'Flag', mine: 'Mine', hidden: 'Hidden cell', status: 'Status', playing: 'Find the mines.', won: `Cleared in ${elapsed.value} seconds!`, lost: 'You hit a mine.', best: 'Best time', seconds: 'seconds' }
-  : { title: '지뢰찾기', intro: '안전한 칸을 열고 지뢰를 표시해 보드를 클리어하세요.', reset: '새 게임', flag: '지뢰 표시', mine: '지뢰', hidden: '숨겨진 칸', status: '상태', playing: '지뢰를 찾아보세요.', won: `${elapsed.value}초 만에 클리어했습니다!`, lost: '지뢰를 밟았습니다.', best: '최고 기록', seconds: '초' });
+const copy = computed(() => ({ en: { title: 'Minesweeper', intro: 'Reveal safe cells, flag mines, and clear the board.', reset: 'New game', flag: 'Flag', mine: 'Mine', hidden: 'Hidden cell', status: 'Status', playing: 'Find the mines.', won: `Cleared in ${elapsed.value} seconds!`, lost: 'You hit a mine.', best: 'Best time', seconds: 'seconds' },
+  ko: { title: '지뢰찾기', intro: '안전한 칸을 열고 지뢰를 표시해 보드를 클리어하세요.', reset: '새 게임', flag: '지뢰 표시', mine: '지뢰', hidden: '숨겨진 칸', status: '상태', playing: '지뢰를 찾아보세요.', won: `${elapsed.value}초 만에 클리어했습니다!`, lost: '지뢰를 밟았습니다.', best: '최고 기록', seconds: '초' },
+  ja: { title: "マインスイーパー", intro: "安全なコンパートメントを開き、地雷に印を付けてボードをクリアします。", reset: "新しいゲーム", flag: "地雷に旗を立てる", mine: "地雷", hidden: "未公開のマス", status: "状態", playing: "地雷を避けて安全なマスを開きましょう。", won: `${elapsed.value}秒でクリア！`, lost: "地雷を踏んだ。", best: "最高の記録", seconds: "秒" },
+  zh: { title: "扫雷", intro: "打开安全隔间并标记地雷以清除电路板。", reset: "新游戏", flag: "标记地雷", mine: "地雷", hidden: "未揭开的格子", status: "态", playing: "避开地雷，揭开安全格。", won: `${elapsed.value}秒通关！`, lost: "我踏上了地雷。", best: "最佳记录", seconds: "秒" } })[locale.value]);
 
 function clearTimer() { if (timer.value) { clearInterval(timer.value); timer.value = undefined; } }
 function startTimer() { if (!timer.value) timer.value = setInterval(() => { elapsed.value += 1; }, 1000); }

@@ -8,7 +8,10 @@ const { locale, copy: localeCopy } = useGameLocale();
 const word = ref(pickHangmanWord());
 const game = ref(createHangmanGame(word.value));
 const { best, updateBest } = useBestScore('hangman', (score, current) => score < current);
-const copy = computed(() => locale.value === 'en' ? { title: 'Hangman', intro: 'Guess the hidden word one letter at a time.', bank: `${HANGMAN_WORDS.length} words`, wrong: 'Wrong guesses', best: 'Best', reset: 'New word', won: 'You solved it!', lost: `The word was ${game.value.word}.`, keyboard: 'Letter keyboard' } : { title: '행맨', intro: '숨겨진 단어를 한 글자씩 맞혀 보세요.', bank: `단어 ${HANGMAN_WORDS.length}개`, wrong: '틀린 횟수', best: '최고 기록', reset: '새 단어', won: '단어를 맞혔어요!', lost: `정답은 ${game.value.word}입니다.`, keyboard: '알파벳 키보드' });
+const copy = computed(() => ({ en: { title: 'Hangman', intro: 'Guess the hidden word one letter at a time.', bank: `${HANGMAN_WORDS.length} words`, wrong: 'Wrong guesses', best: 'Best', reset: 'New word', won: 'You solved it!', lost: `The word was ${game.value.word}.`, keyboard: 'Letter keyboard' },
+  ko: { title: '행맨', intro: '숨겨진 단어를 한 글자씩 맞혀 보세요.', bank: `단어 ${HANGMAN_WORDS.length}개`, wrong: '틀린 횟수', best: '최고 기록', reset: '새 단어', won: '단어를 맞혔어요!', lost: `정답은 ${game.value.word}입니다.`, keyboard: '알파벳 키보드' },
+  ja: { title: "ハングマン", intro: "隠された英単語を1文字ずつ当てましょう。", bank: `単語 ${HANGMAN_WORDS.length}件`, wrong: "間違った回数", best: "最高の記録", reset: "新しい言葉", won: "あなたは正しい言葉を手に入れました！", lost: `正解は ${game.value.word} です。`, keyboard: "アルファベットキーボード" },
+  zh: { title: "猜单词", intro: "逐个字母猜出隐藏的英文单词。", bank: `单词 ${HANGMAN_WORDS.length}个`, wrong: "错误次数", best: "最佳记录", reset: "新词", won: "你说对了！", lost: `答案是 ${game.value.word}。`, keyboard: "字母键盘" } })[locale.value]);
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 function chooseWord() { word.value = pickHangmanWord(Math.random, game.value.word); game.value = createHangmanGame(word.value); }
 function play(letter: string) { game.value = guessLetter(game.value, letter); if (game.value.status === 'won') updateBest(game.value.wrongGuesses); }

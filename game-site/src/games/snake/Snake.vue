@@ -12,11 +12,18 @@ let timer: ReturnType<typeof setInterval> | undefined;
 let touchStart: { x: number; y: number } | null = null;
 
 const { copy: localeCopy } = useGameLocale();
-const copy = computed(() => locale.value === 'en' ? {
+const copy = computed(() => ({ en: {
   title: 'Snake', intro: 'Eat the food, grow longer, and beat your best score.', score: 'Score', best: 'Best', start: 'Start game', pause: 'Pause', resume: 'Resume', restart: 'Play again', over: 'Game over', won: 'You filled the board!', controls: 'Arrow keys / WASD, or swipe to move.', paused: 'Paused',
-} : {
+},
+  ko: {
   title: '뱀 게임', intro: '먹이를 먹고 몸을 키워 최고 점수에 도전하세요.', score: '점수', best: '최고 점수', start: '게임 시작', pause: '일시정지', resume: '계속하기', restart: '다시 하기', over: '게임 오버', won: '보드를 모두 채웠어요!', controls: '방향키 / WASD 또는 스와이프로 이동하세요.', paused: '일시정지',
-});
+},
+  ja: {
+  title: "スネークゲーム", intro: "食べ物を食べて、体を成長させて最高のスコアに挑戦しましょう。", score: "スコア", best: "最高のスコア", start: "ゲームを開始します", pause: "休止", resume: "続ける", restart: "再びそれを行う", over: "ゲームオーバー", won: "すべてのボードがいっぱいです！", controls: "矢印キー、WASD、またはスワイプで移動します。", paused: "休止",
+},
+  zh: {
+  title: "蛇游戏", intro: "吃食物并成长你的身体以挑战最高分。", score: "成绩", best: "最高分", start: "开始游戏", pause: "暂停", resume: "继续", restart: "再来一遍", over: "游戏结束", won: "所有的板子都填满了！", controls: "用方向键、WASD 或滑动来移动。", paused: "暂停",
+} })[locale.value]);
 
 function readBest() { const value = Number(readStored(STORAGE_KEY)); return Number.isFinite(value) && value > 0 ? value : 0; }
 function saveBest() { if (state.value.score > best.value) { best.value = state.value.score; writeStored(STORAGE_KEY, String(best.value)); } }

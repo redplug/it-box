@@ -9,6 +9,12 @@ export interface GameDefinition {
 
 export const games: GameDefinition[] = [
   {
+    slug: 'prism-freight',
+    title: '프리즘 배송',
+    description: '정거장 사이로 빛을 옮겨 각 정거장의 목표 수량을 맞추세요.',
+    component: () => import('./prism-freight/PrismFreight.vue'),
+  },
+  {
     slug: 'number-guessing',
     title: '숫자 맞히기',
     description: '열 번 안에 1부터 100 사이의 숫자를 맞혀 보세요.',
