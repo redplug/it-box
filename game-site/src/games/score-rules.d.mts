@@ -1,4 +1,4 @@
-export type ScoreUnit = 'moves' | 'attempts' | 'ms' | 'points' | 'seconds' | 'errors';
+export type ScoreUnit = 'moves' | 'attempts' | 'ms' | 'points' | 'seconds' | 'errors' | 'meters';
 export interface ScoreRule {
   unit: ScoreUnit;
   lower?: boolean;

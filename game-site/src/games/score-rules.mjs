@@ -1,4 +1,5 @@
 export const scoreRules = Object.freeze({
+  'orbit-runner': { unit: 'meters', min: 72 },
   'prism-freight': { unit: 'moves', lower: true, min: 30 },
   'number-guessing': { unit: 'attempts', lower: true, min: 1, max: 10 },
   'number-baseball': { unit: 'attempts', lower: true, min: 1 },

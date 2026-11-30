@@ -143,3 +143,5 @@ main.sidebar-collapsed { margin-left: 0; }
 .score-entry { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .65rem; overflow-wrap: anywhere; }
 .score-entry time { margin-inline-start: auto; color: var(--muted-color); font-size: .85rem; }
 .score-entry p { flex-basis: 100%; margin: 0; }
+.game-menu-group { display: grid; gap: 4px; }
+.game-menu-group h2 { margin: .6rem .75rem .15rem; color: var(--sidebar-muted-color); font-size: .8rem; font-weight: 600; }

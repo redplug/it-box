@@ -4,10 +4,18 @@ export interface GameDefinition {
   slug: string
   title: string
   description: string
+  dimension?: '3d'
   component: () => Promise<Component>
 }
 
 export const games: GameDefinition[] = [
+  {
+    slug: 'orbit-runner',
+    title: '오비트 러너',
+    description: '우주 항로에서 차선을 바꿔 장애물을 피하고 멀리 달리세요.',
+    dimension: '3d',
+    component: () => import('./orbit-runner/OrbitRunner.vue'),
+  },
   {
     slug: 'prism-freight',
     title: '프리즘 배송',
@@ -105,3 +113,8 @@ export const games: GameDefinition[] = [
     component: () => import('./typing/Typing.vue'),
   },
 ];
+
+export const gameGroups = (['3d', '2d'] as const).map(dimension => ({
+  dimension,
+  games: games.filter(game => (game.dimension ?? '2d') === dimension),
+}));
