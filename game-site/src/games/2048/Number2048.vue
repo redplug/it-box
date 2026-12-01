@@ -23,16 +23,33 @@ const copy = computed(() => ({ en: {
   title: "2048 数字拼图", intro: "通过组合数字创建 2048 磁贴。", score: "成绩", best: "最高分", newGame: "新游戏", keepGoing: "继续", playAgain: "再来一遍", won: "我做了2048！", over: "游戏结束", controls: "用方向键、WASD 或滑动来移动。", board: "2048 游戏板", tile: (value: number) => `${value} 瓦`,
 } })[locale.value]);
 
+const previous = ref<GameState | null>(null);
+const practice = ref(false);
+const merged = ref<number[]>([]);
+const directions = ['up','left','down','right'] as const;
+const arrows = ['↑','←','↓','→'];
+const available = computed(() => directions.map(dir => move(state.value, dir, () => 0).changed));
+const labels = computed(() => ({
+  ko: ['최고 타일','되돌리기 (연습 모드)','가능한 방향'], en: ['Highest tile','Undo (practice mode)','Available moves'],
+  ja: ['最大タイル','元に戻す（練習）','移動可能方向'], zh: ['最大方块','撤销（练习模式）','可移动方向']
+})[locale.value]);
+function undo() {
+  if (!previous.value) return;
+  practice.value = true; state.value = previous.value; previous.value = null; merged.value = [];
+}
 function play(direction: Direction) {
   const result = move(state.value, direction);
   if (!result.changed) return;
+  previous.value = state.value; merged.value = result.merged ?? [];
   state.value = result.state;
+  if (practice.value) return;
   updateBest(state.value.score);
   if (state.value.status === 'game-over') finishRound('2048', state.value.score);
 }
 
 function restart() {
-  if (state.value.status === 'won') finishRound('2048', state.value.score);
+  if (!practice.value && state.value.status === 'won') finishRound('2048', state.value.score);
+  previous.value = null; merged.value = []; practice.value = false;
   state.value = createGame();
 }
 
@@ -92,9 +109,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKey));
       <span>{{ copy.best }} <strong>{{ best }}</strong></span>
     </div>
 
+    <div>{{ labels[0] }} <strong>{{ Math.max(...state.board.flat()) }}</strong></div>
+    <div>{{ labels[2] }} <button v-for="(dir,i) in directions" :key="dir" :disabled="!available[i]" @click="play(dir)">{{ arrows[i] }}</button></div>
+    <button :disabled="!previous" @click="undo">{{ labels[1] }}</button>
     <div class="board-wrap">
       <div class="board-2048" role="grid" :aria-label="copy.board" @touchstart.passive="handleTouchStart" @touchend.passive="handleTouchEnd">
-        <div v-for="index in 16" :key="index" class="tile tile-empty" role="gridcell" aria-hidden="true">
+        <div v-for="index in 16" :key="index" class="tile tile-empty" :class="{ merged: merged.includes(index-1) }" role="gridcell" aria-hidden="true">
           <span v-if="cellValue(index - 1)" class="tile-value" :class="tileClass(cellValue(index - 1))" :aria-label="copy.tile(cellValue(index - 1))">{{ cellValue(index - 1) }}</span>
         </div>
       </div>
@@ -115,6 +135,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKey));
 </template>
 
 <style scoped>
+.tile.merged { outline: 3px solid #bf5900; outline-offset: -3px; }
 .game-2048 { width: min(100%, 34rem); margin: 0 auto; color: var(--text-color, #f4f7fb); }
 .game-2048-header { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
 .game-2048 h2 { margin: .15rem 0 .35rem; font-size: clamp(1.8rem, 5vw, 2.4rem); letter-spacing: -.04em; }
