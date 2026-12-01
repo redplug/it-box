@@ -33,7 +33,8 @@ function submit() {
   duplicate.value = history.value.includes(guess.value);
   if (duplicate.value) return;
   state.value = submitGuess(state.value, Number(guess.value));
-  if (!state.value.error) history.value.push(guess.value);
+  if (state.value.error) return;
+  history.value.push(guess.value);
   if (state.value.hint === 'higher') low.value = Math.max(low.value, guess.value + 1);
   if (state.value.hint === 'lower') high.value = Math.min(high.value, guess.value - 1);
   if (state.value.status === 'won' && !practice.value) {

@@ -95,10 +95,10 @@ test.describe('mobile localized results', () => {
     await page.locator('input[type="number"]').fill('51');
     await page.locator('input[type="number"]').press('Enter');
     await expect(page.locator('#game-result-title')).toHaveText('最終記録 · 1 回');
-    await expect(page.getByLabel(/コメント/)).toBeVisible();
+    await expect(page.locator('.game-round-result').getByLabel(/コメント/)).toBeVisible();
     await page.locator('.itbox-toolbar select').selectOption('zh');
     await expect(page.locator('#game-result-title')).toHaveText('最终成绩 · 1 次尝试');
-    await expect(page.getByLabel(/单行留言/)).toBeVisible();
+    await expect(page.locator('.game-round-result').getByLabel(/单行留言/)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   });
 });
