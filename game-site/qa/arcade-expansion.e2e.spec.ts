@@ -227,3 +227,33 @@ test('common game actions work in place and navigate within 2D', async ({ page }
   await actions.getByText('같은 분류 다음 게임').click();
   await expect(page).toHaveURL(/games\/sliding-puzzle$/);
 });
+
+test('2048 marks the merge destination and Sokoban detects a trapped box after a swipe', async ({ page }) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0.1;
+  });
+  await page.goto('/games/2048');
+  await page.locator('.game-2048').getByRole('button', { name: '←', exact: true }).click();
+  await expect(page.locator('.tile.merged')).toHaveText('4');
+  await page.goto('/games/sokoban');
+  const game = page.locator('.sokoban'),
+    board = game.locator('.board');
+  await expect(board).toBeVisible();
+  await board.evaluate((node) => {
+    for (const [type, y] of [
+      ['touchstart', 100],
+      ['touchend', 20],
+    ] as const) {
+      const event = new Event(type, { bubbles: true });
+      Object.defineProperty(event, type === 'touchstart' ? 'touches' : 'changedTouches', {
+        value: [{ clientX: 50, clientY: y }],
+      });
+      node.dispatchEvent(event);
+    }
+  });
+  await expect(game.locator('.stats strong').first()).toHaveText('1');
+  await page.keyboard.press('ArrowLeft');
+  await expect(game.getByText(/밀 수 있는 방향/)).toContainText('↑');
+  for (const key of ['Up', 'Up', 'Right', 'Up', 'Left', 'Left']) await page.keyboard.press('Arrow' + key);
+  await expect(game.getByText('상자가 모서리에 갇혔습니다.')).toBeVisible();
+});
