@@ -1,3 +1,4 @@
+import { rememberGame } from './composables/recentGames';
 import { watch } from 'vue';
 import { createRouter, createWebHistory } from 'vue-router';
 import { games } from './games/registry';
@@ -40,7 +41,11 @@ function updateDocumentMetadata(route: typeof router.currentRoute.value) {
   document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', description);
 }
 
-router.afterEach(updateDocumentMetadata);
+router.afterEach((to, from, failure) => {
+  if (failure) return;
+  updateDocumentMetadata(to);
+  if (to.path !== from.path && games.some(game => game.slug === to.name)) rememberGame(String(to.name));
+});
 watch(locale, () => updateDocumentMetadata(router.currentRoute.value));
 
 export default router;
