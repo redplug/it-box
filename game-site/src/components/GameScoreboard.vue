@@ -21,6 +21,39 @@ const result = computed(() => roundResult.value?.game === props.game ? roundResu
 const scoreLabel = (score: number) => `${score.toLocaleString(locale.value)} ${copy.value[rule.value.unit]}`;
 const dateLabel = (date: string) => new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(date));
 
+const search = ref('');
+const withComments = ref(false);
+const clipboardStatus = ref<'copied' | 'copyError'>();
+const visibleScores = computed(() => scores.value.map((entry, index) => ({ entry, rank: index + 1 }))
+  .filter(({ entry }) => entry.name.toLocaleLowerCase(locale.value).includes(search.value.trim().toLocaleLowerCase(locale.value))
+    && (!withComments.value || Boolean(entry.comment))));
+
+function exportBoard() {
+  const rows = [
+    ['rank', 'player', 'score', 'unit', 'recorded_at', 'comment'],
+    ...visibleScores.value.map(({ rank, entry }) => [rank, entry.name, entry.score, rule.value.unit, entry.createdAt, entry.comment]),
+  ];
+  const csv = rows.map(row => row.map(value => {
+    const safe = String(value).replace(/^(?=\s*[=+@-])/, "'");
+    return '"' + safe.replace(/"/g, '""') + '"';
+  }).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = props.game + '-scores.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function copyScore(entry: ScoreEntry) {
+  try {
+    await navigator.clipboard.writeText([entry.name, scoreLabel(entry.score), dateLabel(entry.createdAt), entry.comment].filter(Boolean).join(' · '));
+    clipboardStatus.value = 'copied';
+  } catch {
+    clipboardStatus.value = 'copyError';
+  }
+}
+
 async function refresh() {
   const version = ++requestVersion;
   loading.value = true;
@@ -93,17 +126,26 @@ async function save() {
     <h2 id="scoreboard-title">{{ copy.leaderboard }}</h2>
     <p>{{ rule.lower ? copy.lower : copy.higher }}</p>
     <p v-if="game === 'prism-freight'">{{ copy.prism }}</p>
+    <div class="score-actions">
+      <label>{{ copy.searchPlayer }} <input v-model="search" type="search"></label>
+      <label><input v-model="withComments" type="checkbox"> {{ copy.withComments }}</label>
+      <button type="button" :disabled="loading" @click="refresh">{{ copy.refresh }}</button>
+      <button type="button" :disabled="!visibleScores.length || loading || loadFailed" @click="exportBoard">{{ copy.download }}</button>
+    </div>
+    <p v-if="clipboardStatus" role="status">{{ copy[clipboardStatus] }}</p>
     <p v-if="loading" role="status">{{ copy.loading }}</p>
     <div v-else-if="loadFailed">
       <p role="status">{{ copy.failed }}</p>
       <button type="button" @click="refresh">{{ copy.retry }}</button>
     </div>
     <p v-else-if="!scores.length">{{ copy.empty }}</p>
+    <p v-else-if="!visibleScores.length">{{ copy.noMatches }}</p>
     <ol v-else>
-      <li v-for="entry in scores" :key="entry.id">
+      <li v-for="{ entry, rank } in visibleScores" :key="entry.id" :value="rank">
         <div class="score-entry">
           <strong><bdi>{{ entry.name }}</bdi></strong>
           <b>{{ scoreLabel(entry.score) }}</b>
+          <button type="button" @click="copyScore(entry)">{{ copy.copyEntry }}</button>
           <time :datetime="entry.createdAt">{{ dateLabel(entry.createdAt) }}</time>
           <p v-if="entry.comment" dir="auto">{{ entry.comment }}</p>
         </div>

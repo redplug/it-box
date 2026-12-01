@@ -10,6 +10,7 @@ interface Attempt {
   balls: number
 }
 
+const notes = ref('');
 const { locale } = useGameLocale();
 const secret = ref(generateSecretNumber());
 const guess = ref('');
@@ -58,6 +59,7 @@ function submitGuess() {
 }
 
 function startNewGame() {
+  notes.value = '';
   secret.value = generateSecretNumber();
   guess.value = '';
   attempts.value = [];
@@ -98,6 +100,7 @@ function startNewGame() {
       <div v-for="attempt in attempts" :key="`${attempt.guess}-${attempts.length}`" class="history-row"><strong>{{ attempt.guess }}</strong><span>{{ attempt.strikes }}</span><span>{{ attempt.balls }}</span></div>
     </div>
 
+    <label>{{ ({ko:"후보 메모",en:"Candidate notes",ja:"候補メモ",zh:"候选笔记"})[locale] }} <input v-model="notes" maxlength="160"></label>
     <button class="restart" type="button" @click="startNewGame">{{ copy.newGame }}</button>
   </section>
 </template>

@@ -1,4 +1,9 @@
 export const scoreRules = Object.freeze({
+  'lights-out': { unit: 'moves', lower: true, min: 1 },
+  'sliding-puzzle': { unit: 'moves', lower: true, min: 1 },
+  'maze-escape': { unit: 'moves', lower: true, min: 1 },
+  'sequence-memory': { unit: 'points', min: 0 },
+  'code-breaker': { unit: 'attempts', lower: true, min: 1, max: 10 },
   'orbit-runner': { unit: 'meters', min: 72 },
   'prism-freight': { unit: 'moves', lower: true, min: 30 },
   'number-guessing': { unit: 'attempts', lower: true, min: 1, max: 10 },

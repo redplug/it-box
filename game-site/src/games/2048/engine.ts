@@ -11,6 +11,7 @@ export interface GameState {
 
 export interface MoveResult {
   state: GameState
+  merged?: number[]
   changed: boolean
 }
 
@@ -38,13 +39,15 @@ function addRandomTile(board: Board, random: Random): Board {
   return board;
 }
 
-function mergeLine(line: number[]): { line: number[], score: number } {
+function mergeLine(line: number[]): { line: number[], score: number, positions: number[] } {
   const values = line.filter(Boolean);
   const merged: number[] = [];
+  const positions: number[] = [];
   let score = 0;
   for (let index = 0; index < values.length; index += 1) {
     if (values[index] === values[index + 1]) {
       const value = values[index] * 2;
+      positions.push(merged.length);
       merged.push(value);
       score += value;
       index += 1;
@@ -53,7 +56,7 @@ function mergeLine(line: number[]): { line: number[], score: number } {
     }
   }
   while (merged.length < SIZE) merged.push(0);
-  return { line: merged, score };
+  return { line: merged, score, positions };
 }
 
 function getLine(board: Board, direction: Direction, index: number): number[] {
@@ -102,10 +105,15 @@ export function move(state: GameState, direction: Direction, random: Random = Ma
   }
 
   const board = cloneBoard(state.board);
+  const merged: number[] = [];
   let scoreGain = 0;
   for (let index = 0; index < SIZE; index += 1) {
     const result = mergeLine(getLine(board, direction, index));
     setLine(board, direction, index, result.line);
+    for (const position of result.positions) {
+      const offset = direction === 'right' || direction === 'down' ? SIZE - 1 - position : position;
+      merged.push(direction === 'left' || direction === 'right' ? index * SIZE + offset : offset * SIZE + index);
+    }
     scoreGain += result.score;
   }
   if (sameBoard(board, state.board)) return { state, changed: false };
@@ -119,7 +127,7 @@ export function move(state: GameState, direction: Direction, random: Random = Ma
     status: won ? 'won' : canMove(board) ? 'playing' : 'game-over',
     canContinue: state.canContinue,
   };
-  return { state: nextState, changed: true };
+  return { state: nextState, changed: true, merged };
 }
 
 export function continueGame(state: GameState): GameState {

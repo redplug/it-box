@@ -9,6 +9,12 @@ export interface GameDefinition {
 }
 
 export const games: GameDefinition[] = [
+  { slug: 'lights-out', title: '불 끄기', description: '칸을 눌러 자신과 상하좌우의 불을 바꾸고 모두 끄세요.', component: () => import('./arcade/GridPuzzles.vue') },
+  { slug: 'sliding-puzzle', title: '슬라이딩 퍼즐', description: '빈칸 옆 타일을 눌러 1부터 8까지 정렬하세요.', component: () => import('./arcade/GridPuzzles.vue') },
+  { slug: 'maze-escape', title: '미로 탈출', description: '인접한 길을 눌러 깃발까지 이동하세요.', component: () => import('./arcade/GridPuzzles.vue') },
+  { slug: 'sequence-memory', title: '순서 기억', description: '반짝이는 숫자를 기억하고 같은 순서로 누르세요.', component: () => import('./arcade/SequenceMemory.vue') },
+  { slug: 'code-breaker', title: '색상 암호', description: '세 색을 눌러 암호를 맞히세요. ◎는 위치까지 일치, ◇는 색만 일치합니다.', component: () => import('./arcade/CodeBreaker.vue') },
+
   {
     slug: 'orbit-runner',
     title: '오비트 러너',
