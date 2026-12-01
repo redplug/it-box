@@ -3,6 +3,7 @@ import { locale } from './useGameLocale';
 
 const text = {
   ko: {
+    searchPlayer: '이름 검색', withComments: '코멘트 있는 기록', refresh: '새로고침', download: 'CSV 다운로드', copyEntry: '기록 복사', copied: '복사됨', copyError: '복사 실패', noMatches: '검색 결과가 없습니다.',
     player: '플레이어 이름', edit: '이름 수정', save: '저장', cancel: '취소', guest: '게스트',
     leaderboard: '상위 10개 기록', result: '최종 기록', prompt: '이 기록을 공개 점수판에 남길까요?',
     comment: '한 줄 코멘트 (선택, 최대 60자)', skip: '건너뛰기', loading: '기록 불러오는 중',
@@ -13,6 +14,7 @@ const text = {
     points: '점', moves: '회 이동', attempts: '회 시도', seconds: '초', ms: 'ms', meters: 'm', errors: '회 오답',
   },
   en: {
+    searchPlayer: 'Search player', withComments: 'With comments', refresh: 'Refresh', download: 'Download CSV', copyEntry: 'Copy result', copied: 'Copied', copyError: 'Copy failed', noMatches: 'No matching scores.',
     player: 'Player name', edit: 'Edit name', save: 'Save', cancel: 'Cancel', guest: 'Guest',
     leaderboard: 'Top 10 scores', result: 'Final score', prompt: 'Save this result to the public leaderboard?',
     comment: 'One-line comment (optional, up to 60 characters)', skip: 'Skip', loading: 'Loading scores',
@@ -23,6 +25,7 @@ const text = {
     points: 'points', moves: 'moves', attempts: 'attempts', seconds: 'seconds', ms: 'ms', meters: 'm', errors: 'wrong guesses',
   },
   ja: {
+    searchPlayer: '名前で検索', withComments: 'コメント付き', refresh: '更新', download: 'CSVを保存', copyEntry: '記録をコピー', copied: 'コピーしました', copyError: 'コピーできません', noMatches: '一致する記録はありません。',
     player: 'プレイヤー名', edit: '名前を編集', save: '保存', cancel: 'キャンセル', guest: 'ゲスト',
     leaderboard: 'ランキング上位10件', result: '最終記録', prompt: 'この記録を公開ランキングに登録しますか？',
     comment: 'コメント（任意・1行・60文字まで）', skip: 'スキップ', loading: '記録を読み込み中',
@@ -33,6 +36,7 @@ const text = {
     points: '点', moves: '手', attempts: '回', seconds: '秒', ms: 'ms', meters: 'm', errors: '回間違い',
   },
   zh: {
+    searchPlayer: '搜索昵称', withComments: '仅看有留言的记录', refresh: '刷新', download: '下载 CSV', copyEntry: '复制成绩', copied: '已复制', copyError: '复制失败', noMatches: '没有匹配的成绩。',
     player: '玩家昵称', edit: '修改昵称', save: '保存', cancel: '取消', guest: '访客',
     leaderboard: '排行榜前十名', result: '最终成绩', prompt: '要将此成绩提交到公开排行榜吗？',
     comment: '单行留言（选填，最多60字）', skip: '跳过', loading: '正在加载成绩',
