@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GameActions from './GameActions.vue';
 import GamePlayer from './GamePlayer.vue';
 import GameScoreboard from './GameScoreboard.vue';
 import { getScoreRule } from '../games/score-rules.mjs';
@@ -151,6 +152,7 @@ function toggleTheme() {
         </div>
         </div>
       <GamePlayer />
+      <GameActions v-if="currentGame" :key="currentGame.slug" :game="currentGame" />
       <div class="page-content">
         <RouterView />
         <GameScoreboard v-if="scoreGame" :key="scoreGame" :game="scoreGame" />
