@@ -5,8 +5,8 @@ import GameScoreboard from './GameScoreboard.vue';
 import { getScoreRule } from '../games/score-rules.mjs';
 import { roundResult } from '../composables/useGameRecords';
 import { readStored, writeStored } from '../composables/storage';
-import { computed, ref, watch } from 'vue';
-import { RouterLink, RouterView, useRoute } from 'vue-router';
+import { computed, nextTick, ref, watch } from 'vue';
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router';
 import { gameGroups, games } from '../games/registry';
 import AdSlot from './AdSlot.vue';
 import GameIcon from './GameIcon.vue';
@@ -21,6 +21,13 @@ const menuCollapsed = ref(false);
 const isDarkTheme = ref(typeof window === 'undefined' ? true : getIsDarkTheme(readStored('theme')));
 const favorites = useGameFavorites();
 const route = useRoute();
+const router = useRouter();
+async function openSearch() {
+  menuOpen.value = false;
+  if (route.name !== 'home') await router.push({ name: 'home' });
+  await nextTick();
+  document.getElementById('game-title-search')?.focus();
+}
 const currentGame = computed(() => games.find(game => `/games/${game.slug}` === route.path));
 const scoreGame = computed(() => {
   const slug = currentGame.value?.slug;
@@ -104,7 +111,7 @@ function toggleTheme() {
     <button v-if="menuOpen" class="menu-backdrop" type="button" :aria-label="copy.menu" @click="menuOpen = false" />
 
     <main :class="{ 'sidebar-collapsed': sidebarCollapsed }">
-      <ItBoxToolbar :menu-label="copy.menu" :home-label="copy.home" :search-label="copy.search" :language-label="copy.languageLabel" :locale="locale" @toggle-menu="toggleSidebar" @update-locale="setLocale">
+      <ItBoxToolbar :menu-label="copy.menu" :home-label="copy.home" :search-label="copy.search" :language-label="copy.languageLabel" :locale="locale" @toggle-menu="toggleSidebar" @update-locale="setLocale" @search="openSearch">
         <template #utilities>
           <div>
             <div class="navbar-buttons">
@@ -130,7 +137,7 @@ function toggleTheme() {
         <RouterLink class="icon-button" to="/" :aria-label="copy.home">
           <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H3l9-9l9 9h-2" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /><path d="M10 12h4v4h-4z" /></g></svg>
         </RouterLink>
-        <button class="search-button" type="button" :aria-label="copy.search">
+        <button class="search-button" type="button" :aria-label="copy.search" @click="openSearch">
           <span class="search-content">
             <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5l-1.5 1.5l-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16A6.5 6.5 0 0 1 3 9.5A6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14S14 12 14 9.5S12 5 9.5 5Z" /></svg>
             <span>{{ copy.search }}</span>

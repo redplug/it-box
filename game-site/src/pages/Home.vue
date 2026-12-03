@@ -55,7 +55,7 @@ function randomGame() {
     <div class="grid-wrapper">
       <div class="grid game-grid-placeholder" aria-hidden="true" />
       <div class="catalog-controls">
-        <label>{{ labels[0] }} <input v-model="title" type="search"></label>
+        <label>{{ labels[0] }} <input id="game-title-search" v-model="title" type="search"></label>
         <label>{{ labels[1] }} <input v-model="description" type="search"></label>
         <label>{{ labels[2] }} <select v-model="genreFilter"><option value="">{{ labels[3] }}</option><option v-for="(item,index) in genres" :key="item" :value="item">{{ labels[index+4] }}</option></select></label>
         <label>{{ labels[8] }} <select v-model="dimension"><option value="">{{ labels[3] }}</option><option value="2d">2D</option><option value="3d">3D</option></select></label>
