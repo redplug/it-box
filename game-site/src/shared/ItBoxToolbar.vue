@@ -2,7 +2,7 @@
 import { gameLocales, isGameLocale, type GameLocale } from '../composables/useGameLocale';
 
 defineProps<{ menuLabel: string; homeLabel: string; searchLabel: string; languageLabel: string; locale: GameLocale }>();
-const emit = defineEmits<{ toggleMenu: []; updateLocale: [value: GameLocale] }>();
+const emit = defineEmits<{ toggleMenu: []; search: []; updateLocale: [value: GameLocale] }>();
 
 function chooseLocale(event: Event) {
   const value = (event.target as HTMLSelectElement).value;
@@ -26,7 +26,7 @@ function chooseLocale(event: Event) {
     </div>
 
     <div class="itbox-search-wrap">
-      <button class="c-button search-button" type="button" :aria-label="searchLabel">
+      <button class="c-button search-button" type="button" :aria-label="searchLabel" @click="emit('search')">
         <span class="search-content">
           <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5l-1.5 1.5l-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16A6.5 6.5 0 0 1 3 9.5A6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14S14 12 14 9.5S12 5 9.5 5Z" /></svg>
           <span class="toolbar-search-label">{{ searchLabel }}</span>
