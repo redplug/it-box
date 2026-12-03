@@ -19,6 +19,16 @@ defineProps<{ slug: string }>();
     <path v-else-if="slug === 'typing'" d="M4 6h16v12H4zM7 10h.01m3 0h.01m3 0h.01m3 0h.01M7 14h10" />
     <path v-else-if="slug === 'prism-freight'" d="m4 12 4-4 4 4-4 4zm8 0h6m-3-3 3 3-3 3" />
     <path v-else-if="slug === 'orbit-runner'" d="M12 3 4 18l8-3 8 3L12 3Zm0 12v6" />
+    <path v-else-if="slug === 'tower-transfer'" d="M3 20h18M6 20V8m6 12V5m6 15V8M3 17h6m-5-3h4" />
+    <path v-else-if="slug === 'lunar-descent'" d="m8 13 2-7h4l2 7zm1 0-4 6m10-6 4 6M3 20h4m10 0h4" />
+    <path v-else-if="slug === 'glacier-slide'" d="m3 16 5-9 4 7 3-5 6 8M4 20h15" />
+    <path v-else-if="slug === 'die-stamps'" d="m3 8 9-5 9 5v9l-9 5-9-5zm0 0 9 5 9-5m-9 5v9m-4-9h.1m8 2h.1" />
+    <path v-else-if="slug === 'fossil-strata'" d="m3 10 9-5 9 5-9 5zm0 4 9 5 9-5m-18 4 9 5 9-5" />
+    <path v-else-if="slug === 'gear-cascade'" d="M5 9v6m-3-3h6m5-7v8m-4-4h8m2 3v7m-4-4h8" />
+    <path v-else-if="slug === 'skyline-carver'" d="M3 20h18M5 20V9h4v11m1 0V4h4v16m1 0V12h4v8" />
+    <path v-else-if="slug === 'torque-lab'" d="m3 8 18 2M12 9l-4 10h8zM5 8v5m14-3v5" />
+    <path v-else-if="slug === 'knight-islands'" d="m5 20 2-5 6-4-5 1-2-2 5-7 4 2 3 9-1 6z" />
+    <path v-else-if="slug === 'stack-dock'" d="m3 16 8-4 10 4-9 5zm1-5 7-4 9 4-8 4zm4-6 5-3 7 3-6 3z" />
     <path v-else d="M5 5h14v14H5zM5 12h14M12 5v14" />
   </svg>
 </template>

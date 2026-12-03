@@ -119,6 +119,16 @@ export const games: GameDefinition[] = [
     component: () => import('./typing/Typing.vue'),
   },
   { slug: 'math-challenge', title: '수학 챌린지', description: '30가지 유형의 수학 문제에 도전하세요.', component: () => import('./math-challenge/MathChallenge.vue') },
+  { slug: 'tower-transfer', dimension: '3d', title: '하노이 부두', description: '기둥 두 개를 차례로 눌러 원반을 C로 옮기세요. 큰 원반은 작은 원반 위에 놓을 수 없습니다.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'lunar-descent', dimension: '3d', title: '달 착륙선', description: '↓로 자유 낙하하거나 ▲로 연료를 써서 감속하세요. 착지 속도는 초속 2m 이하여야 합니다.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'glacier-slide', dimension: '3d', title: '빙하 활주', description: '빙판에서 한 번 밀면 바위나 가장자리까지 미끄러집니다. 깃발에서 멈추세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'die-stamps', dimension: '3d', title: '주사위 인장', description: '주사위를 굴려 금색 칸에 지정된 숫자가 윗면에 오도록 세 번 도장을 찍으세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'fossil-strata', dimension: '3d', title: '화석 발굴지', description: '번호를 눌러 한 층씩 탐사하세요. 센서 ⌖는 화석까지의 가로·세로·깊이 거리의 합입니다. 12번 안에 거리를 0으로 만드세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'gear-cascade', dimension: '3d', title: '연동 기어', description: '기어를 돌리면 바로 오른쪽 기어도 함께 90도 돌아갑니다. 화살표 셋을 ↑로 맞추세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'skyline-carver', dimension: '3d', title: '스카이라인 조각', description: '번호를 눌러 건물을 한 층씩 깎으세요. 목표 높이를 넘겨 깎으면 조각이 깨집니다.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'torque-lab', dimension: '3d', title: '균형 실험실', description: '↔로 받침점과의 거리, ＋로 추의 무게를 바꾸세요. 세 번 균형을 맞추고 ⚖로 확인하세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'knight-islands', dimension: '3d', title: '기사의 군도', description: '체스 나이트처럼 L자로 뛰어 금색 섬 네 곳을 순서대로 방문하세요. 지나온 섬은 다시 밟을 수 없습니다.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'stack-dock', dimension: '3d', title: '공중 적재장', description: '움직이는 화물이 겹칠 때 ▼를 누르세요. 튀어나온 부분은 떨어집니다. 여섯 층을 쌓으세요.', component: () => import('./spatial/SpatialGame.vue') },
 ];
 
 export const gameGroups = (['3d', '2d'] as const).map(dimension => ({
