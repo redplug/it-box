@@ -1,4 +1,5 @@
 export const scoreRules = Object.freeze({
+  'math-challenge': { unit: 'points', min: 0, max: 10 },
   'lights-out': { unit: 'moves', lower: true, min: 1 },
   'sliding-puzzle': { unit: 'moves', lower: true, min: 1 },
   'maze-escape': { unit: 'moves', lower: true, min: 1 },

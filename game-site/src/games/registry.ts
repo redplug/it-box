@@ -118,6 +118,7 @@ export const games: GameDefinition[] = [
     description: '문장을 빠르고 정확하게 입력해 기록을 세우세요.',
     component: () => import('./typing/Typing.vue'),
   },
+  { slug: 'math-challenge', title: '수학 챌린지', description: '30가지 유형의 수학 문제에 도전하세요.', component: () => import('./math-challenge/MathChallenge.vue') },
 ];
 
 export const gameGroups = (['3d', '2d'] as const).map(dimension => ({
