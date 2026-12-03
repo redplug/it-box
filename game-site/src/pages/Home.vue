@@ -2,7 +2,7 @@
 import { recentGames } from '../composables/recentGames';
 import { getScoreRule } from '../games/score-rules.mjs';
 import { useRoute, useRouter } from 'vue-router';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { gameGroups, games } from '../games/registry';
 import GameIcon from '../components/GameIcon.vue';
 import { useGameFavorites } from '../composables/useGameFavorites';
@@ -19,6 +19,13 @@ const labels = computed(() => ({
   ja: ['タイトル検索','説明検索','ジャンル','すべて','アーケード','パズル','対戦','スキル','次元','ランキング対応','名前順','ランダムゲーム','最近のゲーム','前回のゲームを開く','該当なし'],
   zh: ['搜索标题','搜索说明','类型','全部','街机','益智','对战','技巧','维度','支持排行榜','按名称排序','随机游戏','最近玩过','打开上次游戏','没有匹配结果'],
 })[locale.value]);
+const extra = computed(() => ({
+  ko: ['즐겨찾기만','최근 게임 숨기기','검색 조건 초기화','검색 결과','간단히 보기'],
+  en: ['Favorites only','Hide recently played','Reset filters','Matching games','Compact view'],
+  ja: ['お気に入りのみ','最近遊んだゲームを除く','条件をリセット','検索結果','コンパクト表示'],
+  zh: ['仅看收藏','隐藏最近玩过的游戏','重置筛选','匹配游戏','紧凑视图'],
+})[locale.value]);
+const compact = ref(false);
 const genres = ['arcade', 'puzzle', 'versus', 'skill'];
 function genre(slug: string) {
   if (['orbit-runner','snake','breakout','flappy'].includes(slug)) return 'arcade';
@@ -34,15 +41,25 @@ function option(key: string) {
 }
 const title = option('title'), description = option('description'), dimension = option('dimension');
 const genreFilter = option('genre'), ranked = option('ranked'), sort = option('sort');
+const starred = option('starred'), fresh = option('fresh');
+const filterKeys = ['title','description','dimension','genre','ranked','sort','starred','fresh'];
+function resetFilters() {
+  const query = { ...route.query };
+  for (const key of filterKeys) delete query[key];
+  void router.replace({ query });
+}
 const groups = computed(() => gameGroups.filter(group => !dimension.value || dimension.value === group.dimension).map(group => {
   const matches = group.games.filter(game =>
     gameTitle(game.slug).toLocaleLowerCase(locale.value).includes(title.value.trim().toLocaleLowerCase(locale.value)) &&
     gameDescription(game.slug).toLocaleLowerCase(locale.value).includes(description.value.trim().toLocaleLowerCase(locale.value)) &&
+    (starred.value !== '1' || favorites.isFavorite(game.slug)) &&
+    (fresh.value !== '1' || !recentGames.value.includes(game.slug)) &&
     (!genreFilter.value || genreFilter.value === genre(game.slug)) &&
     (ranked.value !== '1' || getScoreRule(game.slug)));
   if (sort.value === '1') matches.sort((a,b) => gameTitle(a.slug).localeCompare(gameTitle(b.slug), locale.value));
   return { dimension: group.dimension, games: matches };
 }).filter(group => group.games.length));
+const count = computed(() => groups.value.reduce((total, group) => total + group.games.length, 0));
 const recent = computed(() => recentGames.value.filter(slug => games.some(game => game.slug === slug)));
 function randomGame() {
   const matches = groups.value.flatMap(group => group.games);
@@ -51,7 +68,7 @@ function randomGame() {
 </script>
 
 <template>
-  <div class="home-page pt-50px">
+  <div class="home-page pt-50px" :class="{ compact }">
     <div class="grid-wrapper">
       <div class="grid game-grid-placeholder" aria-hidden="true" />
       <div class="catalog-controls">
@@ -61,14 +78,19 @@ function randomGame() {
         <label>{{ labels[8] }} <select v-model="dimension"><option value="">{{ labels[3] }}</option><option value="2d">2D</option><option value="3d">3D</option></select></label>
         <label><input v-model="ranked" type="checkbox" true-value="1" false-value=""> {{ labels[9] }}</label>
         <label><input v-model="sort" type="checkbox" true-value="1" false-value=""> {{ labels[10] }}</label>
+        <label><input v-model="starred" type="checkbox" true-value="1" false-value=""> {{ extra[0] }}</label>
+        <label><input v-model="fresh" type="checkbox" true-value="1" false-value=""> {{ extra[1] }}</label>
+        <label><input v-model="compact" type="checkbox"> {{ extra[4] }}</label>
+        <button type="button" :disabled="!filterKeys.some(key => route.query[key])" @click="resetFilters">{{ extra[2] }}</button>
         <button type="button" :disabled="!groups.length" @click="randomGame">{{ labels[11] }}</button>
       </div>
+      <output>{{ extra[3] }} · {{ count }}</output>
       <p v-if="!groups.length" role="status">{{ labels[14] }}</p>
-      <section v-if="recent.length"><h3>{{ labels[12] }}</h3><div class="catalog-controls">
+      <section v-if="recent.length && fresh !== '1'"><h3>{{ labels[12] }}</h3><div class="catalog-controls">
         <RouterLink :to="'/games/'+recent[0]">{{ labels[13] }}</RouterLink>
         <RouterLink v-for="slug in recent" :key="slug" :to="'/games/'+slug">{{ gameTitle(slug) }}</RouterLink>
       </div></section>
-      <section v-if="favoriteGames.length">
+      <section v-if="favoriteGames.length && !filterKeys.some(key => route.query[key])">
         <h3>{{ copy.favorites }}</h3>
         <div class="game-grid">
         <RouterLink v-for="game in favoriteGames" :key="game.slug" class="game-card" :to="`/games/${game.slug}`">
@@ -90,6 +112,9 @@ function randomGame() {
 </template>
 
 <style scoped>
+.compact .game-grid { display:flex; flex-direction:column; gap:.25rem; }
+.compact .card-description,.compact .card-top { display:none; }
+.compact .c-card { min-height:0; padding:.55rem .8rem; }
 .catalog-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; }
 .catalog-controls input,.catalog-controls select,.catalog-controls button { max-width:100%; padding:.4rem; background:var(--surface-background); color:var(--text-color); border:1px solid var(--muted-color); border-radius:.35rem; }
 .catalog-controls a { color:var(--text-color); }
