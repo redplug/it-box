@@ -88,15 +88,21 @@ const faces = computed(() => {
       label: project(x, y, z + b.h),
     };
   }
-  return blocks.map(shape).sort((a, b) => a.depth - b.depth);
+  const items = blocks.map(shape).sort((a, b) => a.depth - b.depth);
+  const points = items.flatMap(face => [face.top, ...face.sides].flatMap(poly => poly.split(' ').map(point => point.split(',').map(Number) as [number, number])));
+  const xs = points.map(point => point[0]), ys = points.map(point => point[1]);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const pad = 16, width = maxX - minX, height = maxY - minY, scale = Math.max(1, 120 / width, 100 / height);
+  const viewWidth = width * scale + pad * 2, viewHeight = height * scale + pad * 2;
+  return { items, viewBox: `${(minX + maxX - viewWidth) / 2} ${(minY + maxY - viewHeight) / 2} ${viewWidth} ${viewHeight}` };
 });
 </script>
 <template>
   <section class="spatial">
     <h1>{{ gameTitle(slug) }}</h1>
     <p>{{ gameDescription(slug) }}</p>
-    <svg viewBox="0 0 400 290" role="img" :aria-label="gameTitle(slug)">
-      <g v-for="(face, i) in faces" :key="i" :fill="face.color" stroke="#15283c" stroke-width=".8">
+    <svg :viewBox="faces.viewBox" role="img" :aria-label="gameTitle(slug)">
+      <g v-for="(face, i) in faces.items" :key="i" :fill="face.color" stroke="#15283c" stroke-width=".8">
         <polygon
           v-for="(side, j) in face.sides"
           :key="j"
@@ -123,7 +129,7 @@ const faces = computed(() => {
       {{ copy[3] }} · {{ turns }} <strong v-if="finished">{{ game.won() ? copy[1] : copy[2] }}</strong>
     </p>
     <div v-if="started && !finished" class="moves">
-      <button v-for="key in game.actions()" :key="key" @click="play(key)">{{ key }}</button>
+      <button v-for="key in game.actions()" :key="key" :style="game.actionColor?.(key) ? { backgroundColor: game.actionColor(key) } : undefined" @click="play(key)">{{ key }}</button>
     </div>
     <button
       v-if="!started"
@@ -172,4 +178,5 @@ const faces = computed(() => {
   background: var(--control-background);
   border: 1px solid var(--border-color);
 }
+.moves button[style] { color: #122137; border-color: #122137; }
 </style>
