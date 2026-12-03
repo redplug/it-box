@@ -128,6 +128,16 @@ export const games: GameDefinition[] = [
   { slug: 'skyline-carver', dimension: '3d', title: '스카이라인 조각', description: '번호를 눌러 건물을 한 층씩 깎으세요. 목표 높이를 넘겨 깎으면 조각이 깨집니다.', component: () => import('./spatial/SpatialGame.vue') },
   { slug: 'torque-lab', dimension: '3d', title: '균형 실험실', description: '↔로 받침점과의 거리, ＋로 추의 무게를 바꾸세요. 세 번 균형을 맞추고 ⚖로 확인하세요.', component: () => import('./spatial/SpatialGame.vue') },
   { slug: 'knight-islands', dimension: '3d', title: '기사의 군도', description: '체스 나이트처럼 L자로 뛰어 금색 섬 네 곳을 순서대로 방문하세요. 지나온 섬은 다시 밟을 수 없습니다.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'laser-relay', dimension: '3d', title: '레이저 중계', description: 'A, B, C 거울을 돌려 빔을 수신기로 보내세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'peg-jump', dimension: '3d', title: '페그 점프', description: '말을 건너뛰어 마지막 페그 하나만 남기세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'pyramid-nim', dimension: '3d', title: '피라미드 님', description: '한 탑에서 블록을 1개 이상 가져가세요. 마지막 블록을 가져가는 사람이 이깁니다.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'river-ferry', dimension: '3d', title: '강 건너기', description: '늑대, 염소, 양배추를 농부와 함께 안전하게 강 건너편으로 옮기세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'flood-tiles', dimension: '3d', title: '색 번짐', description: '색을 골라 왼쪽 위 영역을 넓히고 10수 안에 보드를 채우세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'water-jugs', dimension: '3d', title: '물통 계량', description: '물통 사이에 물을 옮겨 정확히 4리터를 만드세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'ridge-climb', dimension: '3d', title: '고지대 등반', description: '높이 차이가 1 이하인 칸만 이동해 최고 봉우리에 오르세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'cannon-arc', dimension: '3d', title: '포탄 궤적', description: '각도와 출력을 조정해 표적에 포탄을 맞히세요. 발사 기회는 5회입니다.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'ball-sort', dimension: '3d', title: '색 공 정렬', description: '공을 옮겨 같은 색 공 세 개씩 튜브에 모으세요.', component: () => import('./spatial/SpatialGame.vue') },
+  { slug: 'pipe-link', dimension: '3d', title: '파이프 연결', description: '타일을 돌려 물길을 수원에서 배수구까지 연결하세요.', component: () => import('./spatial/SpatialGame.vue') },
   { slug: 'stack-dock', dimension: '3d', title: '공중 적재장', description: '움직이는 화물이 겹칠 때 ▼를 누르세요. 튀어나온 부분은 떨어집니다. 여섯 층을 쌓으세요.', component: () => import('./spatial/SpatialGame.vue') },
 ];
 

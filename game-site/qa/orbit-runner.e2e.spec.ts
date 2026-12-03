@@ -5,9 +5,9 @@ test('groups games, draws a changing scene, pauses, and reports distance', async
   await page.goto('/');
   const three = page.getByRole('region', { name: '3D 게임' });
   const two = page.getByRole('region', { name: '2D 게임' });
-  await expect(three.locator('.game-card')).toHaveCount(11);
+  await expect(three.locator('.game-card')).toHaveCount(21);
   await expect(two.locator('.game-card')).toHaveCount(22);
-  await expect(page.locator('.game-menu-group').filter({ hasText: '3D 게임' }).getByRole('link')).toHaveCount(11);
+  await expect(page.locator('.game-menu-group').filter({ hasText: '3D 게임' }).getByRole('link')).toHaveCount(21);
   await three.getByRole('link', { name: /오비트 러너/ }).click();
   await expect(page).toHaveTitle(/오비트 러너/);
   const canvas = page.locator('canvas');

@@ -1,34 +1,11 @@
-export interface Block {
-  x: number;
-  y: number;
-  z: number;
-  w: number;
-  d: number;
-  h: number;
-  color: string;
-  mark: string;
-  round?: boolean;
-}
-function box(x: number, y: number, z: number, color: string, mark = '', w = 0.86, d = 0.86, h = 0.34): Block {
-  return { x, y, z, color, mark, w, d, h };
-}
+import { box, tiles, type Block, type SpatialGame } from './engine-shared';
+export { box, tiles } from './engine-shared';
+export type { Block, SpatialGame } from './engine-shared';
 const sea = '#387d91',
   gold = '#f1bb61',
   pink = '#e47b85',
   mint = '#77cfa7',
   stone = '#6881a3';
-export interface SpatialGame {
-  blocks: () => Block[];
-  actions: () => string[];
-  play: (key: string) => void;
-  won: () => boolean;
-  lost?: () => boolean;
-  info: () => string;
-  animate?: boolean;
-}
-function tiles(n: number, draw: (i: number, x: number, y: number) => Block[]): Block[] {
-  return Array.from({ length: n * n }, (_, i) => draw(i, i % n, Math.floor(i / n))).flat();
-}
 const arrows = ['↑', '→', '↓', '←'];
 const dx = [0, 1, 0, -1],
   dy = [-1, 0, 1, 0];
@@ -329,7 +306,7 @@ function stack(): SpatialGame {
     lost: () => miss,
   };
 }
-export const creators = {
+const baseCreators = {
   'tower-transfer': hanoi,
   'lunar-descent': lander,
   'glacier-slide': glacier,
@@ -341,4 +318,6 @@ export const creators = {
   'knight-islands': knight,
   'stack-dock': stack,
 };
+import { creators2 } from './engine-2';
+export const creators = { ...baseCreators, ...creators2 };
 export type SpatialSlug = keyof typeof creators;
