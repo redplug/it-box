@@ -28,7 +28,7 @@ const extra = computed(() => ({
 const compact = ref(false);
 const genres = ['arcade', 'puzzle', 'versus', 'skill'];
 function genre(slug: string) {
-  if (['orbit-runner','snake','breakout','flappy'].includes(slug)) return 'arcade';
+  if (['orbit-runner','lunar-descent','stack-dock','snake','breakout','flappy'].includes(slug)) return 'arcade';
   if (['tic-tac-toe','connect-four'].includes(slug)) return 'versus';
   if (['reaction','typing'].includes(slug)) return 'skill';
   return 'puzzle';
