@@ -10,7 +10,7 @@ function replay(slug: keyof typeof spatialSolutions3, moves: string[]) {
 }
 
 describe('third spatial game batch', () => {
-  it('registers thirty-one 3D games', () => expect(games.filter((game) => game.dimension === '3d')).toHaveLength(31));
+  it('registers forty-one 3D games', () => expect(games.filter((game) => game.dimension === '3d')).toHaveLength(41));
 
   it('spatial3-solutions-win', () => {
     for (const [slug, moves] of Object.entries(spatialSolutions3)) {

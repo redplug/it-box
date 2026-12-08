@@ -320,5 +320,6 @@ const baseCreators = {
 };
 import { creators2 } from './engine-2';
 import { creators3 } from './engine-3';
-export const creators = { ...baseCreators, ...creators2, ...creators3 };
+import { creators4 } from './engine-4';
+export const creators = { ...baseCreators, ...creators2, ...creators3, ...creators4 };
 export type SpatialSlug = keyof typeof creators;
