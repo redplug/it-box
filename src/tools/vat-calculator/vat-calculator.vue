@@ -48,6 +48,7 @@ const { t } = useI18n();
       </thead>
       <tbody>
         <tr v-for="(x, i) in result.rows" :key="i">
+          <th scope="row">{{ i + 1 }}</th>
           <td>{{ x.supply }}</td>
           <td>{{ x.vat }}</td>
           <td>{{ x.total }}</td>
