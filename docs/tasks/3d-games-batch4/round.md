@@ -1,3 +1,8 @@
-# 회차 D 꼭 고칠 문제
-- vitest: `fail spatial4-solutions-win piece-pack` (정답 수순이 승리하지 않음). batch4/piece-pack.ts 규칙대로 실제 20칸을 덮는 수순으로 spatialSolutions4['piece-pack'] 수정(필요하면 게임 코드의 놓기 좌표 버그 수정). 나머지 130개 테스트는 통과 상태.
-- 이후 e2e 5개 파일 전체 통과 확인.
+# 회차 E 꼭 고칠 문제 (독립 리뷰 결과, docs/tasks/3d-games-batch4/verify-review.md 참고)
+1. piece-pack.ts:21 `tiles(4, ...)`는 4×4만 렌더 → 4×5 판 전체(20칸)와 놓인 조각을 렌더.
+2. piece-pack 조각 5개가 모두 I자 → spec 8번대로 서로 다른 테트로미노 조합(I·O·T·L·S 등, 해 존재). 회전 반영. 테스트: 백트래킹으로 해 존재 + 정답 수순 승리.
+3. cube-net.ts nets[3]은 유효한 정육면체 전개도가 아님(접으면 두 칸이 한 면에 겹침). 유효한 전개도로 교체.
+4. cube-net 테스트 강화: 모든 nets에 대해 접기 결과 6개 칸이 서로 다른 6면에 대응하는지(유효성) 검사하고, oppositeIndex 결과를 독립 계산(예: 주사위 굴리기 시뮬레이션)과 비교.
+5. key-doors: spec 10번 테스트 추가 — BFS 최소 이동 ≥12, 파랑 문 먼저 가는 직선 경로로는 출구 도달 불가. 이동 한도를 하드코딩 대신 BFS 최소 + 2로 계산.
+6. key-doors: 빨강·파랑 문과 열쇠를 색과 마크로 구분(예: 빨강 문 '▣R' 빨간색, 파랑 문 '▣B' 파란색).
+다른 게임 로직은 건드리지 않음.

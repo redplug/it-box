@@ -1,6 +1,6 @@
 import { box, type SpatialGame } from '../engine-shared';
 
-const nets = [
+export const cubeNetNets = [
   [
     [1, 0],
     [0, 1],
@@ -26,12 +26,12 @@ const nets = [
     [3, 2],
   ],
   [
-    [0, 0],
     [0, 1],
     [1, 1],
     [2, 1],
-    [2, 2],
-    [2, 3],
+    [3, 1],
+    [1, 0],
+    [1, 2],
   ],
   [
     [1, 0],
@@ -76,15 +76,15 @@ export function cubeNet(): SpatialGame {
     correct = 0,
     wrong = 0;
   const choices = () => {
-    const answer = faces[oppositeIndex(nets[round])];
+    const answer = faces[oppositeIndex(cubeNetNets[round])];
     return [answer, ...faces.filter((face) => face !== '★' && face !== answer).slice(round % 2, (round % 2) + 3)];
   };
   return {
-    blocks: () => nets[Math.min(round, 4)].map(([x, y], i) => box(x, y, 0, '#387d91', faces[i], 0.9, 0.9, 0.18)),
+    blocks: () => cubeNetNets[Math.min(round, 4)].map(([x, y], i) => box(x, y, 0, '#387d91', faces[i], 0.9, 0.9, 0.18)),
     actions: () => (round >= 5 || wrong >= 2 ? [] : choices().sort((a, b) => faces.indexOf(a) - faces.indexOf(b))),
     play: (key) => {
       if (!choices().includes(key) || round >= 5 || wrong >= 2) return;
-      if (key === faces[oppositeIndex(nets[round])]) correct++;
+      if (key === faces[oppositeIndex(cubeNetNets[round])]) correct++;
       else wrong++;
       round++;
     },
