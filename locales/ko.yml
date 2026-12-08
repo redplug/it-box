@@ -1005,7 +1005,7 @@ tools:
 
   loan-calculator:
     title: "대출 상환 계산기"
-    description: "Calculate loan repayments and schedules."
+    description: "원리금균등·원금균등·만기일시 방식별 월 납입액, 총이자, 회차별 상환표를 계산합니다."
     principal: "원금 (원)"
     rate: "연이율 (%)"
     months: "개월"
@@ -1026,7 +1026,7 @@ tools:
 
   savings-interest-calculator:
     title: "예금·적금 이자 계산기"
-    description: "Calculate savings interest and tax."
+    description: "예금·적금의 단리·월복리 이자와 이자소득세를 빼고 받는 금액을 계산합니다."
     type: "종류"
     deposit: "예금"
     installment: "적금"
@@ -1049,7 +1049,7 @@ tools:
 
   vat-calculator:
     title: "부가세 계산기"
-    description: "Calculate VAT for multiple amounts."
+    description: "공급가액과 부가세 포함 합계를 서로 바꿔 계산하고 여러 금액을 한 번에 처리합니다."
     mode: "계산 방향"
     modeLabel: "계산 방향"
     supplyToTotal: "공급가액 → 합계"
@@ -1070,7 +1070,7 @@ tools:
 
   area-pyeong-converter:
     title: "평·㎡ 변환기"
-    description: "Convert pyeong and square meters."
+    description: "평과 제곱미터(㎡)를 서로 바꾸고 59·84㎡ 같은 자주 쓰는 평형을 표로 보여 줍니다."
     sqm: "제곱미터 (㎡)"
     pyeong: "평"
     quick: "빠른 변환"
@@ -1079,7 +1079,7 @@ tools:
 
   hourly-wage-converter:
     title: "시급·월급 환산기"
-    description: "Convert hourly and monthly wages."
+    description: "주휴수당을 포함한 월 근로시간으로 시급을 월급·연봉으로, 월급을 시급으로 환산합니다."
     weeklyHours: "주 근로시간"
     fromHourly: "시급 → 월급·연봉"
     hourlyWage: "시급 (원)"
