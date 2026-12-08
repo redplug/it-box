@@ -4,8 +4,8 @@ import { spatialSolutions } from './engine-2';
 import { games } from '../registry';
 
 describe('second spatial game batch', () => {
-  it('registers thirty-one 3D games', () => {
-    expect(games.filter(game => game.dimension === '3d')).toHaveLength(31);
+  it('registers thirty-nine 3D games', () => {
+    expect(games.filter((game) => game.dimension === '3d')).toHaveLength(41);
   });
 
   for (const [slug, moves] of Object.entries(spatialSolutions)) {
@@ -25,7 +25,8 @@ describe('second spatial game batch', () => {
 
   it('rejects illegal peg and ridge moves and reports ferry loss', () => {
     const peg = creators['peg-jump']();
-    peg.play('1'); peg.play('2');
+    peg.play('1');
+    peg.play('2');
     expect(peg.won()).toBe(false);
     const ridge = creators['ridge-climb']();
     expect(ridge.actions()).not.toContain('↑');

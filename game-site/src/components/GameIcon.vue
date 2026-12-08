@@ -6,9 +6,15 @@ defineProps<{ slug: string }>();
   <svg class="game-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
     <path v-if="slug === 'number-guessing'" d="M4 5h16v14H4zM8 9h2m4 0h2M8 13h2m4 0h2M8 17h8" />
     <path v-else-if="slug === 'number-baseball'" d="M4 5h16v14H4zM8 9h2m4 0h2M8 13h2m4 0h2M8 17h8" />
-    <path v-else-if="slug === 'reaction'" d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8" />
+    <path
+      v-else-if="slug === 'reaction'"
+      d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"
+    />
     <path v-else-if="slug === '2048'" d="M5 5h14v14H5zM8 9h2m4 0h2M8 13h2m4 0h2M8 17h8" />
-    <path v-else-if="slug === 'minesweeper'" d="M12 6v-3m0 18v-3M6 12H3m18 0h-3M5.6 5.6l2.2 2.2m8.4 8.4 2.2 2.2m0-12.6-2.2 2.2m-8.4 8.4-2.2 2.2M8 9h8v8H8z" />
+    <path
+      v-else-if="slug === 'minesweeper'"
+      d="M12 6v-3m0 18v-3M6 12H3m18 0h-3M5.6 5.6l2.2 2.2m8.4 8.4 2.2 2.2m0-12.6-2.2 2.2m-8.4 8.4-2.2 2.2M8 9h8v8H8z"
+    />
     <path v-else-if="slug === 'memory-match'" d="M5 5h6v6H5zM13 13h6v6h-6zM13 5h6v6h-6zM5 13h6v6H5z" />
     <path v-else-if="slug === 'connect-four'" d="M4 5h16v14H4zM8 9h.01m4 0h.01m4 0h.01M8 14h.01m4 0h.01m4 0h.01" />
     <path v-else-if="slug === 'breakout'" d="M5 5h4v3H5zM10 5h4v3h-4zM15 5h4v3h-4zM7 17h10M12 14v-3" />
@@ -48,6 +54,19 @@ defineProps<{ slug: string }>();
     <path v-else-if="slug === 'chain-blast'" d="M12 3 14 9l6 3-6 3-2 6-3-6-6-3 6-3z" />
     <path v-else-if="slug === 'shell-shuffle'" d="M4 17h5l-1-7a3 3 0 0 0-6 0zm9 0h5l-1-7a3 3 0 0 0-6 0z" />
     <path v-else-if="slug === 'elevator-dispatch'" d="M5 20V4h14v16M12 16V8m-3 3 3-3 3 3M8 19h8" />
+    <path v-else-if="slug === 'pancake-sort'" d="M4 18h16M5 15h14M6 12h12M7 9h10M8 6h8" />
+    <path v-else-if="slug === 'cube-net'" d="M9 3h6v6h-6zm-6 6h6v6H3zm6 0h6v6H9zm6 0h6v6h-6zm-6 6h6v6H9zm0-12h6" />
+    <path v-else-if="slug === 'sum-pyramid'" d="m12 3 5 5h-4l5 5h-4l5 6H5l5-6H6l5-5H7z" />
+    <path v-else-if="slug === 'marble-weigh'" d="M4 18h16M7 16 4 11h6l-3 5Zm10 0-3-5h6l-3 5ZM12 4v4m-3-2h6" />
+    <path v-else-if="slug === 'robot-program'" d="M7 8h10v10H7zM9 5h6M12 5v3m-2 4h.1m3.9 0h.1M9 15h6M5 11H3m18 0h-2" />
+    <path
+      v-else-if="slug === 'picross-blocks'"
+      d="M4 4h5v5H4zm7 0h5v5h-5zm7 0h2v5h-2zM4 11h5v5H4zm7 0h5v5h-5zm7 0h2v5h-2zM4 18h5v2H4zm7 0h5v2h-5z"
+    />
+    <path v-else-if="slug === 'queen-towers'" d="m12 3 2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z" />
+    <path v-else-if="slug === 'sprinkler-cover'" d="M12 12v9m-4 0h8M12 12 5 6m7 6 7-6M5 6l-2 2m2-2 2 2m12-2-2 2m2-2 2 2M12 12V4m-2 2 2-2 2 2" />
+    <path v-else-if="slug === 'piece-pack'" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10-3h3v3h3v6h-6v-3h-3v-3h3z" />
+    <path v-else-if="slug === 'key-doors'" d="M4 4h16v16H4zm4 8h5m0 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6m5 3h3m-3 0v3" />
     <path v-else-if="slug === 'bridge-planks'" d="M3 8h6v8H3m12-8h6v8h-6M9 12h6m-4-3 4 3-4 3" />
     <path v-else d="M5 5h14v14H5zM5 12h14M12 5v14" />
   </svg>
