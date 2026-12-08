@@ -1,5 +1,6 @@
 path	spec	scenario
 /age-dday-calculator	tools/tool-workflows.e2e.spec.ts	exercise /age-dday-calculator
+/area-pyeong-converter	tools/tool-workflows.e2e.spec.ts	exercise /area-pyeong-converter
 /ascii-text-drawer	tools/tool-workflows.e2e.spec.ts	exercise /ascii-text-drawer
 /base-converter	tools/conversion-vectors.e2e.spec.ts	base-converter returns the expected result for a custom input
 /base32-to-text	tools/text-utilities/utilities.e2e.spec.ts	/base32-to-text transforms a custom value
@@ -46,6 +47,7 @@ path	spec	scenario
 /hash-text	tools/conversion-vectors.e2e.spec.ts	hash-text returns the expected result for a custom input
 /hex-to-text	tools/text-utilities/utilities.e2e.spec.ts	/hex-to-text transforms a custom value
 /hmac-generator	tools/conversion-vectors.e2e.spec.ts	hmac-generator returns the expected result for a custom input
+/hourly-wage-converter	tools/tool-workflows.e2e.spec.ts	exercise /hourly-wage-converter
 /html-entities	tools/conversion-vectors.e2e.spec.ts	html-entities returns the expected result for a custom input
 /html-link-extractor	tools/additional-tools.e2e.spec.ts	new tool: html-link-extractor supports direct access, sample and reset
 /html-to-text	tools/additional-tools.e2e.spec.ts	new tool: html-to-text supports direct access, sample and reset
@@ -85,6 +87,7 @@ path	spec	scenario
 /line-ending-converter	tools/additional-tools.e2e.spec.ts	new tool: line-ending-converter supports direct access, sample and reset
 /line-numberer	tools/text-utilities/utilities.e2e.spec.ts	/line-numberer transforms a custom value
 /list-converter	tools/list-converter/list-converter.e2e.spec.ts	Simple list should be converted with default settings
+/loan-calculator	tools/tool-workflows.e2e.spec.ts	exercise /loan-calculator
 /lorem-ipsum-generator	tools/tool-workflows.e2e.spec.ts	exercise /lorem-ipsum-generator
 /mac-address-generator	tools/tool-workflows.e2e.spec.ts	exercise /mac-address-generator
 /mac-address-lookup	tools/conversion-vectors.e2e.spec.ts	mac-address-lookup returns the expected result for a custom input
@@ -110,6 +113,7 @@ path	spec	scenario
 /rot13-converter	tools/text-utilities/utilities.e2e.spec.ts	/rot13-converter transforms a custom value
 /rsa-key-pair-generator	tools/tool-workflows.e2e.spec.ts	exercise /rsa-key-pair-generator
 /safelink-decoder	tools/conversion-vectors.e2e.spec.ts	safelink-decoder returns the expected result for a custom input
+/savings-interest-calculator	tools/tool-workflows.e2e.spec.ts	exercise /savings-interest-calculator
 /slugify-string	tools/conversion-vectors.e2e.spec.ts	slugify-string returns the expected result for a custom input
 /sql-prettify	tools/conversion-vectors.e2e.spec.ts	sql-prettify returns the expected result for a custom input
 /string-escape-converter	tools/additional-tools.e2e.spec.ts	new tool: string-escape-converter supports direct access, sample and reset
@@ -134,6 +138,7 @@ path	spec	scenario
 /url-parser	tools/conversion-vectors.e2e.spec.ts	url-parser returns the expected result for a custom input
 /user-agent-parser	tools/conversion-vectors.e2e.spec.ts	user-agent-parser returns the expected result for a custom input
 /uuid-generator	tools/tool-workflows.e2e.spec.ts	exercise /uuid-generator
+/vat-calculator	tools/tool-workflows.e2e.spec.ts	exercise /vat-calculator
 /wifi-qrcode-generator	tools/tool-workflows.e2e.spec.ts	/wifi-qrcode-generator renders the expected payload and clears stale output
 /word-frequency-counter	tools/additional-tools.e2e.spec.ts	new tool: word-frequency-counter supports direct access, sample and reset
 /xml-formatter	tools/conversion-vectors.e2e.spec.ts	xml-formatter returns the expected result for a custom input

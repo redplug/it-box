@@ -1002,3 +1002,89 @@ tools:
     limit: "파일 크기 제한: 50MiB. 파일 전체를 메모리에서 읽어 계산합니다."
     errors:
       unavailable: 이 브라우저에서는 Web Crypto를 사용할 수 없습니다. HTTPS 또는 localhost에서 실행하세요.
+
+  loan-calculator:
+    title: "대출 상환 계산기"
+    description: "Calculate loan repayments and schedules."
+    principal: "원금 (원)"
+    rate: "연이율 (%)"
+    months: "개월"
+    method: "상환 방식"
+    amortizing: "원리금균등"
+    equalPrincipal: "원금균등"
+    bullet: "만기일시"
+    firstPayment: "첫 납입액"
+    totalInterest: "총 이자"
+    totalRepayment: "총 상환액"
+    period: "회차"
+    payment: "납입액"
+    principalPart: "원금"
+    interest: "이자"
+    balance: "잔액"
+    errors:
+      invalidInput: "올바른 범위의 값을 입력하세요."
+
+  savings-interest-calculator:
+    title: "예금·적금 이자 계산기"
+    description: "Calculate savings interest and tax."
+    type: "종류"
+    deposit: "예금"
+    installment: "적금"
+    method: "이자 방식"
+    simple: "단리"
+    compound: "월복리"
+    amount: "예치금 / 월 납입액"
+    rate: "연이율 (%)"
+    months: "개월"
+    tax: "과세"
+    general: "일반 15.4%"
+    preferential: "세금우대 9.5%"
+    exempt: "비과세"
+    principalTotal: "원금 합계"
+    preTaxInterest: "세전 이자"
+    taxAmount: "세금"
+    afterTaxAmount: "세후 수령액"
+    errors:
+      invalidInput: "올바른 범위의 값을 입력하세요."
+
+  vat-calculator:
+    title: "부가세 계산기"
+    description: "Calculate VAT for multiple amounts."
+    mode: "계산 방향"
+    supplyToTotal: "공급가액 → 합계"
+    totalToSupply: "합계 → 공급가액"
+    rate: "세율 (%)"
+    rounding: "원 단위 처리"
+    floor: "절사"
+    round: "반올림"
+    amounts: "금액 (한 줄에 하나)"
+    supply: "공급가액"
+    vat: "부가세"
+    total: "합계"
+    totals: "합계"
+    errors:
+      invalidInput: "올바른 범위의 값을 입력하세요."
+
+  area-pyeong-converter:
+    title: "평·㎡ 변환기"
+    description: "Convert pyeong and square meters."
+    sqm: "제곱미터 (㎡)"
+    pyeong: "평"
+    quick: "빠른 변환"
+    errors:
+      invalidInput: "올바른 범위의 값을 입력하세요."
+
+  hourly-wage-converter:
+    title: "시급·월급 환산기"
+    description: "Convert hourly and monthly wages."
+    weeklyHours: "주 근로시간"
+    fromHourly: "시급 → 월급·연봉"
+    hourlyWage: "시급 (원)"
+    monthlySalary: "월급"
+    annualSalary: "연봉"
+    fromMonthly: "월급 → 시급"
+    monthlyWage: "월급 (원)"
+    hourlyOutput: "시급 (원)"
+    monthHours: "월 환산시간"
+    errors:
+      invalidInput: "올바른 범위의 값을 입력하세요."
