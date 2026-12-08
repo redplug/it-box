@@ -76,6 +76,11 @@ import { tool as baseConverter } from './integer-base-converter';
 import { tool as jsonViewer } from './json-viewer';
 import { tool as jwtParser } from './jwt-parser';
 import { tool as loremIpsumGenerator } from './lorem-ipsum-generator';
+import { tool as loanCalculator } from './loan-calculator';
+import { tool as savingsInterestCalculator } from './savings-interest-calculator';
+import { tool as vatCalculator } from './vat-calculator';
+import { tool as areaPyeongConverter } from './area-pyeong-converter';
+import { tool as hourlyWageConverter } from './hourly-wage-converter';
 import { tool as mathEvaluator } from './math-evaluator';
 import { tool as metaTagGenerator } from './meta-tag-generator';
 import { tool as mimeTypes } from './mime-types';
@@ -177,7 +182,7 @@ export const toolsByCategory: ToolCategory[] = [
   },
   {
     name: 'Math',
-    components: [ageDdayCalculator, koreanNumberConverter, mathEvaluator, etaCalculator, percentageCalculator],
+    components: [ageDdayCalculator, koreanNumberConverter, loanCalculator, savingsInterestCalculator, vatCalculator, areaPyeongConverter, hourlyWageConverter, mathEvaluator, etaCalculator, percentageCalculator],
   },
   {
     name: 'Measurement',

@@ -998,3 +998,92 @@ tools:
     limit: "File size limit: 50MiB. The entire file is read into memory."
     errors:
       unavailable: Web Crypto is unavailable. Use a supported browser over HTTPS or localhost.
+
+  loan-calculator:
+    title: 'Loan Repayment Calculator'
+    description: 'Calculate loan repayments and schedules.'
+    principal: 'Principal (won)'
+    rate: 'Annual rate (%)'
+    months: 'Months'
+    method: 'Method'
+    amortizing: 'Equal payment'
+    equalPrincipal: 'Equal principal'
+    bullet: 'Bullet'
+    firstPayment: 'First payment'
+    totalInterest: 'Total interest'
+    totalRepayment: 'Total repayment'
+    period: 'Period'
+    payment: 'Payment'
+    principalPart: 'Principal'
+    interest: 'Interest'
+    balance: 'Balance'
+    errors:
+      invalidInput: 'Enter valid values within supported ranges.'
+
+  savings-interest-calculator:
+    title: 'Savings Interest Calculator'
+    description: 'Calculate savings interest and tax.'
+    type: 'Type'
+    deposit: 'Deposit'
+    installment: 'Installment'
+    method: 'Method'
+    simple: 'Simple'
+    compound: 'Monthly compound'
+    amount: 'Amount / monthly deposit'
+    rate: 'Annual rate (%)'
+    months: 'Months'
+    tax: 'Tax'
+    general: 'General 15.4%'
+    preferential: 'Preferential 9.5%'
+    exempt: 'Tax exempt'
+    principalTotal: 'Principal total'
+    preTaxInterest: 'Pre-tax interest'
+    taxAmount: 'Tax'
+    afterTaxAmount: 'After-tax amount'
+    errors:
+      invalidInput: 'Enter valid values within supported ranges.'
+
+  vat-calculator:
+    title: 'VAT Calculator'
+    description: 'Calculate VAT for multiple amounts.'
+    mode: 'Mode'
+    modeLabel: 'Mode'
+    supplyToTotal: 'Supply to total'
+    totalToSupply: 'Total to supply'
+    rate: 'Rate (%)'
+    rateLabel: 'Rate (%)'
+    rounding: 'Rounding'
+    roundingLabel: 'Rounding'
+    floor: 'Truncate'
+    round: 'Round'
+    amounts: 'Amounts, one per line'
+    supply: 'Supply'
+    vat: 'VAT'
+    total: 'Total'
+    totals: 'Totals'
+    errors:
+      invalidInput: 'Enter valid values within supported ranges.'
+
+  area-pyeong-converter:
+    title: 'Pyeong and Square Meter Converter'
+    description: 'Convert pyeong and square meters.'
+    sqm: 'Square meters (㎡)'
+    pyeong: 'Pyeong (평)'
+    quick: 'Quick reference'
+    errors:
+      invalidInput: 'Enter valid values within supported ranges.'
+
+  hourly-wage-converter:
+    title: 'Hourly Wage Converter'
+    description: 'Convert hourly and monthly wages.'
+    weeklyHours: 'Weekly hours'
+    fromHourly: 'Hourly wage → monthly / annual'
+    hourlyWage: 'Hourly wage (won)'
+    monthlySalary: 'Monthly salary'
+    annualSalary: 'Annual salary'
+    fromMonthly: 'Monthly salary → hourly wage'
+    monthlyWage: 'Monthly wage (won)'
+    hourlyOutput: 'Hourly wage (won)'
+    monthHours: 'Monthly paid hours'
+    errors:
+      invalidInput: 'Enter valid values within supported ranges.'
