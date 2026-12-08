@@ -29,10 +29,7 @@ export function calculateSavings(
           ? Math.round(principal * (1 + r) ** months - principal)
           : r === 0
             ? 0
-            : Array.from({ length: months }, (_, i) => (monthlyOrPrincipal * ((1 + r) ** (i + 1) - 1)) / r).reduce(
-              (a, b) => a + b,
-              0,
-            ) - principal,
+            : monthlyOrPrincipal * (1 + r) * (((1 + r) ** months - 1) / r) - principal,
   );
   const tax = Math.floor(interest * { general: 0.154, preferential: 0.095, exempt: 0 }[taxKind]);
   return {

@@ -121,6 +121,7 @@ const checks: Record<string, Check> = {
     await inputs.nth(0).fill('100000000');
     await inputs.nth(1).fill('4');
     await inputs.nth(2).fill('360');
+    await inputs.nth(2).blur();
     await expect(tool.locator('table').first()).toContainText('477,415');
     await expect(tool.locator('.n-data-table')).toContainText('360');
     await expect(tool.locator('.n-data-table')).toContainText('0');
@@ -138,8 +139,7 @@ const checks: Record<string, Check> = {
     await expect(tool.locator('table')).toContainText('100000');
     await expect(tool.locator('table')).toContainText('1100000');
     await tool.locator('textarea').fill('10999');
-    await tool.locator('.n-select').first().click();
-    await tool.getByText('합계에서 공급가액 계산', { exact: true }).click();
+    await tool.getByRole('radio', { name: '합계 → 공급가액' }).check();
     await expect(tool.locator('table').last()).toContainText('999');
     await expect(tool.locator('table').last()).toContainText('10000');
   },
@@ -148,6 +148,7 @@ const checks: Record<string, Check> = {
     await inputs.first().fill('84');
     await expect(inputs.nth(1)).toHaveValue('25.41');
     await inputs.nth(1).fill('32');
+    await inputs.nth(1).blur();
     await expect(inputs.first()).toHaveValue('105.79');
   },
   'hourly-wage-converter': async (tool) => {

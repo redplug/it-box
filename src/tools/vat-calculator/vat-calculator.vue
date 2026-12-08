@@ -20,19 +20,22 @@ const { t } = useI18n();
 
 <template>
   <div>
-    <n-select
-      v-model:value="mode"
-      :options="[
-        { label: t('tools.vat-calculator.supplyToTotal'), value: 'supplyToTotal' },
-        { label: t('tools.vat-calculator.totalToSupply'), value: 'totalToSupply' },
-      ]"
-    /><n-input-number v-model:value="rate" :min="0" /><n-select
-      v-model:value="rounding"
-      :options="[
-        { label: t('tools.vat-calculator.floor'), value: 'floor' },
-        { label: t('tools.vat-calculator.round'), value: 'round' },
-      ]"
-    /><n-form-item :label="t('tools.vat-calculator.amounts')">
+    <n-form-item :label="t('tools.vat-calculator.modeLabel')">
+      <n-radio-group v-model:value="mode">
+        <n-radio value="supplyToTotal">{{ t('tools.vat-calculator.supplyToTotal') }}</n-radio>
+        <n-radio value="totalToSupply">{{ t('tools.vat-calculator.totalToSupply') }}</n-radio>
+      </n-radio-group>
+    </n-form-item>
+    <n-form-item :label="t('tools.vat-calculator.rateLabel')">
+      <n-input-number v-model:value="rate" :min="0" />
+    </n-form-item>
+    <n-form-item :label="t('tools.vat-calculator.roundingLabel')">
+      <n-radio-group v-model:value="rounding">
+        <n-radio value="floor">{{ t('tools.vat-calculator.floor') }}</n-radio>
+        <n-radio value="round">{{ t('tools.vat-calculator.round') }}</n-radio>
+      </n-radio-group>
+    </n-form-item>
+    <n-form-item :label="t('tools.vat-calculator.amounts')">
       <n-input v-model:value="lines" type="textarea" />
     </n-form-item><n-table v-if="result">
       <thead>
