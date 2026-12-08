@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('dimension filter survives reload and links to the 3D game', async ({ page }) => {
   await page.goto('/?dimension=3d');
-  await expect(page.locator('.game-card')).toHaveCount(21);
+  await expect(page.locator('.game-card')).toHaveCount(31);
   await page.reload();
   await page.locator('.game-card').first().click();
   await expect(page).toHaveURL(/orbit-runner/);
