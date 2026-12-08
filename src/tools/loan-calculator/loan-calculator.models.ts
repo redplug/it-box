@@ -1,11 +1,12 @@
 export type LoanMethod = 'amortizing' | 'equalPrincipal' | 'bullet';
 export function calculateLoan(principal: number, rate: number, months: number, method: LoanMethod) {
+  if (!Number.isInteger(months) || months < 1 || months > 600) {
+    throw new Error('tools.loan-calculator.errors.months');
+  }
   if (
     ![principal, rate, months].every(Number.isFinite)
     || principal <= 0
     || rate < 0
-    || !Number.isInteger(months)
-    || months <= 0
   ) {
     throw new Error('tools.loan-calculator.errors.invalidInput');
   }

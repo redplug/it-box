@@ -40,6 +40,7 @@ const { t } = useI18n();
     </n-form-item><n-table v-if="result">
       <thead>
         <tr>
+          <th></th>
           <th>{{ t('tools.vat-calculator.supply') }}</th>
           <th>{{ t('tools.vat-calculator.vat') }}</th>
           <th>{{ t('tools.vat-calculator.totals') }}</th>
@@ -53,6 +54,7 @@ const { t } = useI18n();
         </tr>
         <tr>
           <th>{{ t('tools.vat-calculator.totals') }}</th>
+          <td>{{ result.totals.supply }}</td>
           <td>{{ result.totals.vat }}</td>
           <td>{{ result.totals.total }}</td>
         </tr>

@@ -26,7 +26,7 @@ const fmt = (n: number) => new Intl.NumberFormat().format(n);
     </n-form-item><n-form-item :label="t('tools.loan-calculator.rate')">
       <n-input-number v-model:value="r" :min="0" />
     </n-form-item><n-form-item :label="t('tools.loan-calculator.months')">
-      <n-input-number v-model:value="m" :min="1" :precision="0" />
+      <n-input-number v-model:value="m" :min="1" :max="600" :precision="0" />
     </n-form-item><n-select
       v-model:value="method"
       :options="[

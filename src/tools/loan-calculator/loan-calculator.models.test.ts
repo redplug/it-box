@@ -16,5 +16,6 @@ describe('loan-calculator', () =>
     expect(() => calculateLoan(-1, 4, 2, 'bullet')).toThrow();
     expect(calculateLoan(100, 0, 3, 'amortizing').schedule.at(-1)?.balance, 'fail loan-zero-rate').toBe(0);
     expect(() => calculateLoan(1, 4, 0, 'bullet')).toThrow();
+    expect(() => calculateLoan(1, 4, 601, 'amortizing'), 'fail loan-amortizing').toThrow();
     expect(() => calculateLoan(Number.NaN, 4, 2, 'bullet')).toThrow();
   }));
