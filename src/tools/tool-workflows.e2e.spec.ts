@@ -116,6 +116,53 @@ const checks: Record<string, Check> = {
     await tool.getByTestId('refresh').click();
     await expect(tool.locator('pre')).toHaveText(/^64:16:7F(:[\dA-F]{2}){3}$/i);
   },
+  'loan-calculator': async (tool) => {
+    const inputs = tool.locator('.n-input-number input');
+    await inputs.nth(0).fill('100000000');
+    await inputs.nth(1).fill('4');
+    await inputs.nth(2).fill('360');
+    await inputs.nth(2).blur();
+    await expect(tool.locator('table').first()).toContainText('477,415');
+    await expect(tool.locator('.n-data-table')).toContainText('360');
+    await expect(tool.locator('.n-data-table')).toContainText('0');
+  },
+  'savings-interest-calculator': async (tool) => {
+    const inputs = tool.locator('.n-input-number input');
+    await inputs.nth(0).fill('1000000');
+    await inputs.nth(1).fill('3.6');
+    await inputs.nth(2).fill('12');
+    await expect(tool.locator('table')).toContainText('234000');
+    await expect(tool.locator('table')).toContainText('36036');
+  },
+  'vat-calculator': async (tool) => {
+    await expect(tool.locator('table')).toContainText('1000000');
+    await expect(tool.locator('table')).toContainText('100000');
+    await expect(tool.locator('table')).toContainText('1100000');
+    await tool.locator('textarea').fill('10999');
+    await tool.getByRole('radio', { name: '합계 → 공급가액' }).check();
+    await expect(tool.locator('table').last()).toContainText('999');
+    await expect(tool.locator('table').last()).toContainText('10000');
+  },
+  'area-pyeong-converter': async (tool) => {
+    const inputs = tool.locator('.n-input-number input');
+    await inputs.first().fill('84');
+    await expect(inputs.nth(1)).toHaveValue('25.41');
+    await inputs.nth(1).fill('32');
+    await inputs.nth(1).blur();
+    await expect(inputs.first()).toHaveValue('105.79');
+  },
+  'hourly-wage-converter': async (tool) => {
+    const inputs = tool.locator('.n-input-number input');
+    await inputs.nth(0).fill('40');
+    await inputs.nth(1).fill('10000');
+    await inputs.nth(2).fill('2090000');
+    await expect(tool).toContainText('209');
+    await expect(tool).toContainText('2090000');
+    await expect(tool).toContainText('25080000');
+    await expect(tool).toContainText('10000');
+    await inputs.first().fill('14');
+    await expect(tool).toContainText('61');
+  },
 };
 
 for (const [slug, check] of Object.entries(checks)) {
