@@ -319,5 +319,6 @@ const baseCreators = {
   'stack-dock': stack,
 };
 import { creators2 } from './engine-2';
-export const creators = { ...baseCreators, ...creators2 };
+import { creators3 } from './engine-3';
+export const creators = { ...baseCreators, ...creators2, ...creators3 };
 export type SpatialSlug = keyof typeof creators;

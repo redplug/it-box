@@ -39,6 +39,16 @@ defineProps<{ slug: string }>();
     <path v-else-if="slug === 'torque-lab'" d="m3 8 18 2M12 9l-4 10h8zM5 8v5m14-3v5" />
     <path v-else-if="slug === 'knight-islands'" d="m5 20 2-5 6-4-5 1-2-2 5-7 4 2 3 9-1 6z" />
     <path v-else-if="slug === 'stack-dock'" d="m3 16 8-4 10 4-9 5zm1-5 7-4 9 4-8 4zm4-6 5-3 7 3-6 3z" />
+    <path v-else-if="slug === 'sky-towers'" d="M4 20V9h5v11m2 0V4h5v16m2 0v-8h3v8" />
+    <path v-else-if="slug === 'traffic-jam'" d="M3 4h18v16H3zm2 8h8m-2-3 3 3-3 3" />
+    <path v-else-if="slug === 'cube-count'" d="m4 8 8-4 8 4-8 4zm0 0v9l8 4 8-4V8m-8 4v9" />
+    <path v-else-if="slug === 'shadow-match'" d="m4 8 8-5 8 5-8 5zm0 0v9l8 4 8-4V8" />
+    <path v-else-if="slug === 'rain-basin'" d="M4 19V9h4v10m4 0V5h4v14m4 0v-8h2v8M3 21h18" />
+    <path v-else-if="slug === 'rail-switch'" d="M4 20V5m0 8 8-8m-8 8 8 7m0-14h8m-8 14h8" />
+    <path v-else-if="slug === 'chain-blast'" d="M12 3 14 9l6 3-6 3-2 6-3-6-6-3 6-3z" />
+    <path v-else-if="slug === 'shell-shuffle'" d="M4 17h5l-1-7a3 3 0 0 0-6 0zm9 0h5l-1-7a3 3 0 0 0-6 0z" />
+    <path v-else-if="slug === 'elevator-dispatch'" d="M5 20V4h14v16M12 16V8m-3 3 3-3 3 3M8 19h8" />
+    <path v-else-if="slug === 'bridge-planks'" d="M3 8h6v8H3m12-8h6v8h-6M9 12h6m-4-3 4 3-4 3" />
     <path v-else d="M5 5h14v14H5zM5 12h14M12 5v14" />
   </svg>
 </template>
