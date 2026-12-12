@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { calculateLoan } from './loan-calculator.models';
+import { calculateLoan, evaluateLoan } from './loan-calculator.models';
 
-describe('loan-calculator', () =>
+describe('loan-calculator', () => {
   it('matches required hand calculations', () => {
     const a = calculateLoan(100000000, 4, 360, 'amortizing');
     expect(a.monthlyPayment, 'fail loan-amortizing').toBe(477415);
@@ -18,4 +18,14 @@ describe('loan-calculator', () =>
     expect(() => calculateLoan(1, 4, 0, 'bullet')).toThrow();
     expect(() => calculateLoan(1, 4, 601, 'amortizing'), 'fail loan-amortizing').toThrow();
     expect(() => calculateLoan(Number.NaN, 4, 2, 'bullet')).toThrow();
-  }));
+  });
+
+  it('fix-loan-range', () => {
+    const over = evaluateLoan(10000000, 4, 601, 'amortizing');
+    expect(over.result, 'fail fix-loan-range').toBeNull();
+    expect(over.error, 'fail fix-loan-range').toBe('tools.loan-calculator.errors.months');
+    const ok = evaluateLoan(10000000, 4, 600, 'amortizing');
+    expect(ok.error, 'fail fix-loan-range').toBeNull();
+    expect(ok.result, 'fail fix-loan-range').not.toBeNull();
+  });
+});

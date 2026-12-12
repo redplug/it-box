@@ -1,10 +1,14 @@
 import { box, type SpatialGame } from '../engine-shared';
 
+export const sumPyramidInitial = [2, 0, 4, 5, 0, 0, 9, 0, 0, 28];
+export const sumPyramidShown = [0, 2, 3, 6, 9];
+export const sumPyramidRows = [[0, 1, 2, 3], [4, 5, 6], [7, 8], [9]];
+
 export function sumPyramid(): SpatialGame {
-  const values = [2, 0, 4, 5, 0, 0, 9, 0, 0, 28];
-  const shown = new Set([0, 2, 3, 6, 9]);
+  const values = [...sumPyramidInitial];
+  const shown = new Set(sumPyramidShown);
   let selected = 1;
-  const rows = [[0, 1, 2, 3], [4, 5, 6], [7, 8], [9]];
+  const rows = sumPyramidRows;
   const open = () => values.map((_, i) => i).filter((i) => !shown.has(i));
   return {
     blocks: () =>

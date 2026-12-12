@@ -1,21 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { calculateLoan } from './loan-calculator.models';
+import { evaluateLoan } from './loan-calculator.models';
 
 const { t } = useI18n();
 const p = ref(10000000);
 const r = ref(4);
 const m = ref(12);
 const method = ref<'amortizing' | 'equalPrincipal' | 'bullet'>('amortizing');
-const result = computed(() => {
-  try {
-    return calculateLoan(p.value, r.value, m.value, method.value);
-  }
-  catch {
-    return null;
-  }
-});
+const evaluation = computed(() => evaluateLoan(p.value, r.value, m.value, method.value));
+const result = computed(() => evaluation.value.result);
+const errorKey = computed(() => evaluation.value.error);
 const fmt = (n: number) => new Intl.NumberFormat().format(n);
 </script>
 
@@ -26,7 +21,7 @@ const fmt = (n: number) => new Intl.NumberFormat().format(n);
     </n-form-item><n-form-item :label="t('tools.loan-calculator.rate')">
       <n-input-number v-model:value="r" :min="0" />
     </n-form-item><n-form-item :label="t('tools.loan-calculator.months')">
-      <n-input-number v-model:value="m" :min="1" :max="600" :precision="0" />
+      <n-input-number v-model:value="m" :min="1" :precision="0" />
     </n-form-item><n-select
       v-model:value="method"
       :options="[
@@ -34,7 +29,9 @@ const fmt = (n: number) => new Intl.NumberFormat().format(n);
         { label: t('tools.loan-calculator.equalPrincipal'), value: 'equalPrincipal' },
         { label: t('tools.loan-calculator.bullet'), value: 'bullet' },
       ]"
-    /><n-table v-if="result">
+    /><n-alert v-if="errorKey" type="error" style="margin-top: 12px">
+      {{ t(errorKey) }}
+    </n-alert><n-table v-if="result">
       <tbody>
         <tr>
           <th>{{ t('tools.loan-calculator.firstPayment') }}</th>

@@ -1,7 +1,9 @@
 import { box, tiles, type SpatialGame } from '../engine-shared';
 
-const pots = [2, 9, 11, 12, 16, 18, 25, 30, 35];
-const rocks = [13, 15, 17, 27, 32];
+export const sprinklerPots = [2, 9, 11, 12, 16, 18, 25, 30, 35];
+export const sprinklerRocks = [13, 15, 17, 27, 32];
+const pots = sprinklerPots;
+const rocks = sprinklerRocks;
 
 export function sprinklerCover(): SpatialGame {
   const sprinklers = Array(36).fill(false);

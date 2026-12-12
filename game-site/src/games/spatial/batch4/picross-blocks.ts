@@ -1,6 +1,7 @@
 import { box, tiles, type SpatialGame } from '../engine-shared';
 
-const solution = ['#####', '#.#.#', '###..', '..###', '#..#.'];
+export const picrossSolution = ['#####', '#.#.#', '###..', '..###', '#..#.'];
+const solution = picrossSolution;
 const clues = (line: string[]) =>
   line
     .join('')
