@@ -3,9 +3,47 @@ import { box, tiles, type SpatialGame } from './engine-shared';
 const colors = ['#e47b85', '#f1bb61', '#77cfa7', '#6881a3'];
 
 function laser(): SpatialGame {
-  const state = [0, 0, 0];
-  const aligned = () => state.every(Boolean);
-  return { blocks: () => [...tiles(4, (i, x, y) => [box(x, y, 0, '#387d91', '')]), box(0, 1, 0.25, '#d95d52', '◉', 0.48, 0.48, 0.48), box(4, 1, 0, '#f1bb61', '◎', 0.9, 0.9, 0.65), ...[0.35, 0.72, 1.08, 1.45, 1.82, 2.18, 2.55, 2.92, 3.28, 3.65].map(x => box(x, 1, 0.28, '#f6df77', '', 0.34, 0.12, 0.12)), ...state.map((v, i) => box(i + 1, 1, 0.42, colors[v], 'ABC'[i] + (v ? '\\' : '/'), 0.82, 0.82, 0.42))], actions: () => ['A', 'B', 'C'], play: k => { const i = 'ABC'.indexOf(k); if (i >= 0) state[i] ^= 1; }, won: aligned, info: () => `◉ → ◎   ${state.map((v, i) => 'ABC'[i] + (v ? '\\' : '/')).join(' ')}` };
+  const state = [0, 1, 0];
+  const symbols = ['|', '/', '━'];
+  const trace = () => {
+    const segments: ReturnType<typeof box>[] = [];
+    let hit = false;
+    for (let i = 0; i < 3; i++) {
+      const startX = i;
+      segments.push(box(startX + 0.35, 1, 0.28, '#f6df77', '', 0.34, 0.12, 0.12));
+      segments.push(box(startX + 0.72, 1, 0.28, '#f6df77', '', 0.34, 0.12, 0.12));
+      const mode = state[i];
+      if (mode === 0) return { segments, hit };
+      if (mode === 1) {
+        segments.push(box(i + 1, 0.65, 0.28, '#f6df77', '', 0.12, 0.34, 0.12));
+        segments.push(box(i + 1, 0.28, 0.28, '#f6df77', '', 0.12, 0.34, 0.12));
+        return { segments, hit };
+      }
+    }
+    segments.push(box(3.35, 1, 0.28, '#f6df77', '', 0.34, 0.12, 0.12));
+    segments.push(box(3.65, 1, 0.28, '#f6df77', '', 0.34, 0.12, 0.12));
+    hit = true;
+    return { segments, hit };
+  };
+  return {
+    blocks: () => {
+      const { segments } = trace();
+      return [
+        ...tiles(4, (i, x, y) => [box(x, y, 0, '#387d91', '')]),
+        box(0, 1, 0.25, '#d95d52', '◉', 0.48, 0.48, 0.48),
+        box(4, 1, 0, '#f1bb61', '◎', 0.9, 0.9, 0.65),
+        ...segments,
+        ...state.map((v, i) => box(i + 1, 1, 0.42, colors[v], 'ABC'[i] + symbols[v], 0.82, 0.82, 0.42)),
+      ];
+    },
+    actions: () => ['A', 'B', 'C'],
+    play: k => {
+      const i = 'ABC'.indexOf(k);
+      if (i >= 0) state[i] = (state[i] + 1) % 3;
+    },
+    won: () => trace().hit,
+    info: () => `◉ → ◎   ${state.map((v, i) => 'ABC'[i] + symbols[v]).join(' ')}`,
+  };
 }
 function peg(): SpatialGame {
   const points = Array.from({ length: 4 }, (_, r) => Array.from({ length: r + 1 }, (_, c) => [r, c] as const)).flat();
@@ -50,16 +88,83 @@ function sort(): SpatialGame {
   return { blocks: () => tubes.flatMap((t, i) => [box(i * 1.15, 1, 0, selected === i ? '#f1bb61' : 'transparent', '', 0.9, 0.9, 1.45), ...t.map((v, j) => box(i * 1.15, 1, 0.2 + j * 0.38, v === 'R' ? '#e47b85' : '#77cfa7', v, 0.68, 0.68, 0.35))]), actions: () => ['1', '2', '3', '4'], play: k => { const i = +k - 1; if (selected < 0) { if (tubes[i].length) selected = i; } else { const src = tubes[selected], dst = tubes[i], ball = src[src.length - 1]; if (i !== selected && dst.length < 3 && (!dst.length || dst[dst.length - 1] === ball)) dst.push(src.pop()!); selected = -1; } }, won: () => tubes.filter(t => t.length).every(t => t.length === 3 && t.every(v => v === t[0])), info: () => `◉ ${selected < 0 ? '—' : selected + 1} · 3` };
 }
 function pipe(): SpatialGame {
-  const turns = Array(16).fill(0);
-  const connected = () => [0, 1, 2, 3].every(i => turns[i] % 2 === 1);
-  const wet = () => { let n = 0; while (n < 4 && turns[n] % 2) n++; return n; };
-  return { blocks: () => tiles(4, (i, x, y) => [box(x, y, 0, i === 0 ? '#f1bb61' : i === 3 ? '#e47b85' : i < wet() ? '#47b7d2' : '#6881a3', `${i + 1} ${i === 0 ? '◉' : i === 3 ? '◎' : ''} ${i < 4 ? (turns[i] % 2 ? '━' : '┃') : '┼'}`, 0.94, 0.94, 0.2)]), actions: () => Array.from({ length: 16 }, (_, i) => String(i + 1)), play: k => { const i = +k - 1; if (i >= 0 && i < 16) turns[i]++; }, won: connected, info: () => `◉ → ◎ · ${wet()}/4` };
+  const kinds: ('I' | 'L')[] = [
+    'I', 'L', 'I', 'L',
+    'L', 'L', 'L', 'I',
+    'I', 'L', 'I', 'L',
+    'L', 'I', 'L', 'I',
+  ];
+  const turns = [
+    0, 0, 1, 2,
+    1, 3, 1, 0,
+    0, 2, 1, 3,
+    0, 1, 2, 0,
+  ];
+  const openings = (i: number) => {
+    const r = turns[i] % 4;
+    if (kinds[i] === 'I') return r % 2 === 0 ? [0, 2] : [1, 3];
+    return [r, (r + 1) % 4];
+  };
+  const glyph = (i: number) => {
+    const r = turns[i] % 4;
+    return kinds[i] === 'I' ? (r % 2 === 0 ? '┃' : '━') : ['┗', '┏', '┓', '┛'][r];
+  };
+  const deltas = [
+    [0, -1],
+    [1, 0],
+    [0, 1],
+    [-1, 0],
+  ];
+  const wetSet = () => {
+    const seen = new Set<number>([0]);
+    const queue = [0];
+    for (let q = 0; q < queue.length; q++) {
+      const u = queue[q];
+      const ux = u % 4;
+      const uy = Math.floor(u / 4);
+      for (const dir of openings(u)) {
+        const vx = ux + deltas[dir][0];
+        const vy = uy + deltas[dir][1];
+        if (vx < 0 || vx >= 4 || vy < 0 || vy >= 4) continue;
+        const v = vy * 4 + vx;
+        if (!seen.has(v) && openings(v).includes((dir + 2) % 4)) {
+          seen.add(v);
+          queue.push(v);
+        }
+      }
+    }
+    return seen;
+  };
+  return {
+    blocks: () => {
+      const wet = wetSet();
+      return tiles(4, (i, x, y) => [
+        box(
+          x,
+          y,
+          0,
+          i === 0 ? '#f1bb61' : i === 15 ? '#e47b85' : wet.has(i) ? '#47b7d2' : '#6881a3',
+          `${i + 1} ${i === 0 ? '◉' : i === 15 ? '◎' : ''} ${glyph(i)}`,
+          0.94,
+          0.94,
+          0.2,
+        ),
+      ]);
+    },
+    actions: () => Array.from({ length: 16 }, (_, i) => String(i + 1)),
+    play: k => {
+      const i = +k - 1;
+      if (i >= 0 && i < 16) turns[i] = (turns[i] + 1) % 4;
+    },
+    won: () => wetSet().has(15),
+    info: () => `◉ → ◎ · ${wetSet().size}/16`,
+  };
 }
 
 export const creators2 = { 'laser-relay': laser, 'peg-jump': peg, 'pyramid-nim': nim, 'river-ferry': ferry, 'flood-tiles': flood, 'water-jugs': jugs, 'ridge-climb': ridge, 'cannon-arc': cannon, 'ball-sort': sort, 'pipe-link': pipe };
 export const spatialSolutions: Record<keyof typeof creators2, string[]> = {
-  'laser-relay': ['A', 'B', 'C'], 'peg-jump': ['7','2','1','4','6','1','4','6','10','3','1','6','8','10','10','3'], 'pyramid-nim': ['A2', 'C1', 'C1', 'C1', 'C1', 'C1'],
+  'laser-relay': ['A', 'A', 'B', 'C', 'C'], 'peg-jump': ['7','2','1','4','6','1','4','6','10','3','1','6','8','10','10','3'], 'pyramid-nim': ['A2', 'C1', 'C1', 'C1', 'C1', 'C1'],
   'river-ferry': ['🐐', '⛵', '🐺', '🐐', '🥬', '⛵', '🐐'], 'flood-tiles': ['Y', 'G', 'B'],
   'water-jugs': ['A→B', 'B→C', 'C→A', 'B→C', 'A→B', 'B→C'], 'ridge-climb': ['→', '→', '→', '→'],
-  'cannon-arc': ['P+', '🔥'], 'ball-sort': ['1', '3', '1', '4', '1', '3', '2', '4', '2', '3', '2', '4'], 'pipe-link': ['1', '2', '3', '4'],
+  'cannon-arc': ['P+', '🔥'], 'ball-sort': ['1', '3', '1', '4', '1', '3', '2', '4', '2', '3', '2', '4'], 'pipe-link': ['1', '2', '2', '6', '7', '11', '15', '15', '16'],
 };

@@ -34,6 +34,9 @@ export function cubeCount(): SpatialGame {
     },
     won: () => round === rounds.length && correct >= 4,
     lost: () => wrong >= 2,
-    info: () => `라운드 ${Math.min(round + 1, 5)}/5 · 정답 ${correct}/4`,
+    info: () =>
+      round >= rounds.length || wrong >= 2
+        ? `완료 ${round}/5 · 정답 ${correct}/4`
+        : `라운드 ${round + 1}/5 · 응답 ${round}/5`,
   };
 }

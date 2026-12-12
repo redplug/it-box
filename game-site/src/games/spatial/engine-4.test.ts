@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { creators } from './engine';
 import { creators4, spatialSolutions4 } from './engine-4';
 import { cubeNetNets } from './batch4/cube-net';
+import { sumPyramidInitial, sumPyramidRows } from './batch4/sum-pyramid';
+import { picrossSolution } from './batch4/picross-blocks';
+import { sprinklerPots, sprinklerRocks } from './batch4/sprinkler-cover';
 import { games } from '../registry';
 import { gameLocales, getGameLocaleCopy, type GameLocale } from '../../composables/useGameLocale';
 
@@ -183,12 +186,15 @@ describe('fourth spatial game batch', () => {
   });
   it('sum pyramid has one completion for exposed clues', () => {
     const completions: number[][] = [];
+    const [v0, , v2, v3, , , v6, , , v9] = sumPyramidInitial;
+    const valid = (vals: number[]) =>
+      sumPyramidRows.slice(1).every((row, y) => row.every((i, x) => vals[i] === vals[sumPyramidRows[y][x]] + vals[sumPyramidRows[y][x + 1]]));
     for (let a = 0; a <= 20; a++)
       for (let b = 0; b <= 20; b++)
         for (let c = 0; c <= 20; c++)
           for (let d = 0; d <= 20; d++)
             for (let e = 0; e <= 20; e++)
-              if (2 + a === b && a + 4 === c && 4 + 5 === 9 && b + c === d && c + 9 === e && d + e === 28)
+              if (valid([v0, a, v2, v3, b, c, v6, d, e, v9]))
                 completions.push([a, b, c, d, e]);
     expect(completions).toEqual([[3, 5, 7, 12, 16]]);
     expect(replay('sum-pyramid', spatialSolutions4['sum-pyramid']).won()).toBe(true);
@@ -242,7 +248,7 @@ describe('fourth spatial game batch', () => {
     expect(replay('robot-program', spatialSolutions4['robot-program']).won()).toBe(true);
   });
   it('picross clues have one solution by exhaustive enumeration', () => {
-    const target = ['#####', '#.#.#', '###..', '..###', '#..#.'];
+    const target = picrossSolution;
     const runs = (line: string) =>
       line
         .split(/\.+/)
@@ -279,7 +285,7 @@ describe('fourth spatial game batch', () => {
     expect(replay('queen-towers', spatialSolutions4['queen-towers']).won()).toBe(true);
   });
   it('sprinkler covers have one or two three-unit solutions and no two-unit solution', () => {
-    const pots = [2, 9, 11, 12, 16, 18, 25, 30, 35], rocks = [13, 15, 17, 27, 32];
+    const pots = sprinklerPots, rocks = sprinklerRocks;
     const coverage = (i: number) => {
       const out = new Set([i]);
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {

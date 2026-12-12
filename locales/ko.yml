@@ -1023,6 +1023,7 @@ tools:
     balance: "잔액"
     errors:
       invalidInput: "올바른 범위의 값을 입력하세요."
+      months: "상환 기간은 1개월에서 600개월 사이로 입력하세요."
 
   savings-interest-calculator:
     title: "예금·적금 이자 계산기"
