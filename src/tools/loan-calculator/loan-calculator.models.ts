@@ -38,3 +38,15 @@ export function calculateLoan(principal: number, rate: number, months: number, m
   });
   return { monthlyPayment: schedule[0].payment, totalInterest, totalRepayment: principal + totalInterest, schedule };
 }
+
+export function evaluateLoan(principal: number, rate: number, months: number, method: LoanMethod) {
+  try {
+    return { result: calculateLoan(principal, rate, months, method), error: null as string | null };
+  }
+  catch (e) {
+    return {
+      result: null,
+      error: e instanceof Error ? e.message : 'tools.loan-calculator.errors.invalidInput',
+    };
+  }
+}

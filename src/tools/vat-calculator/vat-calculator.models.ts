@@ -17,9 +17,19 @@ export function calculateVat(lines: string, mode: VatMode, rate: number, roundin
   if (!amounts.length) {
     throw new Error('tools.vat-calculator.errors.invalidInput');
   }
-  const round = (n: number) => (rounding === 'floor' ? Math.floor(n) : Math.round(n));
+  const normalizedRate = rate.toFixed(10).replace(/\.?0+$/, '');
+  const dotIndex = normalizedRate.indexOf('.');
+  const decimals = dotIndex >= 0 ? normalizedRate.length - dotIndex - 1 : 0;
+  const scale = 10n ** BigInt(decimals);
+  const rateInt = BigInt(normalizedRate.replace('.', ''));
+  const divide = (num: bigint, den: bigint) =>
+    rounding === 'floor' ? Number(num / den) : Number((num * 2n + den) / (2n * den));
   const rows = amounts.map((amount) => {
-    const vat = mode === 'supplyToTotal' ? round((amount * rate) / 100) : round((amount * rate) / (100 + rate));
+    const amountBig = BigInt(amount);
+    const vat
+      = mode === 'supplyToTotal'
+        ? divide(amountBig * rateInt, 100n * scale)
+        : divide(amountBig * rateInt, 100n * scale + rateInt);
     const supply = mode === 'supplyToTotal' ? amount : amount - vat;
     return { supply, vat, total: supply + vat };
   });

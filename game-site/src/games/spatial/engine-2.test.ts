@@ -45,4 +45,37 @@ describe('second spatial game batch', () => {
     for (let i = 0; i < 10; i++) flood.play(i % 2 ? 'R' : 'Y');
     expect(flood.lost?.()).toBe(true);
   });
+
+  it('fix-laser-path', () => {
+    const beamBlocks = (game: ReturnType<typeof creators['laser-relay']>) =>
+      game.blocks().filter((b) => b.color === '#f6df77');
+    const initial = creators['laser-relay']();
+    const initialBeam = beamBlocks(initial);
+    expect(initialBeam.some((b) => b.x > 3), 'fail fix-laser-path').toBe(false);
+
+    const once = creators['laser-relay']();
+    for (const action of once.actions()) once.play(action);
+    expect(once.won(), 'fail fix-laser-path').toBe(false);
+    expect(beamBlocks(once).some((b) => b.y < 1), 'fail fix-laser-path').toBe(true);
+
+    const solved = creators['laser-relay']();
+    for (const move of spatialSolutions['laser-relay']) solved.play(move);
+    expect(solved.won(), 'fail fix-laser-path').toBe(true);
+    expect(beamBlocks(solved).some((b) => b.x > 3), 'fail fix-laser-path').toBe(true);
+  });
+
+  it('fix-pipe-connect', () => {
+    const once = creators['pipe-link']();
+    for (const action of once.actions()) once.play(action);
+    expect(once.won(), 'fail fix-pipe-connect').toBe(false);
+
+    const firstRowOnly = creators['pipe-link']();
+    for (const move of ['1', '2', '3', '4']) firstRowOnly.play(move);
+    expect(firstRowOnly.won(), 'fail fix-pipe-connect').toBe(false);
+
+    const solved = creators['pipe-link']();
+    for (const move of spatialSolutions['pipe-link']) solved.play(move);
+    expect(solved.won(), 'fail fix-pipe-connect').toBe(true);
+    expect(solved.blocks().filter((b) => b.color === '#47b7d2').length, 'fail fix-pipe-connect').toBeGreaterThanOrEqual(5);
+  });
 });

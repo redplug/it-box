@@ -1019,6 +1019,7 @@ tools:
     balance: 'Balance'
     errors:
       invalidInput: 'Enter valid values within supported ranges.'
+      months: 'Enter a term between 1 and 600 months.'
 
   savings-interest-calculator:
     title: 'Savings Interest Calculator'

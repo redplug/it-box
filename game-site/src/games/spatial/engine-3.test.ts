@@ -180,6 +180,17 @@ describe('third spatial game batch', () => {
     expect(game.lost?.()).toBe(true);
   });
 
+  it('fix-cube-count-info', () => {
+    const game = creators['cube-count']();
+    for (let round = 0; round < 5; round++) {
+      expect(game.info(), 'fail fix-cube-count-info').not.toContain('정답');
+      const answer = String(game.blocks().length);
+      game.play(answer);
+    }
+    expect(game.won(), 'fail fix-cube-count-info').toBe(true);
+    expect(game.info(), 'fail fix-cube-count-info').toContain('정답');
+  });
+
   it('shadow-match target needs at least three axis turns by BFS', () => {
     type Cube = [number, number, number];
     const rotate = (shape: Cube[], axis: string): Cube[] =>
