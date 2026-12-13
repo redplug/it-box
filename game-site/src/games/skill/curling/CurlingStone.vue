@@ -161,6 +161,7 @@ function onPointerUp() {
 }
 
 function onPointerCancel() {
+  if (!dragStart) return;
   dragStart = null;
   dragCancelled = false;
   if (dragStartAim) {

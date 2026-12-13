@@ -164,6 +164,14 @@ function onPointerUp(e: PointerEvent) {
   commitCut(startPt.x, startPt.y, pt.x, pt.y);
 }
 
+function onPointerCancel() {
+  if (!dragStart) return;
+  dragStart = null;
+  run.cut = null;
+  hasCutLine.value = false;
+  draw();
+}
+
 function onKeyDown(e: KeyboardEvent) {
   if (isRecordControl(e) || status.value !== 'playing') return;
   if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -229,7 +237,7 @@ onBeforeUnmount(() => {
         @pointerdown="onPointerDown"
         @pointermove="onPointerMove"
         @pointerup="onPointerUp"
-        @pointercancel="onPointerUp"
+        @pointercancel="onPointerCancel"
       />
       <div class="skill-hud">
         {{ copy.shape }}: {{ shapeIndex + 1 }}/{{ TOTAL_SHAPES }}
