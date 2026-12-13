@@ -19,6 +19,7 @@ const MIN_LAUNCH_SPEED = 2.0;
 export interface CurlingRun {
   stones: { x: number; y: number; vx: number; vy: number }[];
   movingIndex: number | null;
+  simulating: boolean;
   throwsUsed: number;
   outCount: number;
   aim: { dx: number; dy: number; power: number } | null;
@@ -30,6 +31,7 @@ export function createRun(): CurlingRun {
   return {
     stones: [],
     movingIndex: null,
+    simulating: false,
     throwsUsed: 0,
     outCount: 0,
     aim: { dx: 0, dy: 1, power: 0.65 },
@@ -39,7 +41,7 @@ export function createRun(): CurlingRun {
 }
 
 export function setAim(run: CurlingRun, dx: number, dy: number, power: number): void {
-  if (run.finished || run.movingIndex !== null) return;
+  if (run.finished || run.simulating) return;
   const len = Math.hypot(dx, dy) || 1;
   const ndx = dx / len;
   const ndy = Math.max(0.2, dy / len);
@@ -52,7 +54,7 @@ export function setAim(run: CurlingRun, dx: number, dy: number, power: number): 
 }
 
 export function releaseThrow(run: CurlingRun): boolean {
-  if (run.finished || run.movingIndex !== null || !run.aim) return false;
+  if (run.finished || run.simulating || !run.aim) return false;
   const speed = MIN_LAUNCH_SPEED + run.aim.power * (MAX_LAUNCH_SPEED - MIN_LAUNCH_SPEED);
   run.stones.push({
     x: START_X,
@@ -61,6 +63,7 @@ export function releaseThrow(run: CurlingRun): boolean {
     vy: run.aim.dy * speed,
   });
   run.movingIndex = run.stones.length - 1;
+  run.simulating = true;
   run.throwsUsed += 1;
   return true;
 }
@@ -131,6 +134,7 @@ function stepFixed(run: CurlingRun, dt: number): void {
       s.vy = 0;
     }
     run.movingIndex = null;
+    run.simulating = false;
     if (run.throwsUsed >= TOTAL_THROWS) {
       run.finished = true;
       run.aim = null;
@@ -139,9 +143,9 @@ function stepFixed(run: CurlingRun, dt: number): void {
 }
 
 export function advance(run: CurlingRun, dtSeconds: number): void {
-  if (run.finished || run.movingIndex === null) return;
+  if (run.finished || !run.simulating) return;
   run.accumulator += Math.min(0.1, Math.max(0, dtSeconds));
-  while (run.accumulator >= FIXED_DT && !run.finished && run.movingIndex !== null) {
+  while (run.accumulator >= FIXED_DT && !run.finished && run.simulating) {
     stepFixed(run, FIXED_DT);
     run.accumulator -= FIXED_DT;
   }
@@ -163,6 +167,6 @@ export function toSceneState(run: CurlingRun): CurlingState {
     moving: run.movingIndex !== null && run.stones[run.movingIndex]
       ? { x: run.stones[run.movingIndex].x, y: run.stones[run.movingIndex].y }
       : null,
-    aim: run.movingIndex === null && !run.finished ? run.aim : null,
+    aim: !run.simulating && !run.finished ? run.aim : null,
   };
 }

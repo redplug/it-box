@@ -53,6 +53,7 @@ const arena = ref<HTMLElement>();
 const status = ref<'ready' | 'playing' | 'done'>('ready');
 const throwsUsed = ref(0);
 const scoreMm = ref(0);
+const simulating = ref(false);
 const available = ref(true);
 
 let run = createRun();
@@ -61,6 +62,7 @@ let previous: number | undefined;
 let context: CanvasRenderingContext2D | null = null;
 let observer: ResizeObserver | undefined;
 let dragStart: { x: number; y: number } | null = null;
+let dragCancelled = false;
 
 function draw() {
   const el = canvas.value;
@@ -86,6 +88,7 @@ function tick(time: number) {
   const dt = Math.min(0.05, (time - (previous ?? time)) / 1000);
   previous = time;
   advance(run, dt);
+  simulating.value = run.simulating;
   scoreMm.value = computeScore(run);
   draw();
   if (run.finished) {
@@ -102,6 +105,7 @@ async function start() {
   run = createRun();
   throwsUsed.value = 0;
   scoreMm.value = 0;
+  simulating.value = false;
   status.value = 'playing';
   previous = undefined;
   draw();
@@ -114,26 +118,34 @@ function doThrow() {
   if (status.value !== 'playing') return;
   if (releaseThrow(run)) {
     throwsUsed.value = run.throwsUsed;
+    simulating.value = run.simulating;
     draw();
   }
 }
 
 function onPointerDown(e: PointerEvent) {
-  if (status.value !== 'playing' || run.movingIndex !== null) return;
+  if (status.value !== 'playing' || run.simulating) return;
   const rect = canvas.value?.getBoundingClientRect();
   if (!rect) return;
   dragStart = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  dragCancelled = false;
   (e.target as HTMLElement)?.setPointerCapture?.(e.pointerId);
 }
 
 function onPointerMove(e: PointerEvent) {
-  if (!dragStart || status.value !== 'playing' || run.movingIndex !== null) return;
+  if (!dragStart || status.value !== 'playing' || run.simulating) return;
   const rect = canvas.value?.getBoundingClientRect();
   if (!rect) return;
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
-  const dx = (x - dragStart.x) / Math.max(120, rect.width * 0.45);
-  const dy = (dragStart.y - y) / Math.max(120, rect.height * 0.45);
+  const dyPx = dragStart.y - y;
+  if (dyPx <= 8) {
+    dragCancelled = true;
+    return;
+  }
+  dragCancelled = false;
+  const dx = (x - dragStart.x) / Math.max(480, rect.width * 1.4);
+  const dy = dyPx / Math.max(120, rect.height * 0.45);
   const power = Math.min(1, Math.max(0.1, Math.hypot(dx, dy)));
   setAim(run, dx, Math.max(0.25, dy), power);
   draw();
@@ -142,7 +154,10 @@ function onPointerMove(e: PointerEvent) {
 function onPointerUp() {
   if (!dragStart) return;
   dragStart = null;
-  doThrow();
+  if (!dragCancelled) {
+    doThrow();
+  }
+  dragCancelled = false;
 }
 
 function onKeyDown(e: KeyboardEvent) {
@@ -151,11 +166,11 @@ function onKeyDown(e: KeyboardEvent) {
   if (!run.aim) return;
   if (e.key === 'ArrowLeft') {
     e.preventDefault();
-    setAim(run, run.aim.dx - 0.05, run.aim.dy, run.aim.power);
+    setAim(run, run.aim.dx - 0.015, run.aim.dy, run.aim.power);
     draw();
   } else if (e.key === 'ArrowRight') {
     e.preventDefault();
-    setAim(run, run.aim.dx + 0.05, run.aim.dy, run.aim.power);
+    setAim(run, run.aim.dx + 0.015, run.aim.dy, run.aim.power);
     draw();
   } else if (e.key === 'ArrowUp') {
     e.preventDefault();
@@ -221,7 +236,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="skill-actions">
-      <button type="button" :disabled="status !== 'playing' || run.movingIndex !== null" @click="doThrow">
+      <button type="button" :disabled="status !== 'playing' || simulating" @click="doThrow">
         {{ copy.throwBtn }}
       </button>
     </div>

@@ -27,9 +27,12 @@ export function drawScene(
   ctx.closePath();
   ctx.fill();
 
-  const scale = Math.max(4.5, width / 65);
+  const baseScale = Math.max(4.5, width / 65);
+  const slopeY = state.x >= 0 ? -0.6 * state.x : -0.55 * state.x;
+  const dy = Math.max(1, state.y - slopeY);
+  const scale = Math.min(baseScale, (height * 0.72) / dy);
   const camX = state.x + 10;
-  const camY = state.y - 2;
+  const camY = (state.y + slopeY) * 0.5;
   const toScreen = (wx: number, wy: number): [number, number] => [
     width * 0.35 + (wx - camX) * scale,
     height * 0.48 - (wy - camY) * scale,
@@ -57,7 +60,7 @@ export function drawScene(
   ctx.stroke();
 
   // Landing slope: y = -0.6 * x for x >= 0
-  const slopeEnd = 160;
+  const slopeEnd = Math.max(260, Math.ceil(state.x + 80));
   const [lx0, ly0] = toScreen(0, 0);
   const [lx1, ly1] = toScreen(slopeEnd, -0.6 * slopeEnd);
 
@@ -83,7 +86,7 @@ export function drawScene(
   // Distance markers every 20m
   ctx.font = '600 11px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'center';
-  for (let d = 20; d <= 140; d += 20) {
+  for (let d = 20; d <= slopeEnd - 20; d += 20) {
     const [mx, my] = toScreen(d, -0.6 * d);
     if (mx < -20 || mx > width + 20) continue;
     ctx.strokeStyle = d >= 80 ? '#ffc18a' : '#576587';

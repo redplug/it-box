@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { finishRound, isRecordControl } from '../../../composables/useGameRecords';
 import { useGameLocale } from '../../../composables/useGameLocale';
-import { TOTAL_SHAPES, applyCut, createRun, nextShape, toSceneState } from './engine';
+import { FIXED_PRISMS, TOTAL_SHAPES, applyCut, createRun, nextShape, toSceneState } from './engine';
 import { drawScene, toWorld } from './scene';
 import '../skill.css';
 
@@ -62,6 +62,7 @@ const status = ref<'ready' | 'playing' | 'done'>('ready');
 const shapeIndex = ref(0);
 const lastErrorBp = ref<number | null>(null);
 const totalErrorBp = ref(0);
+const hasCutLine = ref(false);
 const available = ref(true);
 
 let run = createRun();
@@ -90,6 +91,7 @@ async function start() {
   shapeIndex.value = 0;
   lastErrorBp.value = null;
   totalErrorBp.value = 0;
+  hasCutLine.value = false;
   keyCutX = 0;
   status.value = 'playing';
   draw();
@@ -113,6 +115,7 @@ function advanceShape() {
   if (nextShape(run)) {
     shapeIndex.value = run.index;
     lastErrorBp.value = null;
+    hasCutLine.value = false;
     keyCutX = 0;
     draw();
   }
@@ -122,7 +125,8 @@ function pointerWorld(e: PointerEvent) {
   const el = canvas.value;
   if (!el) return null;
   const rect = el.getBoundingClientRect();
-  return toWorld(e.clientX - rect.left, e.clientY - rect.top, rect.width, rect.height);
+  const depth = FIXED_PRISMS[run.index]?.depth ?? 0.35;
+  return toWorld(e.clientX - rect.left, e.clientY - rect.top, rect.width, rect.height, depth);
 }
 
 function onPointerDown(e: PointerEvent) {
@@ -139,6 +143,9 @@ function onPointerMove(e: PointerEvent) {
   if (!dragStart || status.value !== 'playing' || run.errorBp !== null) return;
   const pt = pointerWorld(e);
   if (!pt) return;
+  if (Math.hypot(pt.x - dragStart.x, pt.y - dragStart.y) > 0.02) {
+    hasCutLine.value = true;
+  }
   run.cut = { x1: dragStart.x, y1: dragStart.y, x2: pt.x, y2: pt.y };
   draw();
 }
@@ -148,6 +155,12 @@ function onPointerUp(e: PointerEvent) {
   const pt = pointerWorld(e) ?? dragStart;
   const startPt = dragStart;
   dragStart = null;
+  if (Math.hypot(pt.x - startPt.x, pt.y - startPt.y) <= 0.02) {
+    run.cut = null;
+    hasCutLine.value = false;
+    draw();
+    return;
+  }
   commitCut(startPt.x, startPt.y, pt.x, pt.y);
 }
 
@@ -158,6 +171,7 @@ function onKeyDown(e: KeyboardEvent) {
     e.preventDefault();
     keyCutX = Math.max(-0.8, keyCutX - 0.05);
     if (run.errorBp === null) {
+      hasCutLine.value = true;
       run.cut = { x1: keyCutX, y1: -1.2, x2: keyCutX, y2: 1.2 };
       draw();
     }
@@ -165,13 +179,17 @@ function onKeyDown(e: KeyboardEvent) {
     e.preventDefault();
     keyCutX = Math.min(0.8, keyCutX + 0.05);
     if (run.errorBp === null) {
+      hasCutLine.value = true;
       run.cut = { x1: keyCutX, y1: -1.2, x2: keyCutX, y2: 1.2 };
       draw();
     }
   } else if (e.key === ' ' || e.key === 'Enter') {
     e.preventDefault();
-    if (run.errorBp === null) commitCut(keyCutX, -1.2, keyCutX, 1.2);
-    else advanceShape();
+    if (run.errorBp === null) {
+      if (hasCutLine.value) commitCut(keyCutX, -1.2, keyCutX, 1.2);
+    } else {
+      advanceShape();
+    }
   }
 }
 
@@ -236,7 +254,7 @@ onBeforeUnmount(() => {
       <button
         v-else
         type="button"
-        :disabled="status !== 'playing' || lastErrorBp !== null"
+        :disabled="status !== 'playing' || lastErrorBp !== null || !hasCutLine"
         @click="commitCut(keyCutX, -1.2, keyCutX, 1.2)"
       >
         {{ copy.cutBtn }}

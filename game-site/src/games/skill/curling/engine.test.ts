@@ -50,4 +50,27 @@ describe('skill-engines curling-stone', () => {
     ]);
     expect(a).not.toBe(b);
   });
+
+  it('always finishes 3 throws even when colliding stones leave the sheet', () => {
+    let seed = 123456789;
+    const next = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let trial = 0; trial < 30; trial++) {
+      const run = createRun();
+      for (let t = 0; t < 3; t++) {
+        const dx = (next() - 0.5) * 0.4;
+        const dy = 0.5 + next() * 0.5;
+        const power = 0.2 + next() * 0.8;
+        setAim(run, dx, dy, power);
+        expect(releaseThrow(run)).toBe(true);
+        for (let step = 0; step < 1200 && run.simulating; step++) {
+          advance(run, 1 / 60);
+        }
+        expect(run.simulating).toBe(false);
+      }
+      expect(run.finished).toBe(true);
+    }
+  });
 });

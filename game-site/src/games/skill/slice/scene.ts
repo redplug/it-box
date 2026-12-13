@@ -16,8 +16,9 @@ export function toWorld(
   py: number,
   width: number,
   height: number,
+  depth = 0.35,
 ): { x: number; y: number } {
-  const { cx, cy, scale, ySquash, depthPx } = getProjection(width, height);
+  const { cx, cy, scale, ySquash, depthPx } = getProjection(width, height, depth);
   return {
     x: (px - cx) / scale,
     y: (py - (cy - depthPx)) / (scale * ySquash),

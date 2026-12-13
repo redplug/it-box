@@ -8,6 +8,10 @@ const skillGames = [
   'slice-master',
 ] as const;
 
+test.beforeEach(async ({ page }) => {
+  await page.route('**/_vercel/**', (route) => route.fulfill({ status: 204, body: '' }));
+});
+
 for (const slug of skillGames) {
   test(`${slug} plays a round at 360x780 without horizontal scroll or console errors`, async ({ page }) => {
     const errors: string[] = [];
@@ -26,12 +30,37 @@ for (const slug of skillGames) {
     await page.locator('.skill-overlay button').click();
 
     if (slug === 'curling-stone') {
-      for (let i = 0; i < 3; i++) {
+      const canvasBox = await page.locator('.skill-arena canvas').boundingBox();
+      expect(canvasBox).not.toBeNull();
+      // Dragging downward cancels throw
+      await page.mouse.move(canvasBox!.x + canvasBox!.width / 2, canvasBox!.y + canvasBox!.height * 0.4);
+      await page.mouse.down();
+      await page.mouse.move(canvasBox!.x + canvasBox!.width / 2, canvasBox!.y + canvasBox!.height * 0.7);
+      await page.mouse.up();
+      await expect(page.locator('.skill-hud')).toContainText('0/3');
+
+      // Dragging upward with 30px horizontal drift throws
+      await page.mouse.move(canvasBox!.x + canvasBox!.width / 2, canvasBox!.y + canvasBox!.height * 0.7);
+      await page.mouse.down();
+      await page.mouse.move(canvasBox!.x + canvasBox!.width / 2 + 30, canvasBox!.y + canvasBox!.height * 0.3);
+      await page.mouse.up();
+
+      for (let i = 1; i < 3; i++) {
         const throwBtn = page.getByRole('button', { name: '투구' });
         await expect(throwBtn).toBeEnabled({ timeout: 10000 });
         await throwBtn.click();
       }
     } else if (slug === 'tightrope') {
+      const leftBtn = page.locator('.skill-actions button').first();
+      const rightBtn = page.locator('.skill-actions button').last();
+      await expect(leftBtn).toBeVisible();
+      await expect(rightBtn).toBeVisible();
+      const leftBox = await leftBtn.boundingBox();
+      const rightBox = await rightBtn.boundingBox();
+      expect(leftBox).not.toBeNull();
+      expect(rightBox).not.toBeNull();
+      expect(leftBox!.y + leftBox!.height).toBeLessThanOrEqual(780);
+      expect(rightBox!.y + rightBox!.height).toBeLessThanOrEqual(780);
       // Wait for gusts to topple the walker
       await expect(page.locator('#game-result-title')).toBeVisible({ timeout: 15000 });
     } else if (slug === 'wind-archery') {
@@ -43,7 +72,11 @@ for (const slug of skillGames) {
       await expect(page.locator('#game-result-title')).toBeVisible({ timeout: 15000 });
     } else if (slug === 'slice-master') {
       for (let i = 0; i < 5; i++) {
-        await page.getByRole('button', { name: '자르기' }).click();
+        const cutBtn = page.getByRole('button', { name: '자르기' });
+        await expect(cutBtn).toBeDisabled();
+        await page.keyboard.press('ArrowLeft');
+        await expect(cutBtn).toBeEnabled();
+        await cutBtn.click();
         if (i < 4) await page.getByRole('button', { name: '다음 도형' }).click();
       }
     }
@@ -79,6 +112,7 @@ test('shows all-time rank outside top 10 with mocked /api/game-records', async (
   await page.goto('/games/slice-master');
   await page.locator('.skill-overlay button').click();
   for (let i = 0; i < 5; i++) {
+    await page.keyboard.press('ArrowLeft');
     await page.getByRole('button', { name: '자르기' }).click();
     if (i < 4) await page.getByRole('button', { name: '다음 도형' }).click();
   }

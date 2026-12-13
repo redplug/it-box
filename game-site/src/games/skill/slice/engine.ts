@@ -7,49 +7,54 @@ export interface Pt {
 
 export const FIXED_PRISMS: ReadonlyArray<{ polygon: Pt[]; depth: number }> = [
   {
+    // Tilted asymmetric quadrilateral shifted right & up
     polygon: [
-      { x: -0.75, y: -0.55 },
-      { x: 0.75, y: -0.55 },
-      { x: 0.75, y: 0.55 },
-      { x: -0.75, y: 0.55 },
+      { x: -0.35, y: -0.75 },
+      { x: 0.78, y: -0.45 },
+      { x: 0.9, y: 0.35 },
+      { x: -0.15, y: 0.55 },
     ],
     depth: 0.35,
   },
   {
+    // Skewed triangle shifted left & down
     polygon: [
-      { x: 0, y: -0.85 },
-      { x: 0.85, y: 0.65 },
-      { x: -0.85, y: 0.65 },
+      { x: -0.65, y: -0.72 },
+      { x: 0.62, y: 0.22 },
+      { x: -0.52, y: 0.85 },
     ],
     depth: 0.38,
   },
   {
+    // Asymmetric pentagon shifted right & down
     polygon: [
-      { x: -0.55, y: -0.7 },
-      { x: 0.65, y: -0.5 },
-      { x: 0.8, y: 0.45 },
-      { x: -0.1, y: 0.8 },
-      { x: -0.8, y: 0.2 },
+      { x: -0.25, y: -0.55 },
+      { x: 0.68, y: -0.32 },
+      { x: 0.92, y: 0.42 },
+      { x: 0.25, y: 0.88 },
+      { x: -0.48, y: 0.38 },
     ],
     depth: 0.34,
   },
   {
+    // Asymmetric hexagon shifted left & up
     polygon: [
-      { x: -0.45, y: -0.75 },
-      { x: 0.45, y: -0.75 },
-      { x: 0.85, y: 0 },
-      { x: 0.45, y: 0.75 },
-      { x: -0.45, y: 0.75 },
-      { x: -0.85, y: 0 },
+      { x: -0.75, y: -0.78 },
+      { x: 0.18, y: -0.82 },
+      { x: 0.52, y: -0.18 },
+      { x: 0.22, y: 0.52 },
+      { x: -0.58, y: 0.48 },
+      { x: -0.88, y: -0.15 },
     ],
     depth: 0.36,
   },
   {
+    // Steeply angled trapezoid shifted right
     polygon: [
-      { x: -0.4, y: -0.65 },
-      { x: 0.55, y: -0.65 },
-      { x: 0.9, y: 0.65 },
-      { x: -0.85, y: 0.65 },
+      { x: -0.18, y: -0.78 },
+      { x: 0.72, y: -0.62 },
+      { x: 0.88, y: 0.68 },
+      { x: -0.32, y: 0.48 },
     ],
     depth: 0.4,
   },
