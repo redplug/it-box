@@ -157,6 +157,11 @@ function onPointerUp() {
   dragCancelled = false;
 }
 
+function onPointerCancel() {
+  dragStart = null;
+  dragCancelled = false;
+}
+
 function onKeyDown(e: KeyboardEvent) {
   if (isRecordControl(e) || status.value !== 'playing') return;
   if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -220,7 +225,7 @@ onBeforeUnmount(() => {
         @pointerdown="onPointerDown"
         @pointermove="onPointerMove"
         @pointerup="onPointerUp"
-        @pointercancel="onPointerUp"
+        @pointercancel="onPointerCancel"
       />
       <div class="skill-hud">
         {{ copy.throws }}: {{ throwsUsed }}/{{ TOTAL_THROWS }} · {{ copy.score }}: {{ scoreMm.toLocaleString(locale) }} mm
