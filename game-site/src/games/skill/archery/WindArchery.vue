@@ -142,6 +142,12 @@ function onPointerUp() {
   doShoot();
 }
 
+function onPointerCancel() {
+  if (!run.drawing) return;
+  run.drawing = false;
+  draw();
+}
+
 function onKeyDown(e: KeyboardEvent) {
   if (isRecordControl(e) || status.value !== 'playing' || run.finished) return;
   if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -201,7 +207,7 @@ onBeforeUnmount(() => {
         @pointerdown="onPointerDown"
         @pointermove="onPointerMove"
         @pointerup="onPointerUp"
-        @pointercancel="onPointerUp"
+        @pointercancel="onPointerCancel"
       />
       <div class="skill-hud">
         {{ copy.arrows }}: {{ arrowsUsed }}/{{ TOTAL_ARROWS }} · {{ copy.score }}: {{ scoreMm.toLocaleString(locale) }} mm

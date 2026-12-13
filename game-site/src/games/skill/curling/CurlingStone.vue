@@ -62,6 +62,7 @@ let previous: number | undefined;
 let context: CanvasRenderingContext2D | null = null;
 let observer: ResizeObserver | undefined;
 let dragStart: { x: number; y: number } | null = null;
+let dragStartAim: typeof run.aim = null;
 let dragCancelled = false;
 
 function draw() {
@@ -128,7 +129,8 @@ function onPointerDown(e: PointerEvent) {
   const rect = canvas.value?.getBoundingClientRect();
   if (!rect) return;
   dragStart = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-  dragCancelled = false;
+  dragStartAim = run.aim ? { ...run.aim } : null;
+  dragCancelled = true;
   (e.target as HTMLElement)?.setPointerCapture?.(e.pointerId);
 }
 
@@ -138,24 +140,37 @@ function onPointerMove(e: PointerEvent) {
   if (!rect) return;
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
-  const dyPx = dragStart.y - y;
-  if (dyPx <= 8) {
+  const aim = mapDragToAim(x - dragStart.x, dragStart.y - y, rect.height);
+  if (!aim) {
     dragCancelled = true;
     return;
   }
   dragCancelled = false;
-  const { dx, dy, power } = mapDragToAim(x - dragStart.x, dyPx, rect.height);
-  setAim(run, dx, dy, power);
+  setAim(run, aim.dx, aim.dy, aim.power);
   draw();
 }
 
 function onPointerUp() {
   if (!dragStart) return;
   dragStart = null;
+  dragStartAim = null;
   if (!dragCancelled) {
     doThrow();
   }
   dragCancelled = false;
+}
+
+function onPointerCancel() {
+  if (!dragStart) return;
+  dragStart = null;
+  dragCancelled = false;
+  if (dragStartAim) {
+    setAim(run, dragStartAim.dx, dragStartAim.dy, dragStartAim.power);
+    dragStartAim = null;
+  } else {
+    run.aim = null;
+  }
+  draw();
 }
 
 function onKeyDown(e: KeyboardEvent) {
@@ -221,7 +236,7 @@ onBeforeUnmount(() => {
         @pointerdown="onPointerDown"
         @pointermove="onPointerMove"
         @pointerup="onPointerUp"
-        @pointercancel="onPointerUp"
+        @pointercancel="onPointerCancel"
       />
       <div class="skill-hud">
         {{ copy.throws }}: {{ throwsUsed }}/{{ TOTAL_THROWS }} · {{ copy.score }}: {{ scoreMm.toLocaleString(locale) }} mm

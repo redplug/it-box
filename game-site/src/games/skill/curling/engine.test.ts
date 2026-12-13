@@ -78,7 +78,9 @@ describe('skill-engines curling-stone', () => {
     for (let dyPx = 60; dyPx <= 130; dyPx += 10) {
       for (let dxPx = -30; dxPx <= 30; dxPx += 10) {
         const run = createRun();
-        const { dx, dy, power } = mapDragToAim(dxPx, dyPx, 288);
+        const aim = mapDragToAim(dxPx, dyPx, 288);
+        expect(aim).not.toBeNull();
+        const { dx, dy, power } = aim!;
         setAim(run, dx, dy, power);
         releaseThrow(run);
         for (let step = 0; step < 1200 && run.simulating; step++) {
@@ -88,5 +90,12 @@ describe('skill-engines curling-stone', () => {
         expect(Math.abs(run.stones[0].x)).toBeLessThan(2);
       }
     }
+  });
+
+  it('rejects drags with less than 20px upward movement', () => {
+    expect(mapDragToAim(0, 0, 288)).toBeNull();
+    expect(mapDragToAim(10, 19.9, 288)).toBeNull();
+    expect(mapDragToAim(0, -15, 288)).toBeNull();
+    expect(mapDragToAim(0, 20, 288)).not.toBeNull();
   });
 });
