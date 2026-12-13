@@ -128,7 +128,7 @@ function onPointerDown(e: PointerEvent) {
   const rect = canvas.value?.getBoundingClientRect();
   if (!rect) return;
   dragStart = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-  dragCancelled = false;
+  dragCancelled = true;
   (e.target as HTMLElement)?.setPointerCapture?.(e.pointerId);
 }
 
@@ -138,14 +138,13 @@ function onPointerMove(e: PointerEvent) {
   if (!rect) return;
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
-  const dyPx = dragStart.y - y;
-  if (dyPx <= 8) {
+  const aim = mapDragToAim(x - dragStart.x, dragStart.y - y, rect.height);
+  if (!aim) {
     dragCancelled = true;
     return;
   }
   dragCancelled = false;
-  const { dx, dy, power } = mapDragToAim(x - dragStart.x, dyPx, rect.height);
-  setAim(run, dx, dy, power);
+  setAim(run, aim.dx, aim.dy, aim.power);
   draw();
 }
 
