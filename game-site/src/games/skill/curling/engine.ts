@@ -44,7 +44,8 @@ export function mapDragToAim(
   dxPx: number,
   dyPx: number,
   rectHeight: number,
-): { dx: number; dy: number; power: number } {
+): { dx: number; dy: number; power: number } | null {
+  if (dyPx < 20) return null;
   const maxAngleRad = (8 * Math.PI) / 180;
   const angleRad = Math.max(-maxAngleRad, Math.min(maxAngleRad, (dxPx / 30) * ((2 * Math.PI) / 180)));
   const dx = Math.sin(angleRad);
