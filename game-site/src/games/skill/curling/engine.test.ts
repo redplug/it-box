@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advance, computeScore, createRun, releaseThrow, setAim } from './engine';
+import { advance, computeScore, createRun, mapDragToAim, releaseThrow, setAim } from './engine';
 
 function playThreeThrows(aims: Array<[number, number, number]>) {
   const run = createRun();
@@ -71,6 +71,22 @@ describe('skill-engines curling-stone', () => {
         expect(run.simulating).toBe(false);
       }
       expect(run.finished).toBe(true);
+    }
+  });
+
+  it('keeps stone inside sheet for 60..130px upward drag with ±30px horizontal offset on 328x288 canvas', () => {
+    for (let dyPx = 60; dyPx <= 130; dyPx += 10) {
+      for (let dxPx = -30; dxPx <= 30; dxPx += 10) {
+        const run = createRun();
+        const { dx, dy, power } = mapDragToAim(dxPx, dyPx, 288);
+        setAim(run, dx, dy, power);
+        releaseThrow(run);
+        for (let step = 0; step < 1200 && run.simulating; step++) {
+          advance(run, 1 / 60);
+        }
+        expect(run.outCount).toBe(0);
+        expect(Math.abs(run.stones[0].x)).toBeLessThan(2);
+      }
     }
   });
 });

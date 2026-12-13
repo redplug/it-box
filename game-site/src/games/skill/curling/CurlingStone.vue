@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { finishRound, isRecordControl } from '../../../composables/useGameRecords';
 import { useGameLocale } from '../../../composables/useGameLocale';
-import { TOTAL_THROWS, advance, computeScore, createRun, releaseThrow, setAim, toSceneState } from './engine';
+import { TOTAL_THROWS, advance, computeScore, createRun, mapDragToAim, releaseThrow, setAim, toSceneState } from './engine';
 import { drawScene } from './scene';
 import '../skill.css';
 
@@ -144,10 +144,8 @@ function onPointerMove(e: PointerEvent) {
     return;
   }
   dragCancelled = false;
-  const dx = (x - dragStart.x) / Math.max(480, rect.width * 1.4);
-  const dy = dyPx / Math.max(120, rect.height * 0.45);
-  const power = Math.min(1, Math.max(0.1, Math.hypot(dx, dy)));
-  setAim(run, dx, Math.max(0.25, dy), power);
+  const { dx, dy, power } = mapDragToAim(x - dragStart.x, dyPx, rect.height);
+  setAim(run, dx, dy, power);
   draw();
 }
 

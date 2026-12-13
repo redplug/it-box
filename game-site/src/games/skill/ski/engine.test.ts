@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { advance, computeScore, createRun, startInrun, triggerJump } from './engine';
+import { createSkiProjection } from './scene';
 
 function simulateJump(jumpAtX: number, holdFlightMs: number): number {
   const run = createRun();
@@ -33,5 +34,26 @@ describe('skill-engines ski-jump', () => {
     const a = simulateJump(-0.5, 1800);
     const b = simulateJump(-0.8, 1800);
     expect(a).not.toBe(b);
+  });
+
+  it('keeps entire skier below top-left HUD (y >= 56px) throughout flight and landing on 328x288', () => {
+    const run = createRun();
+    startInrun(run);
+    let jumped = false;
+    for (let ms = 0; ms < 14000 && run.phase !== 'landed'; ms += 10) {
+      if (!jumped && run.phase === 'inrun' && run.x >= -0.3) {
+        triggerJump(run);
+        jumped = true;
+      }
+      advance(run, 10, false);
+      if (jumped) {
+        const { skierSize, toScreen } = createSkiProjection(328, 288, run);
+        const [, sy] = toScreen(run.x, run.y);
+        const helmetTopY = sy - skierSize * 0.96;
+        expect(helmetTopY).toBeGreaterThanOrEqual(56);
+        expect(sy).toBeLessThanOrEqual(288);
+      }
+    }
+    expect(jumped).toBe(true);
   });
 });

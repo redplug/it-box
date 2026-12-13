@@ -40,6 +40,19 @@ export function createRun(): CurlingRun {
   };
 }
 
+export function mapDragToAim(
+  dxPx: number,
+  dyPx: number,
+  rectHeight: number,
+): { dx: number; dy: number; power: number } {
+  const maxAngleRad = (8 * Math.PI) / 180;
+  const angleRad = Math.max(-maxAngleRad, Math.min(maxAngleRad, (dxPx / 30) * ((2 * Math.PI) / 180)));
+  const dx = Math.sin(angleRad);
+  const dy = Math.cos(angleRad);
+  const power = Math.min(1, Math.max(0.1, dyPx / Math.max(185, rectHeight * 0.65)));
+  return { dx, dy, power };
+}
+
 export function setAim(run: CurlingRun, dx: number, dy: number, power: number): void {
   if (run.finished || run.simulating) return;
   const len = Math.hypot(dx, dy) || 1;
