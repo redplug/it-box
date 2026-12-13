@@ -62,6 +62,7 @@ let previous: number | undefined;
 let context: CanvasRenderingContext2D | null = null;
 let observer: ResizeObserver | undefined;
 let dragStart: { x: number; y: number } | null = null;
+let dragStartAim: typeof run.aim = null;
 let dragCancelled = false;
 
 function draw() {
@@ -128,6 +129,7 @@ function onPointerDown(e: PointerEvent) {
   const rect = canvas.value?.getBoundingClientRect();
   if (!rect) return;
   dragStart = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  dragStartAim = run.aim ? { ...run.aim } : null;
   dragCancelled = true;
   (e.target as HTMLElement)?.setPointerCapture?.(e.pointerId);
 }
@@ -151,6 +153,7 @@ function onPointerMove(e: PointerEvent) {
 function onPointerUp() {
   if (!dragStart) return;
   dragStart = null;
+  dragStartAim = null;
   if (!dragCancelled) {
     doThrow();
   }
@@ -160,6 +163,13 @@ function onPointerUp() {
 function onPointerCancel() {
   dragStart = null;
   dragCancelled = false;
+  if (dragStartAim) {
+    setAim(run, dragStartAim.dx, dragStartAim.dy, dragStartAim.power);
+    dragStartAim = null;
+  } else {
+    run.aim = null;
+  }
+  draw();
 }
 
 function onKeyDown(e: KeyboardEvent) {

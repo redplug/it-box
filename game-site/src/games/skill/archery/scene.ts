@@ -4,7 +4,7 @@ const TARGET_RADIUS = 0.61;
 
 function getProjection(width: number, height: number) {
   const cx = width * 0.5;
-  const cy = height * 0.54;
+  const cy = height * 0.48;
   const radiusPx = Math.max(width * 0.27, Math.min(width, height) * 0.28);
   const scale = radiusPx / TARGET_RADIUS;
   return { cx, cy, scale };
