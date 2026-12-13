@@ -435,6 +435,41 @@ export const games: GameDefinition[] = [
       'P1~P7을 선택하고 구간1~3에 놓으세요. 강 폭은 7·9·8이며 넘치는 배치는 거부됩니다. 회수는 마지막 판자를 되돌립니다.',
     component: () => import('./spatial/SpatialGame.vue'),
   },
+  {
+    slug: 'curling-stone',
+    dimension: '3d',
+    title: '컬링 스톤',
+    description: '빙판 위에서 방향과 힘을 조절해 3개의 스톤을 하우스 중심에 가깝게 보내세요.',
+    component: () => import('./skill/curling/CurlingStone.vue'),
+  },
+  {
+    slug: 'tightrope',
+    dimension: '3d',
+    title: '외줄타기',
+    description: '거세지는 돌풍 속에서 좌우 균형을 잡아 최대한 오래 버티세요.',
+    component: () => import('./skill/tightrope/Tightrope.vue'),
+  },
+  {
+    slug: 'wind-archery',
+    dimension: '3d',
+    title: '바람 양궁',
+    description: '흔들리는 조준과 바람을 계산해 5발의 화살을 과녁 중심에 꽂으세요.',
+    component: () => import('./skill/archery/WindArchery.vue'),
+  },
+  {
+    slug: 'ski-jump',
+    dimension: '3d',
+    title: '스키 점프',
+    description: '도약대 타이밍과 비행 자세를 조절해 최대한 멀리 날아가세요.',
+    component: () => import('./skill/ski/SkiJump.vue'),
+  },
+  {
+    slug: 'slice-master',
+    dimension: '3d',
+    title: '슬라이스 마스터',
+    description: '5개의 입체 도형을 직선 한 번으로 정확히 반으로 자르세요.',
+    component: () => import('./skill/slice/SliceMaster.vue'),
+  },
 ];
 
 export const gameGroups = (['3d', '2d'] as const).map((dimension) => ({
