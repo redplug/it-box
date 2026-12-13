@@ -19,6 +19,8 @@ interface Board {
 
 interface SubmissionResponse extends Player, Board {
   ranked: boolean;
+  rank?: number;
+  total?: number;
 }
 
 export const playerName = ref<string | null>(null);

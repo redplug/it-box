@@ -13,6 +13,7 @@ let requestVersion = 0;
 const loadFailed = ref(false);
 const pending = ref(false);
 const resultState = ref<'prompt' | 'skip' | 'saved' | 'outside' | 'failed'>('prompt');
+const rankInfo = ref<{ rank: number; total: number } | null>(null);
 const name = ref('');
 const comment = ref('');
 const validComment = computed(() => validRecordText(comment.value, 60));
@@ -70,6 +71,7 @@ async function refresh() {
 
 watch(result, async value => {
   resultState.value = 'prompt';
+  rankInfo.value = null;
   name.value = playerName.value || '';
   comment.value = '';
   pending.value = false;
@@ -91,7 +93,12 @@ async function save() {
   try {
     const data = await recordScore(completedRound, name.value, comment.value);
     await refresh();
-    if (result.value === completedRound) resultState.value = data.ranked ? 'saved' : 'outside';
+    if (result.value === completedRound) {
+      resultState.value = data.ranked ? 'saved' : 'outside';
+      rankInfo.value = typeof data.rank === 'number' && typeof data.total === 'number'
+        ? { rank: data.rank, total: data.total }
+        : null;
+    }
   } catch {
     if (result.value === completedRound) resultState.value = 'failed';
   } finally {
@@ -120,7 +127,10 @@ async function save() {
         </div>
         <p v-if="resultState === 'failed'" role="alert">{{ copy.failed }}</p>
       </form>
-      <p v-else-if="resultState !== 'skip'" role="status">{{ copy[resultState] }}</p>
+      <p v-else-if="resultState !== 'skip'" role="status">
+        {{ resultState === 'outside' && rule.rank ? copy.outsideRank : copy[resultState] }}
+        <template v-if="rankInfo"> · {{ copy.rankSummary(rankInfo.rank, rankInfo.total) }}</template>
+      </p>
     </section>
 
     <h2 id="scoreboard-title">{{ copy.leaderboard }}</h2>

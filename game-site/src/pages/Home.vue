@@ -30,7 +30,7 @@ const genres = ['arcade', 'puzzle', 'versus', 'skill'];
 function genre(slug: string) {
   if (['orbit-runner','lunar-descent','stack-dock','snake','breakout','flappy'].includes(slug)) return 'arcade';
   if (['tic-tac-toe','connect-four'].includes(slug)) return 'versus';
-  if (['reaction','typing'].includes(slug)) return 'skill';
+  if (['reaction','typing','curling-stone','tightrope','wind-archery','ski-jump','slice-master'].includes(slug)) return 'skill';
   return 'puzzle';
 }
 function option(key: string) {
