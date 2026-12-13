@@ -1,0 +1,61 @@
+.skill-game {
+  width: min(100%, 48rem);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.skill-game p,
+.skill-desc {
+  color: var(--muted-color);
+}
+
+.skill-arena {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid #576587;
+  overflow: hidden;
+  touch-action: none;
+  background: #0a1028;
+}
+
+.skill-arena canvas {
+  display: block;
+  width: 100%;
+  height: clamp(360px, 110vw, 520px);
+}
+
+.skill-hud {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(10, 16, 40, 0.78);
+  border: 1px solid #576587;
+  color: #f2fcff;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.skill-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 16, 40, 0.45);
+}
+
+.skill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+.skill-actions button {
+  min-width: 44px;
+  min-height: 44px;
+}
