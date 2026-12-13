@@ -21,7 +21,7 @@
 .skill-arena canvas {
   display: block;
   width: 100%;
-  height: clamp(360px, 110vw, 520px);
+  height: clamp(280px, 80vw, 480px);
 }
 
 .skill-hud {

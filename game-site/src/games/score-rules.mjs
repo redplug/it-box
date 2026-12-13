@@ -59,6 +59,11 @@ export const scoreRules = Object.freeze({
   sokoban: { unit: 'moves', lower: true, min: 1 },
   flappy: { unit: 'points', min: 0 },
   typing: { unit: 'points', min: 0, max: 100 },
+  'curling-stone': { unit: 'mm', lower: true, min: 0, max: 90000, rank: true },
+  tightrope: { unit: 'ms', min: 0, max: 600000, rank: true },
+  'wind-archery': { unit: 'mm', lower: true, min: 0, max: 50000, rank: true },
+  'ski-jump': { unit: 'cm', min: 0, max: 50000, rank: true },
+  'slice-master': { unit: 'bp', lower: true, min: 0, max: 50000, rank: true },
 });
 
 export function getScoreRule(slug) {

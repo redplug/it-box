@@ -78,9 +78,24 @@ test('validates requests, persists player and records, and atomically keeps the 
     assert.deepEqual((await request('GET', 'snake')).data.scores.map(item => item.score), [12, 11, 10, 9, 8, 7, 6, 5, 4, 3]);
     const limited = await Promise.all(Array.from({ length: 11 }, () => request('POST', 'snake', entry(1), first.session)));
     assert.equal(limited.filter(response => response.status === 429).length, 1);
+
+    const rankEntries = await Promise.all(Array.from({ length: 10 }, (_, index) => request('POST', 'tightrope', entry(1000 + index * 100))));
+    assert.ok(rankEntries.every(response => response.status === 200));
+    const outsideRank = await request('POST', 'tightrope', entry(500));
+    assert.equal(outsideRank.data.ranked, false);
+    assert.equal(outsideRank.data.rank, 11);
+    assert.equal(outsideRank.data.total, 11);
+    const tie = entry(1500);
+    const tieRes = await request('POST', 'tightrope', tie);
+    assert.equal(tieRes.data.rank, 5);
+    assert.equal(tieRes.data.total, 12);
+    const dupRes = await request('POST', 'tightrope', tie);
+    assert.equal(dupRes.data.rank, 5);
+    assert.equal(dupRes.data.total, 12);
   } finally {
     await Promise.all([
       ...Array.from(games, game => db(['DEL', storage.board(game)])),
+      ...Array.from(games, game => db(['DEL', storage.rank(game)])),
       ...Array.from(players).flatMap(player => [db(['DEL', storage.player(player)]), db(['DEL', storage.limit(player)])]),
     ]);
   }

@@ -1,5 +1,35 @@
 import type { SkiState } from '../types';
 
+export interface SkiProjection {
+  scale: number;
+  skierSize: number;
+  toScreen: (wx: number, wy: number) => [number, number];
+}
+
+export function createSkiProjection(
+  width: number,
+  height: number,
+  state: Pick<SkiState, 'x' | 'y'>,
+): SkiProjection {
+  const baseScale = Math.max(4.5, width / 65);
+  const slopeY = state.x >= 0 ? -0.6 * state.x : -0.55 * state.x;
+  const dy = Math.max(1, state.y - slopeY);
+  const hudSafeTop = 56;
+  const bottomMargin = 20;
+  const minSkierSize = 20;
+  const availableH = Math.max(80, height - hudSafeTop - bottomMargin - minSkierSize * 1.1);
+  const scale = Math.min(baseScale, availableH / dy);
+  const skierSize = Math.max(minSkierSize, scale * 3.2);
+  const topClearance = hudSafeTop + skierSize * 1.15;
+  const syTarget = Math.max(topClearance, height * 0.38);
+  const camX = state.x + 10;
+  const toScreen = (wx: number, wy: number): [number, number] => [
+    width * 0.35 + (wx - camX) * scale,
+    syTarget - (wy - state.y) * scale,
+  ];
+  return { scale, skierSize, toScreen };
+}
+
 export function drawScene(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -27,13 +57,7 @@ export function drawScene(
   ctx.closePath();
   ctx.fill();
 
-  const scale = Math.max(4.5, width / 65);
-  const camX = state.x + 10;
-  const camY = state.y - 2;
-  const toScreen = (wx: number, wy: number): [number, number] => [
-    width * 0.35 + (wx - camX) * scale,
-    height * 0.48 - (wy - camY) * scale,
-  ];
+  const { scale, skierSize, toScreen } = createSkiProjection(width, height, state);
 
   // Inrun ramp (x < 0, y = -0.55 * x)
   const inrunStart = -55;
@@ -57,7 +81,7 @@ export function drawScene(
   ctx.stroke();
 
   // Landing slope: y = -0.6 * x for x >= 0
-  const slopeEnd = 160;
+  const slopeEnd = Math.max(260, Math.ceil(state.x + 80));
   const [lx0, ly0] = toScreen(0, 0);
   const [lx1, ly1] = toScreen(slopeEnd, -0.6 * slopeEnd);
 
@@ -83,7 +107,7 @@ export function drawScene(
   // Distance markers every 20m
   ctx.font = '600 11px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'center';
-  for (let d = 20; d <= 140; d += 20) {
+  for (let d = 20; d <= slopeEnd - 20; d += 20) {
     const [mx, my] = toScreen(d, -0.6 * d);
     if (mx < -20 || mx > width + 20) continue;
     ctx.strokeStyle = d >= 80 ? '#ffc18a' : '#576587';
@@ -99,7 +123,6 @@ export function drawScene(
 
   // Skier (guaranteed >= 16px at 328px width)
   const [sx, sy] = toScreen(state.x, state.y);
-  const skierSize = Math.max(20, scale * 3.2);
 
   ctx.save();
   ctx.translate(sx, sy);

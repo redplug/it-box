@@ -25,6 +25,11 @@ defineProps<{ slug: string }>();
     <path v-else-if="slug === 'typing'" d="M4 6h16v12H4zM7 10h.01m3 0h.01m3 0h.01m3 0h.01M7 14h10" />
     <path v-else-if="slug === 'prism-freight'" d="m4 12 4-4 4 4-4 4zm8 0h6m-3-3 3 3-3 3" />
     <path v-else-if="slug === 'orbit-runner'" d="M12 3 4 18l8-3 8 3L12 3Zm0 12v6" />
+    <path v-else-if="slug === 'curling-stone'" d="M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm-3-2h6v2H9V4Z" />
+    <path v-else-if="slug === 'tightrope'" d="M3 16h18M12 5v11m-4-6 8-2" />
+    <path v-else-if="slug === 'wind-archery'" d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9Zm0 5a4 4 0 1 1-4 4 4 4 0 0 1 4-4Z" />
+    <path v-else-if="slug === 'ski-jump'" d="M3 6l8 5 10 7M12 8l3-3" />
+    <path v-else-if="slug === 'slice-master'" d="M5 7h14v10H5V7Zm-2 10L21 7" />
     <path v-else-if="slug === 'laser-relay'" d="M3 12h5m8 0h5M8 7l8 10M16 7 8 17" />
     <path v-else-if="slug === 'peg-jump'" d="M5 18h14M7 15v-3m5 3V6m5 9v-3" />
     <path v-else-if="slug === 'pyramid-nim'" d="m3 19 9-5 9 5-9 3zm3-6 6-4 6 4-6 3zm3-5 3-2 3 2-3 2z" />

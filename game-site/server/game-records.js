@@ -1,4 +1,11 @@
 const saveScore = `
+  local function rankInfo(key, score, lower)
+    local better = lower == '1'
+      and redis.call('ZCOUNT', key, '-inf', '(' .. score)
+      or redis.call('ZCOUNT', key, '(' .. score, '+inf')
+    return 1 + better, redis.call('ZCARD', key)
+  end
+
   local rows = redis.call('LRANGE', KEYS[1], 0, -1)
   local entry = cjson.decode(ARGV[1])
   local ranked = {}
@@ -6,6 +13,10 @@ const saveScore = `
     local item = cjson.decode(row)
     if item.id == entry.id then
       redis.call('SET', KEYS[2], item.name, 'EX', 31536000, 'NX')
+      if ARGV[3] == '1' then
+        local rank, total = rankInfo(KEYS[4], item.score, ARGV[2])
+        return {1, rows, redis.call('GET', KEYS[2]), rank, total}
+      end
       return {1, rows, redis.call('GET', KEYS[2])}
     end
     ranked[i] = item
@@ -16,6 +27,12 @@ const saveScore = `
   if attempts > 12 then return {-1, rows} end
 
   redis.call('SET', KEYS[2], entry.name, 'EX', 31536000)
+  local rank, total
+  if ARGV[3] == '1' then
+    redis.call('ZADD', KEYS[4], 'NX', entry.score, entry.id)
+    rank, total = rankInfo(KEYS[4], entry.score, ARGV[2])
+  end
+
   local position = #ranked + 1
   for i, item in ipairs(ranked) do
     if (ARGV[2] == '1' and entry.score < item.score)
@@ -25,12 +42,16 @@ const saveScore = `
       break
     end
   end
-  if position > 10 then return {0, rows, entry.name} end
+  if position > 10 then
+    if ARGV[3] == '1' then return {0, rows, entry.name, rank, total} end
+    return {0, rows, entry.name}
+  end
 
   table.insert(rows, position, ARGV[1])
   if #rows > 10 then table.remove(rows) end
   redis.call('DEL', KEYS[1])
   redis.call('RPUSH', KEYS[1], unpack(rows))
+  if ARGV[3] == '1' then return {1, rows, entry.name, rank, total} end
   return {1, rows, entry.name}
 `;
 
@@ -54,6 +75,7 @@ export function keys(environment) {
   const prefix = `itbox-games:${environment === 'production' ? 'production' : 'preview'}`;
   return {
     board: game => `${prefix}:board:${game}`,
+    rank: game => `${prefix}:rank:${game}`,
     player: id => `${prefix}:player:${id}`,
     limit: id => `${prefix}:limit:${id}`,
   };
@@ -67,9 +89,14 @@ export function publicScores(rows) {
 }
 
 export async function submitScore(db, keys, player, game, rule, entry) {
-  const [status, rows, name] = await db([
-    'EVAL', saveScore, 3, keys.board(game), keys.player(player), keys.limit(player),
-    JSON.stringify(entry), rule.lower ? '1' : '0',
+  const [status, rows, name, rank, total] = await db([
+    'EVAL', saveScore, 4, keys.board(game), keys.player(player), keys.limit(player), keys.rank(game),
+    JSON.stringify(entry), rule.lower ? '1' : '0', rule.rank ? '1' : '0',
   ]);
-  return { limited: status === -1, ranked: status === 1, name, scores: publicScores(rows) };
+  const result = { limited: status === -1, ranked: status === 1, name, scores: publicScores(rows) };
+  if (rule.rank && status !== -1) {
+    result.rank = rank;
+    result.total = total;
+  }
+  return result;
 }
