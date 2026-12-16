@@ -1,3 +1,9 @@
 {
-  "routes": [{ "handle": "filesystem" }, { "src": "/(.*)", "dest": "/index.html" }]
+  "routes": [
+    { "src": "/(.*)", "has": [{ "type": "host", "value": "www\\.it-box\\.dev" }], "status": 301, "headers": { "Location": "https://it-box.dev/$1" } },
+    { "src": "/(.*)", "has": [{ "type": "host", "value": "devtoolbox\\.flgram\\.com" }], "status": 301, "headers": { "Location": "https://it-box.dev/$1" } },
+    { "src": "/(.*)", "has": [{ "type": "host", "value": "devtoolbox-kr\\.vercel\\.app" }], "status": 301, "headers": { "Location": "https://it-box.dev/$1" } },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
 }

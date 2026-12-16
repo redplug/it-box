@@ -74,6 +74,21 @@ describe('buildPrerenderPages', () => {
     expect(renderSitemap(pages, 'https://it-box.dev')).toContain('<loc>https://it-box.dev/guides/a-guide</loc><lastmod>2026-11-10</lastmod>');
   });
 
+  it('puts guides and featured Korean tools before the full tool list on the home page', () => {
+    const withFeatured = { ...toolGuides, '/vat-calculator': { ...toolGuides['/bcrypt'], purpose: 'vat purpose' } };
+    const { pages } = buildPrerenderPages({ siteUrl: 'https://it-box.dev', template, ko, guides, toolGuides: withFeatured, lastmod: '2026-11-10' });
+    const home = pages.find(page => page.path === '/')!.body;
+    const guidesAt = home.indexOf('<h2>사용 가이드</h2>');
+    const featuredAt = home.indexOf('<h2>한국어 사용자를 위한 도구</h2>');
+    const allAt = home.indexOf('<h2>전체 도구 목록</h2>');
+    expect(guidesAt).toBeGreaterThan(-1);
+    expect(featuredAt).toBeGreaterThan(guidesAt);
+    expect(allAt).toBeGreaterThan(featuredAt);
+    expect(home.slice(featuredAt, allAt)).toContain('href="/vat-calculator"');
+    expect(home.slice(allAt)).not.toContain('href="/vat-calculator"');
+    expect(home.slice(allAt)).toContain('href="/bcrypt"');
+  });
+
   it('falls back to the path and purpose when ko.yml has no entry', () => {
     const { pages, missingToolKeys } = buildPrerenderPages({ siteUrl: 'https://it-box.dev', template, ko: { ...ko, tools: {} }, guides, toolGuides, lastmod: '2026-11-10' });
     expect(missingToolKeys).toEqual(['/bcrypt']);
