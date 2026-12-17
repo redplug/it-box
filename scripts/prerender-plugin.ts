@@ -12,7 +12,9 @@ export interface PrerenderPage {
   title: string
   description: string
   body: string
-  lastmod: string
+  // Last substantial content change (YYYY-MM-DD). Left empty when no trustworthy date exists,
+  // because Google ignores lastmod values that change on every deploy.
+  lastmod?: string
 }
 
 interface LocaleEntry { title?: string; description?: string }
@@ -29,7 +31,6 @@ export interface PrerenderInput {
   ko: Ko
   guides: Guide[]
   toolGuides: Record<string, ToolGuide>
-  lastmod: string
 }
 
 const md = new MarkdownIt();
@@ -94,8 +95,12 @@ export function renderPage(template: string, page: PrerenderPage, siteUrl: strin
   return html;
 }
 
+export function guideLastmod(guide: Guide): string {
+  return guide.updated || guide.date;
+}
+
 export function renderSitemap(pages: PrerenderPage[], siteUrl: string): string {
-  const urls = pages.map(page => `  <url><loc>${siteUrl}${page.path}</loc><lastmod>${page.lastmod}</lastmod></url>`);
+  const urls = pages.map(page => `  <url><loc>${siteUrl}${page.path}</loc>${page.lastmod ? `<lastmod>${page.lastmod}</lastmod>` : ''}</url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
@@ -104,7 +109,9 @@ function linkList(items: { href: string; label: string }[]): string {
 }
 
 export function buildPrerenderPages(input: PrerenderInput): { pages: PrerenderPage[]; missingToolKeys: string[] } {
-  const { ko, guides, lastmod } = input;
+  const { ko, guides } = input;
+  // Home and /guides list every guide, so they change when a guide is added or revised.
+  const newestGuideDate = guides.map(guideLastmod).filter(Boolean).sort().at(-1);
   const tools = ko.tools ?? {};
   const missingToolKeys = Object.keys(input.toolGuides).filter(path => !tools[path.slice(1)]?.title || !tools[path.slice(1)]?.description);
   const pages: PrerenderPage[] = [];
@@ -124,12 +131,12 @@ export function buildPrerenderPages(input: PrerenderInput): { pages: PrerenderPa
       '<h2>전체 도구 목록</h2>',
       linkList(Object.keys(input.toolGuides).filter(path => !featuredPaths.includes(path)).map(path => ({ href: path, label: tools[path.slice(1)]?.title ?? path }))),
     ].join('\n'),
-    lastmod,
+    lastmod: newestGuideDate,
   });
 
   for (const page of STATIC_PAGES) {
     const body = (ko as unknown as Record<string, { content: string }>)[page.key].content;
-    pages.push({ path: page.path, title: `${page.title} | it-box`, description: page.description, body: md.render(body), lastmod });
+    pages.push({ path: page.path, title: `${page.title} | it-box`, description: page.description, body: md.render(body) });
   }
 
   pages.push({
@@ -140,7 +147,7 @@ export function buildPrerenderPages(input: PrerenderInput): { pages: PrerenderPa
       '<h1>도구를 안전하게 쓰는 법</h1>',
       ...guides.map(guide => `<article><h2><a href="/guides/${escapeHtml(guide.slug)}">${escapeHtml(guide.title)}</a></h2><p>${escapeHtml(guide.description)}</p></article>`),
     ].join('\n'),
-    lastmod,
+    lastmod: newestGuideDate,
   });
 
   for (const guide of guides) {
@@ -156,7 +163,7 @@ export function buildPrerenderPages(input: PrerenderInput): { pages: PrerenderPa
         md.render(guide.body),
         related.length > 0 ? `<h2>관련 도구</h2>${linkList(related)}` : '',
       ].join('\n'),
-      lastmod: guide.date || lastmod,
+      lastmod: guideLastmod(guide) || undefined,
     });
   }
 
@@ -184,7 +191,6 @@ export function buildPrerenderPages(input: PrerenderInput): { pages: PrerenderPa
         ...(guide.background?.length ? ['<h2>배경 지식</h2>', ...guide.background.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`)] : []),
         ...(guide.faq?.length ? ['<h2>자주 묻는 질문</h2>', ...guide.faq.flatMap(item => [`<h3>${escapeHtml(item.q)}</h3>`, `<p>${escapeHtml(item.a)}</p>`])] : []),
       ].join('\n'),
-      lastmod,
     });
   }
 
@@ -214,9 +220,7 @@ export function prerender(siteUrl: string): Plugin {
         .filter(file => file.endsWith('.md'))
         .sort()
         .map(file => parseGuide(file.replace(/\.md$/, ''), readFileSync(join(guidesDir, file), 'utf8')));
-      const lastmod = new Date().toISOString().slice(0, 10);
-
-      const { pages, missingToolKeys } = buildPrerenderPages({ siteUrl, template, ko, guides, toolGuides, lastmod });
+      const { pages, missingToolKeys } = buildPrerenderPages({ siteUrl, template, ko, guides, toolGuides });
       if (missingToolKeys.length > 0) {
         console.warn(`[prerender] no locales/ko.yml title/description for ${missingToolKeys.length} tools, using fallbacks: ${missingToolKeys.join(', ')}`);
       }

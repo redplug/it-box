@@ -40,10 +40,10 @@ const toolGuides = {
   },
 };
 
-const guides = [{ slug: 'a-guide', title: 'A 가이드', description: 'desc', date: '2026-11-10', tools: ['/bcrypt'], body: '본문' }];
+const guides = [{ slug: 'a-guide', title: 'A 가이드', description: 'desc', date: '2026-11-10', updated: '', tools: ['/bcrypt'], body: '본문' }];
 
 describe('renderPage', () => {
-  const { pages } = buildPrerenderPages({ siteUrl: 'https://it-box.dev', template, ko, guides, toolGuides, lastmod: '2026-11-10' });
+  const { pages } = buildPrerenderPages({ siteUrl: 'https://it-box.dev', template, ko, guides, toolGuides });
   const bcrypt = pages.find(page => page.path === '/bcrypt')!;
   const html = renderPage(template, bcrypt, 'https://it-box.dev');
 
@@ -66,7 +66,7 @@ describe('renderPage', () => {
 
 describe('buildPrerenderPages', () => {
   it('creates unique titles and sitemap entries for every page', () => {
-    const { pages, missingToolKeys } = buildPrerenderPages({ siteUrl: 'https://it-box.dev', template, ko, guides, toolGuides, lastmod: '2026-11-10' });
+    const { pages, missingToolKeys } = buildPrerenderPages({ siteUrl: 'https://it-box.dev', template, ko, guides, toolGuides });
     const paths = pages.map(page => page.path);
     expect(paths).toEqual(expect.arrayContaining(['/', '/about', '/privacy', '/contact', '/guides', '/guides/a-guide', '/bcrypt']));
     expect(new Set(pages.map(page => page.title)).size).toBe(pages.length);
@@ -74,9 +74,20 @@ describe('buildPrerenderPages', () => {
     expect(renderSitemap(pages, 'https://it-box.dev')).toContain('<loc>https://it-box.dev/guides/a-guide</loc><lastmod>2026-11-10</lastmod>');
   });
 
+  it('keeps sitemap lastmod stable across deploys', () => {
+    const revised = [...guides, { ...guides[0], slug: 'b-guide', title: 'B 가이드', date: '2026-11-01', updated: '2026-12-01' }];
+    const { pages } = buildPrerenderPages({ siteUrl: 'https://it-box.dev', template, ko, guides: revised, toolGuides });
+    const sitemap = renderSitemap(pages, 'https://it-box.dev');
+    expect(sitemap).toContain('<loc>https://it-box.dev/guides/b-guide</loc><lastmod>2026-12-01</lastmod>');
+    expect(sitemap).toContain('<loc>https://it-box.dev/</loc><lastmod>2026-12-01</lastmod>');
+    expect(sitemap).toContain('<loc>https://it-box.dev/guides</loc><lastmod>2026-12-01</lastmod>');
+    expect(sitemap).toContain('<url><loc>https://it-box.dev/bcrypt</loc></url>');
+    expect(sitemap).toContain('<url><loc>https://it-box.dev/about</loc></url>');
+  });
+
   it('puts guides and featured Korean tools before the full tool list on the home page', () => {
     const withFeatured = { ...toolGuides, '/vat-calculator': { ...toolGuides['/bcrypt'], purpose: 'vat purpose' } };
-    const { pages } = buildPrerenderPages({ siteUrl: 'https://it-box.dev', template, ko, guides, toolGuides: withFeatured, lastmod: '2026-11-10' });
+    const { pages } = buildPrerenderPages({ siteUrl: 'https://it-box.dev', template, ko, guides, toolGuides: withFeatured });
     const home = pages.find(page => page.path === '/')!.body;
     const guidesAt = home.indexOf('<h2>사용 가이드</h2>');
     const featuredAt = home.indexOf('<h2>한국어 사용자를 위한 도구</h2>');
@@ -90,7 +101,7 @@ describe('buildPrerenderPages', () => {
   });
 
   it('falls back to the path and purpose when ko.yml has no entry', () => {
-    const { pages, missingToolKeys } = buildPrerenderPages({ siteUrl: 'https://it-box.dev', template, ko: { ...ko, tools: {} }, guides, toolGuides, lastmod: '2026-11-10' });
+    const { pages, missingToolKeys } = buildPrerenderPages({ siteUrl: 'https://it-box.dev', template, ko: { ...ko, tools: {} }, guides, toolGuides });
     expect(missingToolKeys).toEqual(['/bcrypt']);
     expect(pages.find(page => page.path === '/bcrypt')?.title).toBe('/bcrypt - it-box');
   });

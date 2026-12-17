@@ -5,6 +5,8 @@ export interface Guide {
   title: string
   description: string
   date: string
+  // Date of the last substantial edit (YYYY-MM-DD); empty when the guide was never revised.
+  updated: string
   tools: string[]
   body: string
 }
@@ -26,6 +28,7 @@ export function parseGuide(slug: string, raw: string): Guide {
     title: String(title),
     description: String(data.description ?? ''),
     date: String(data.date ?? ''),
+    updated: String(data.updated ?? ''),
     tools: Array.isArray(data.tools) ? data.tools.map(String) : [],
     body: match[2].trim(),
   };
