@@ -5,6 +5,7 @@ import { parse as parseYaml } from 'yaml';
 import type { Plugin } from 'vite';
 import { type Guide, parseGuide } from '../src/content/guides';
 import { type ToolGuide, toolGuides } from '../src/content/tool-guides';
+import { koreanToolGuides } from '../src/content/tool-guides/korean';
 
 export interface PrerenderPage {
   path: string
@@ -39,7 +40,10 @@ const STATIC_PAGES = [
   { path: '/contact', title: '문의하기', description: 'it-box 버그 신고와 문의 방법을 안내합니다.', key: 'contact' },
 ] as const;
 
-const HOME_INTRO = 'it-box는 JSON, JWT, Base64, 정규식, URL, SQL처럼 개발 중 자주 만나는 형식을 브라우저에서 확인할 수 있도록 모은 무료 도구 모음입니다. 각 도구의 결과만 보여주는 데서 끝나지 않고, 언제 사용하면 좋은지와 어떤 입력을 피해야 하는지도 함께 안내합니다.';
+const HOME_INTRO = 'it-box는 한국어 사용자가 개발·데이터 작업에서 자주 막히는 문제를 직접 정리한 가이드와, 한국 환경에 맞춘 도구를 제공합니다. 가이드는 실제로 틀리기 쉬운 입력과 실패 사례를 중심으로 쓰고, 도구는 가능한 한 입력을 서버로 보내지 않고 브라우저 안에서 처리합니다.';
+
+// Tools written for this site (Korean-specific tools and the Google Timeline visualizer), shown above the full tool list on the home page.
+export const FEATURED_TOOL_PATHS = [...Object.keys(koreanToolGuides), '/google-timeline-visualizer'];
 
 export function escapeHtml(text: string): string {
   return text
@@ -104,19 +108,21 @@ export function buildPrerenderPages(input: PrerenderInput): { pages: PrerenderPa
   const tools = ko.tools ?? {};
   const missingToolKeys = Object.keys(input.toolGuides).filter(path => !tools[path.slice(1)]?.title || !tools[path.slice(1)]?.description);
   const pages: PrerenderPage[] = [];
-  const guideLinks = guides.map(guide => ({ href: `/guides/${guide.slug}`, label: guide.title }));
+  const featuredPaths = FEATURED_TOOL_PATHS.filter(path => path in input.toolGuides);
 
   pages.push({
     path: '/',
     title: readTagText(input.template, 'title'),
     description: readTagAttribute(input.template, 'name', 'description', 'content'),
     body: [
-      `<h1>${escapeHtml('개발 작업을 빠르게 확인하고 안전하게 정리하는 온라인 도구')}</h1>`,
+      `<h1>${escapeHtml('한국어로 쓴 개발 가이드와 한국형 도구')}</h1>`,
       `<p>${escapeHtml(HOME_INTRO)}</p>`,
-      '<h2>도구 목록</h2>',
-      linkList(Object.keys(input.toolGuides).map(path => ({ href: path, label: tools[path.slice(1)]?.title ?? path }))),
       '<h2>사용 가이드</h2>',
-      linkList(guideLinks),
+      ...guides.map(guide => `<article><h3><a href="/guides/${escapeHtml(guide.slug)}">${escapeHtml(guide.title)}</a></h3><p>${escapeHtml(guide.description)}</p></article>`),
+      '<h2>한국어 사용자를 위한 도구</h2>',
+      `<ul>${featuredPaths.map(path => `<li><a href="${escapeHtml(path)}">${escapeHtml(tools[path.slice(1)]?.title ?? path)}</a>: ${escapeHtml(tools[path.slice(1)]?.description ?? input.toolGuides[path].purpose)}</li>`).join('')}</ul>`,
+      '<h2>전체 도구 목록</h2>',
+      linkList(Object.keys(input.toolGuides).filter(path => !featuredPaths.includes(path)).map(path => ({ href: path, label: tools[path.slice(1)]?.title ?? path }))),
     ].join('\n'),
     lastmod,
   });
