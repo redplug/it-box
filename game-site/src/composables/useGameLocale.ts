@@ -112,6 +112,7 @@ const copy = {
       flappy: '플래피 점프',
       typing: '타이핑 스프린트',
       'prism-freight': '프리즘 배송',
+      chess: '3D 체스',
     },
     descriptions: {
       'pancake-sort': '뒤집기2~6 버튼으로 위에서부터 팬케이크를 뒤집어 작은 순서로 정렬하세요.',
@@ -190,6 +191,7 @@ const copy = {
       flappy: '새를 날려 파이프 사이를 통과하며 점수를 올리세요.',
       typing: '문장을 빠르고 정확하게 입력해 기록을 세우세요.',
       'prism-freight': '정거장 사이로 빛을 옮겨 각 정거장의 목표 수량을 맞추세요.',
+      chess: '3D 보드에서 AI 또는 상대와 체스를 두세요.',
     },
   },
   en: {
@@ -292,6 +294,7 @@ const copy = {
       flappy: 'Flappy Jump',
       typing: 'Type Sprint',
       'prism-freight': 'Prism Freight',
+      chess: '3D Chess',
     },
     descriptions: {
       'pancake-sort': 'Flip the top 2 to 6 pancakes to sort them smallest first.',
@@ -373,6 +376,7 @@ const copy = {
       flappy: 'Fly through the gaps and beat your high score.',
       typing: 'Type the phrase quickly and accurately.',
       'prism-freight': 'Move light between neighboring stations to match every target.',
+      chess: 'Play chess on a 3D board against AI or an opponent.',
     },
   },
   ja: {
@@ -474,6 +478,7 @@ const copy = {
       flappy: 'フラッピー ジャンプ',
       typing: 'タイピングスプリント',
       'prism-freight': 'プリズム配送',
+      chess: '3D チェス',
     },
     descriptions: {
       'pancake-sort': '上から2～6枚を一度に返し、小さい順に並べましょう。',
@@ -545,6 +550,7 @@ const copy = {
       flappy: 'すき間を飛び抜けて最高得点を目指します。',
       typing: '課題文を速く正確に入力します。',
       'prism-freight': '隣の駅に光を運び、すべての駅の目標数をそろえます。',
+      chess: '3DボードでAIや相手とチェスを対局しましょう。',
     },
   },
   zh: {
@@ -646,6 +652,7 @@ const copy = {
       flappy: '飞鸟跳跃',
       typing: '打字冲刺',
       'prism-freight': '棱镜配送',
+      chess: '3D 国际象棋',
     },
     descriptions: {
       'pancake-sort': '一次翻转最上方2至6张煎饼，按从小到大排序。',
@@ -716,6 +723,7 @@ const copy = {
       flappy: '飞过障碍间隙，刷新最高分。',
       typing: '快速准确地输入指定文本。',
       'prism-freight': '在相邻站点之间运送光，使各站达到目标数量。',
+      chess: '在 3D 棋盘上与 AI 或对手对弈国际象棋。',
     },
   },
 } as const;

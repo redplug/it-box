@@ -5,7 +5,18 @@ export interface GameDefinition {
   title: string;
   description: string;
   dimension?: '3d';
-  component: () => Promise<Component>;
+  component?: () => Promise<Component>;
+  href?: string;
+}
+
+export function isExternalGame(game: GameDefinition): game is GameDefinition & { href: string } {
+  return typeof game.href === 'string' && game.href.length > 0;
+}
+
+export function isInternalGame(
+  game: GameDefinition,
+): game is GameDefinition & { component: () => Promise<Component> } {
+  return !isExternalGame(game) && typeof game.component === 'function';
 }
 
 export const games: GameDefinition[] = [
@@ -469,6 +480,13 @@ export const games: GameDefinition[] = [
     title: '슬라이스 마스터',
     description: '5개의 입체 도형을 직선 한 번으로 정확히 반으로 자르세요.',
     component: () => import('./skill/slice/SliceMaster.vue'),
+  },
+  {
+    slug: 'chess',
+    dimension: '3d',
+    title: '3D 체스',
+    description: '3D 보드에서 AI 또는 상대와 체스를 두세요.',
+    href: 'https://chess.it-box.dev',
   },
 ];
 

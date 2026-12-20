@@ -1,11 +1,20 @@
 import { rememberGame } from './composables/recentGames';
 import { watch } from 'vue';
 import { createRouter, createWebHistory } from 'vue-router';
-import { games } from './games/registry';
+import { games, isInternalGame } from './games/registry';
 import Home from './pages/Home.vue';
 import { getSiteMetadata, locale } from './composables/useGameLocale';
 
 const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://game.it-box.dev').replace(/\/$/, '');
+
+export function buildGameRoutes() {
+  return games.filter(isInternalGame).map(game => ({
+    path: `/games/${game.slug}`,
+    name: game.slug,
+    component: game.component,
+    meta: { title: `${game.title} | it-box 게임`, description: game.description },
+  }));
+}
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -16,12 +25,7 @@ const router = createRouter({
       component: Home,
       meta: { title: 'it-box 게임', description: '설치 없이 즐기는 간단한 무료 웹게임 모음입니다.' },
     },
-    ...games.map(game => ({
-      path: `/games/${game.slug}`,
-      name: game.slug,
-      component: game.component,
-      meta: { title: `${game.title} | it-box 게임`, description: game.description },
-    })),
+    ...buildGameRoutes(),
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 });
@@ -44,7 +48,7 @@ function updateDocumentMetadata(route: typeof router.currentRoute.value) {
 router.afterEach((to, from, failure) => {
   if (failure) return;
   updateDocumentMetadata(to);
-  if (to.path !== from.path && games.some(game => game.slug === to.name)) rememberGame(String(to.name));
+  if (to.path !== from.path && games.some(game => isInternalGame(game) && game.slug === to.name)) rememberGame(String(to.name));
 });
 watch(locale, () => updateDocumentMetadata(router.currentRoute.value));
 

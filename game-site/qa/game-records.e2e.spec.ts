@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
-import { games } from '../src/games/registry';
+import { games, isInternalGame } from '../src/games/registry';
 import { getScoreRule } from '../src/games/score-rules.mjs';
 
 test('exposes a leaderboard only on games with a scoring rule', async ({ page }) => {
-  for (const game of games) {
+  for (const game of games.filter(isInternalGame)) {
     await page.goto(`/games/${game.slug}`);
     await expect(page.locator('.game-scoreboard')).toHaveCount(getScoreRule(game.slug) ? 1 : 0);
   }

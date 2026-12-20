@@ -7,7 +7,7 @@ import { roundResult } from '../composables/useGameRecords';
 import { readStored, writeStored } from '../composables/storage';
 import { computed, nextTick, ref, watch } from 'vue';
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router';
-import { gameGroups, games } from '../games/registry';
+import { gameGroups, games, isExternalGame, isInternalGame } from '../games/registry';
 import AdSlot from './AdSlot.vue';
 import GameIcon from './GameIcon.vue';
 import ItBoxToolbar from '../shared/ItBoxToolbar.vue';
@@ -28,7 +28,7 @@ async function openSearch() {
   await nextTick();
   document.getElementById('game-title-search')?.focus();
 }
-const currentGame = computed(() => games.find(game => `/games/${game.slug}` === route.path));
+const currentGame = computed(() => games.find(game => isInternalGame(game) && `/games/${game.slug}` === route.path));
 const scoreGame = computed(() => {
   const slug = currentGame.value?.slug;
   return slug && getScoreRule(slug) ? slug : undefined;
@@ -94,9 +94,15 @@ function toggleTheme() {
           <nav class="itbox-game-menu" :aria-label="copy.allGames">
             <div v-for="group in gameGroups" :key="group.dimension" class="game-menu-group" :aria-labelledby="`sidebar-${group.dimension}`">
               <h2 :id="`sidebar-${group.dimension}`">{{ copy.dimensions[group.dimension] }}</h2>
-              <RouterLink v-for="game in group.games" :key="game.slug" :to="`/games/${game.slug}`" @click="menuOpen = false">
+              <component
+                :is="isExternalGame(game) ? 'a' : RouterLink"
+                v-for="game in group.games"
+                :key="game.slug"
+                v-bind="isExternalGame(game) ? { href: game.href } : { to: `/games/${game.slug}` }"
+                @click="menuOpen = false"
+              >
               <GameIcon :slug="game.slug" /><span>{{ gameTitle(game.slug) }}</span>
-              </RouterLink>
+              </component>
             </div>
           </nav>
         </div>

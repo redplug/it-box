@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
 import { RouterLink } from 'vue-router';
-import { games, type GameDefinition } from '../games/registry';
+import { games, isInternalGame, type GameDefinition } from '../games/registry';
 import { useGameLocale } from '../composables/useGameLocale';
 import { useGameFavorites } from '../composables/useGameFavorites';
 
@@ -18,7 +18,7 @@ const labels = computed(() => ({
   zh: { focus: '专注模式', full: '全屏', link: '复制游戏链接', next: '同类下一款游戏', done: '已复制', error: '操作失败。' },
 })[locale.value]);
 const next = computed(() => {
-  const peers = games.filter(game => game.dimension === props.game.dimension);
+  const peers = games.filter(game => isInternalGame(game) && game.dimension === props.game.dimension);
   return peers.length > 1 ? peers[(peers.findIndex(game => game.slug === props.game.slug) + 1) % peers.length] : undefined;
 });
 function toggleFocus() {
