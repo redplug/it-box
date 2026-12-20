@@ -5,7 +5,7 @@ import { games } from '../registry';
 
 describe('second spatial game batch', () => {
   it('registers thirty-nine 3D games', () => {
-    expect(games.filter((game) => game.dimension === '3d')).toHaveLength(46);
+    expect(games.filter((game) => game.dimension === '3d')).toHaveLength(47);
   });
 
   for (const [slug, moves] of Object.entries(spatialSolutions)) {

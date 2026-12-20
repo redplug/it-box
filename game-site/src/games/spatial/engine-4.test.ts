@@ -97,7 +97,7 @@ function mazeDistance(board: ReturnType<ReturnType<typeof creators4['key-doors']
 }
 
 describe('fourth spatial game batch', () => {
-  it('registers forty-one 3D games', () => expect(games.filter((game) => game.dimension === '3d')).toHaveLength(46));
+  it('registers forty-one 3D games', () => expect(games.filter((game) => game.dimension === '3d')).toHaveLength(47));
   it('has localized titles and descriptions for every registered game', () => {
     for (const language of Object.keys(gameLocales) as GameLocale[])
       for (const game of games) {

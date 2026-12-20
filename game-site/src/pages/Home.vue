@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { recentGames } from '../composables/recentGames';
 import { getScoreRule } from '../games/score-rules.mjs';
-import { useRoute, useRouter } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { computed, ref } from 'vue';
-import { gameGroups, games } from '../games/registry';
+import { gameGroups, games, isExternalGame, isInternalGame } from '../games/registry';
 import GameIcon from '../components/GameIcon.vue';
 import { useGameFavorites } from '../composables/useGameFavorites';
 import { useGameLocale } from '../composables/useGameLocale';
@@ -29,7 +29,7 @@ const compact = ref(false);
 const genres = ['arcade', 'puzzle', 'versus', 'skill'];
 function genre(slug: string) {
   if (['orbit-runner','lunar-descent','stack-dock','snake','breakout','flappy'].includes(slug)) return 'arcade';
-  if (['tic-tac-toe','connect-four'].includes(slug)) return 'versus';
+  if (['tic-tac-toe','connect-four','chess'].includes(slug)) return 'versus';
   if (['reaction','typing','curling-stone','tightrope','wind-archery','ski-jump','slice-master'].includes(slug)) return 'skill';
   return 'puzzle';
 }
@@ -60,9 +60,10 @@ const groups = computed(() => gameGroups.filter(group => !dimension.value || dim
   return { dimension: group.dimension, games: matches };
 }).filter(group => group.games.length));
 const count = computed(() => groups.value.reduce((total, group) => total + group.games.length, 0));
-const recent = computed(() => recentGames.value.filter(slug => games.some(game => game.slug === slug)));
+const recent = computed(() => recentGames.value.filter(slug => games.some(game => isInternalGame(game) && game.slug === slug)));
+const internalMatches = computed(() => groups.value.flatMap(group => group.games).filter(isInternalGame));
 function randomGame() {
-  const matches = groups.value.flatMap(group => group.games);
+  const matches = internalMatches.value;
   if (matches.length) void router.push('/games/' + matches[Math.floor(Math.random() * matches.length)].slug);
 }
 </script>
@@ -82,7 +83,7 @@ function randomGame() {
         <label><input v-model="fresh" type="checkbox" true-value="1" false-value=""> {{ extra[1] }}</label>
         <label><input v-model="compact" type="checkbox"> {{ extra[4] }}</label>
         <button type="button" :disabled="!filterKeys.some(key => route.query[key])" @click="resetFilters">{{ extra[2] }}</button>
-        <button type="button" :disabled="!groups.length" @click="randomGame">{{ labels[11] }}</button>
+        <button type="button" :disabled="!internalMatches.length" @click="randomGame">{{ labels[11] }}</button>
       </div>
       <output>{{ extra[3] }} · {{ count }}</output>
       <p v-if="!groups.length" role="status">{{ labels[14] }}</p>
@@ -93,18 +94,30 @@ function randomGame() {
       <section v-if="favoriteGames.length && !filterKeys.some(key => route.query[key])">
         <h3>{{ copy.favorites }}</h3>
         <div class="game-grid">
-        <RouterLink v-for="game in favoriteGames" :key="game.slug" class="game-card" :to="`/games/${game.slug}`">
-          <div class="c-card"><div class="card-top"><GameIcon :slug="game.slug" /><button class="card-favorite" :class="{ active: favorites.isFavorite(game.slug) }" type="button" @click.prevent="favorites.toggleFavorite(game.slug)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53L12 21.35Z" /></svg></button></div><div class="card-title">{{ gameTitle(game.slug) }}</div><div class="card-description">{{ gameDescription(game.slug) }}</div></div>
-        </RouterLink>
+        <component
+          :is="isExternalGame(game) ? 'a' : RouterLink"
+          v-for="game in favoriteGames"
+          :key="game.slug"
+          class="game-card"
+          v-bind="isExternalGame(game) ? { href: game.href } : { to: `/games/${game.slug}` }"
+        >
+          <div class="c-card"><div class="card-top"><GameIcon :slug="game.slug" /><button class="card-favorite" :class="{ active: favorites.isFavorite(game.slug) }" type="button" @click.prevent.stop="favorites.toggleFavorite(game.slug)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53L12 21.35Z" /></svg></button></div><div class="card-title">{{ gameTitle(game.slug) }}</div><div class="card-description">{{ gameDescription(game.slug) }}</div></div>
+        </component>
         </div>
       </section>
 
       <section v-for="group in groups" :key="group.dimension" :aria-labelledby="`home-${group.dimension}`">
         <h3 :id="`home-${group.dimension}`">{{ copy.dimensions[group.dimension] }}</h3>
         <div class="game-grid">
-        <RouterLink v-for="game in group.games" :key="game.slug" class="game-card" :to="`/games/${game.slug}`">
-          <div class="c-card"><div class="card-top"><GameIcon :slug="game.slug" /><button class="card-favorite" :class="{ active: favorites.isFavorite(game.slug) }" type="button" :aria-label="copy.favorites" @click.prevent="favorites.toggleFavorite(game.slug)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53L12 21.35Z" /></svg></button></div><div class="card-title">{{ gameTitle(game.slug) }}</div><div class="card-description">{{ gameDescription(game.slug) }}</div></div>
-        </RouterLink>
+        <component
+          :is="isExternalGame(game) ? 'a' : RouterLink"
+          v-for="game in group.games"
+          :key="game.slug"
+          class="game-card"
+          v-bind="isExternalGame(game) ? { href: game.href } : { to: `/games/${game.slug}` }"
+        >
+          <div class="c-card"><div class="card-top"><GameIcon :slug="game.slug" /><button class="card-favorite" :class="{ active: favorites.isFavorite(game.slug) }" type="button" :aria-label="copy.favorites" @click.prevent.stop="favorites.toggleFavorite(game.slug)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53L12 21.35Z" /></svg></button></div><div class="card-title">{{ gameTitle(game.slug) }}</div><div class="card-description">{{ gameDescription(game.slug) }}</div></div>
+        </component>
         </div>
       </section>
     </div>

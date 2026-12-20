@@ -73,6 +73,7 @@ defineProps<{ slug: string }>();
     <path v-else-if="slug === 'piece-pack'" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10-3h3v3h3v6h-6v-3h-3v-3h3z" />
     <path v-else-if="slug === 'key-doors'" d="M4 4h16v16H4zm4 8h5m0 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6m5 3h3m-3 0v3" />
     <path v-else-if="slug === 'bridge-planks'" d="M3 8h6v8H3m12-8h6v8h-6M9 12h6m-4-3 4 3-4 3" />
+    <path v-else-if="slug === 'chess'" d="M12 2v5m-2-2.5h4M8.5 10a3.5 3.5 0 0 1 7 0l-1.3 3H9.8L8.5 10Zm1.3 3L8 18h8l-1.8-5M6 18h12v3H6Z" />
     <path v-else d="M5 5h14v14H5zM5 12h14M12 5v14" />
   </svg>
 </template>

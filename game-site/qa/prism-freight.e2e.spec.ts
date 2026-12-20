@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { games } from '../src/games/registry';
+import { games, isInternalGame } from '../src/games/registry';
 import { getSiteMetadata } from '../src/composables/useGameLocale';
 
 const route = '/games/prism-freight';
@@ -63,7 +63,7 @@ for (const language of ['ja', 'zh'] as const) {
     await page.addInitScript(lang => localStorage.setItem('game-site:locale', lang), language);
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
-    for (const game of games) {
+    for (const game of games.filter(isInternalGame)) {
       await page.goto(`/games/${game.slug}`);
       await expect(page).toHaveTitle(getSiteMetadata(language, game.slug).title);
       const title = page.locator('.page-content').getByRole('heading', { level: 1 }).or(page.locator('.page-content').getByRole('heading', { level: 2 })).first();
