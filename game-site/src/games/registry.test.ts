@@ -23,7 +23,7 @@ describe('external game cards (3D chess)', () => {
     const externalGames = games.filter(isExternalGame);
 
     expect(internalGames).toHaveLength(68);
-    expect(externalGames.map((game) => game.slug)).toEqual(['chess']);
+    expect(externalGames.map((game) => game.slug)).toEqual(['chess', 'night-survivor']);
     expect(internalGames.some((game) => game.slug === 'chess')).toBe(false);
     expect(getScoreRule('chess')).toBeUndefined();
 
