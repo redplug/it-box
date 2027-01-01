@@ -488,6 +488,13 @@ export const games: GameDefinition[] = [
     description: '3D 보드에서 AI 또는 상대와 체스를 두세요.',
     href: 'https://chess.it-box.dev',
   },
+  {
+    slug:'night-survivor',
+    dimension:'3d',
+    title:'밤의 생존자',
+    description:'몰려오는 몬스터를 피해 10분 생존하고 보스를 처치하세요. 계정 저장과 랭킹이 있습니다.',
+    href:'https://survivor.it-box.dev',
+  },
 ];
 
 export const gameGroups = (['3d', '2d'] as const).map((dimension) => ({
