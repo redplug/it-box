@@ -113,6 +113,7 @@ const copy = {
       typing: '타이핑 스프린트',
       'prism-freight': '프리즘 배송',
       chess: '3D 체스',
+      'night-survivor':'밤의생존자',
     },
     descriptions: {
       'pancake-sort': '뒤집기2~6 버튼으로 위에서부터 팬케이크를 뒤집어 작은 순서로 정렬하세요.',
@@ -192,6 +193,7 @@ const copy = {
       typing: '문장을 빠르고 정확하게 입력해 기록을 세우세요.',
       'prism-freight': '정거장 사이로 빛을 옮겨 각 정거장의 목표 수량을 맞추세요.',
       chess: '3D 보드에서 AI 또는 상대와 체스를 두세요.',
+      'night-survivor':'몰려오는  몬스터를 피해 10분 생존하고 보스를 처치하세요. 계정 저장과 랭킹이 있습니다.',
     },
   },
   en: {
@@ -295,6 +297,7 @@ const copy = {
       typing: 'Type Sprint',
       'prism-freight': 'Prism Freight',
       chess: '3D Chess',
+      'night-survivor':'Night Survivor',
     },
     descriptions: {
       'pancake-sort': 'Flip the top 2 to 6 pancakes to sort them smallest first.',
@@ -377,6 +380,7 @@ const copy = {
       typing: 'Type the phrase quickly and accurately.',
       'prism-freight': 'Move light between neighboring stations to match every target.',
       chess: 'Play chess on a 3D board against AI or an opponent.',
+      'night-survivor':'Survive  10 minutes against waves of monsters and defeat the boss. Account saves and rankings included.',
     },
   },
   ja: {
@@ -479,6 +483,7 @@ const copy = {
       typing: 'タイピングスプリント',
       'prism-freight': 'プリズム配送',
       chess: '3D チェス',
+      'night-survivor':'夜の生存者',
     },
     descriptions: {
       'pancake-sort': '上から2～6枚を一度に返し、小さい順に並べましょう。',
@@ -551,6 +556,7 @@ const copy = {
       typing: '課題文を速く正確に入力します。',
       'prism-freight': '隣の駅に光を運び、すべての駅の目標数をそろえます。',
       chess: '3DボードでAIや相手とチェスを対局しましょう。',
+      'night-survivor':'モンスターの群れを避けて10分間生き残り、ボスを倒しましょう。アカウント保存とランキングがあります。',
     },
   },
   zh: {
@@ -653,6 +659,7 @@ const copy = {
       typing: '打字冲刺',
       'prism-freight': '棱镜配送',
       chess: '3D 国际象棋',
+      'night-survivor':'夜之幸存者',
     },
     descriptions: {
       'pancake-sort': '一次翻转最上方2至6张煎饼，按从小到大排序。',
@@ -724,6 +731,7 @@ const copy = {
       typing: '快速准确地输入指定文本。',
       'prism-freight': '在相邻站点之间运送光，使各站达到目标数量。',
       chess: '在 3D 棋盘上与 AI 或对手对弈国际象棋。',
+      'night-survivor':'躲避成群的怪物，生存10分钟并击败Boss。包含账号保存和排行榜。',
     },
   },
 } as const;
