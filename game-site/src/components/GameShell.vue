@@ -14,6 +14,8 @@ import ItBoxToolbar from '../shared/ItBoxToolbar.vue';
 import { useGameFavorites } from '../composables/useGameFavorites';
 import { gameLocales, isGameLocale, useGameLocale } from '../composables/useGameLocale';
 import { getThemeClass, isDarkTheme as getIsDarkTheme } from '../composables/useGameTheme';
+import { authDisplayName, authUser, startAuth } from '../auth/supabase';
+startAuth();
 
 const menuOpen = ref(false);
 const sidebarCollapsed = ref(typeof window !== 'undefined' && readStored('isMenuCollapsed') === 'true');
@@ -121,6 +123,8 @@ function toggleTheme() {
         <template #utilities>
           <div>
             <div class="navbar-buttons">
+              <RouterLink v-if="authUser" class="auth-header-link" to="/account">{{ authDisplayName || '계정' }}</RouterLink>
+              <RouterLink v-else class="auth-header-link" :to="`/login?next=${encodeURIComponent('https://game.it-box.dev' + route.fullPath)}`">로그인</RouterLink>
               <a class="c-button circle" href="https://it-box.dev" :aria-label="copy.tools" :title="copy.tools">
                 <i class="n-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4" /><path d="M14.5 5.5l4 4" /><path d="M12 8l-5 -5l-4 4l5 5" /><path d="M7 8l-1.5 1.5" /><path d="M16 12l5 5l-4 4l-5 -5" /><path d="M16 17l-1.5 1.5" /></svg>
@@ -174,3 +178,11 @@ function toggleTheme() {
     </main>
   </div>
 </template>
+
+<style scoped>
+.auth-header-link {
+  align-self: center; padding: .35rem .8rem; border-radius: 999px;
+  border: 1px solid var(--muted-color); color: var(--text-color);
+  text-decoration: none; font-size: .9rem; white-space: nowrap;
+}
+</style>
