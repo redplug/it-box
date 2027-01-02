@@ -10,6 +10,8 @@ const password = ref('');
 const mode = ref<'login' | 'signup'>('login');
 const error = ref('');
 const busy = ref(false);
+const loggedIn = ref(false);
+const hasNext = typeof route.query.next === 'string' && route.query.next.length > 0;
 
 function goNext() {
   window.location.href = next;
@@ -79,7 +81,10 @@ onMounted(async () => {
   const { data } = await supabase.auth.getSession();
   if (data.session?.user) {
     await ensureProfile(data.session.user);
-    goNext();
+    loggedIn.value = true;
+    // next가 명시된 경우에만 자동 이동한다. /login 직접 접속 시
+    // 홈으로 튕기지 않고 로그인 상태와 버튼을 보여준다.
+    if (hasNext) goNext();
     return;
   }
   const provider = route.query.provider;
@@ -93,6 +98,7 @@ onMounted(async () => {
   <div class="auth-page">
     <h1>it-box 통합 로그인</h1>
     <p class="auth-sub">한 번 로그인하면 it-box 게임 전체에서 로그인 상태가 유지돼요.</p>
+    <p v-if="loggedIn">이미 로그인되어 있어요. <a href="/account">계정 관리</a> · <a href="https://game.it-box.dev/">게임 목록으로</a></p>
     <p v-if="!authConfigured" role="alert">로그인 설정이 아직 완료되지 않았어요.</p>
     <template v-else>
       <div class="auth-providers">
