@@ -4,6 +4,7 @@
     { "src": "/(.*)", "has": [{ "type": "host", "value": "devtoolbox\\.flgram\\.com" }], "status": 301, "headers": { "Location": "https://it-box.dev/$1" } },
     { "src": "/(.*)", "has": [{ "type": "host", "value": "devtoolbox-kr\\.vercel\\.app" }], "status": 301, "headers": { "Location": "https://it-box.dev/$1" } },
     { "handle": "filesystem" },
+    { "src": "/assets/(.*)", "status": 404 },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }

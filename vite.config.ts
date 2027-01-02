@@ -69,7 +69,10 @@ export default defineConfig(({ mode }) => {
         navigateFallbackDenylist: [/^\/(?:robots\.txt|sitemap\.xml|ads\.txt)$/],
         // Prerendered pages (dist/<path>/index.html) stay out of the precache; only the root shell is cached.
         // Guide translations load on demand for the selected language.
-        globIgnores: ['**/*/index.html', '**/tool-guide-*.js'],
+        // Big lazy-loaded tool chunks stay out too.
+        globIgnores: ['**/*/index.html', '**/tool-guide-*.js', '**/text-diff-*.js', '**/mac-address-lookup-*.js'],
+        // The main bundle is over the 2 MiB default; a cached index.html without it breaks after the next deploy.
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },
       manifest: {
         name: 'it-box',
